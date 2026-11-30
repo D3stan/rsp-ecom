@@ -1,0 +1,6 @@
+# Secrets (set with `npx wrangler@4 secret put <NAME>`, never committed):
+# SENTRY_CLIENT_SECRET, ROUTINE_FIRE_URL, ROUTINE_TOKEN
+name = "rsp-sentry-relay"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true

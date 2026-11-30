@@ -20,7 +20,7 @@ Dokploy Docker Compose stacks (production and sandbox), the image they build, an
 - `.ai/skills/deploying-to-dokploy/SKILL.md`: MCP call sequences.
 
 ## Rules
-- NEVER push or merge to `main` without explicit user approval: it deploys production (unenforced).
+- NEVER push or merge to `main` without explicit user approval: it deploys production. Rulesets `protect main` and `protect sandbox` refuse direct pushes; admins can still merge a PR, so the approval itself is unenforced.
 - NEVER pass `freshVolumes: true` on a deploy: it wipes `storage-app` uploads (unenforced).
 - NEVER call `compose-saveEnvironment` with a partial block: it replaces the whole env block (unenforced).
 - NEVER run `php artisan config:cache` or enable `AUTORUN_LARAVEL_*_CACHE` (unenforced; see Traps).
