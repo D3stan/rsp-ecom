@@ -16,7 +16,7 @@ Dokploy project `RSP` runs two compose stacks of this repo, both with auto-deplo
 
 | | Production | Sandbox |
 |---|---|---|
-| Git branch (push = deploy) | `main` | `sandbox` |
+| Git branch (merged PR = deploy; direct pushes refused) | `main` | `sandbox` |
 | Compose file | `docker-compose.yml` | `docker-compose.sandbox.yml` |
 | Services | `app`, `queue`, `scheduler` | those three plus `mailpit`, `db` (MariaDB) |
 | Database | external Dokploy database | in-stack `rsp_sandbox` |

@@ -50,6 +50,8 @@ Data sources:
 
 Sentry: backend via `sentry/sentry-laravel` (DSN env) with the `sentry` log channel turning `Log::error()` and above into issues. `SentryEventFilter` sends each distinct failure once per 10 min to protect the quota. Frontend `initSentry()` tags visitors `admin`/`customer`/`guest` by id only, and wires the Inertia `exception`/`invalid` hooks, an error boundary and the feedback form on the 500 page. `AssignRequestId` puts a request id in logs, Sentry tags, the `X-Request-Id` header and the 500 page. Source maps upload during the Docker build when the auth token env vars are set; the release name is shared through `public/build/release.txt`.
 
+Autofix: the Sentry alert `Autofix relay` (production, new or regressed, level ≥ error) posts to the internal integration `autofix-relay` → Worker `scripts/sentry-relay` (signature check, drops invariants and non-production, forwards only the numeric issue id) → the claude.ai routine `Sentry autofix`, which follows `.ai/skills/sentry-autofix`. Outcomes are Sentry notes starting `autofix:`; fixes arrive as PRs to `sandbox` from `claude/sentry-<id>`, merged by a human. Runs act as the repo owner, so the rulesets, the human merge and the cloud-only guard hook (`.claude/hooks/autofix_guard.py`) are the brakes.
+
 ## Traps
 - `ops:check-invariants` and `ops:heartbeat` return SUCCESS even with problems: the scheduler reports any non-zero exit to Sentry as an exception, which would double-report (invariants already alerted; the heartbeat service alerts on the missing ping).
 - `webhook-silence` ignores orders created before the first `ops_events` row; a fresh or wiped table never alerts.

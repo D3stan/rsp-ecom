@@ -4,16 +4,16 @@ Release and incident procedures. MCP call sequences: `deploying-to-dokploy` skil
 
 ## Routine release
 1. Work on a branch; run the affected tests and `vendor/bin/pint` on new files.
-2. Merge the branch into `sandbox` and push. Sandbox auto-deploys when a watched path changed.
+2. Open a PR from the branch to `sandbox` and merge it (direct pushes are refused by the `protect sandbox` ruleset). Sandbox auto-deploys when a watched path changed.
 3. Watch the build: `deployment-allByCompose`, then `deployment-readLogs` for the newest deployment.
 4. Verify on the sandbox domain: the changed flow, `GET /api/health`, and the Sentry sandbox environment.
-5. Only with explicit approval, merge `sandbox` into `main` and push. This deploys production.
+5. Only with explicit approval, open a PR from `sandbox` to `main` and merge it. This deploys production.
 6. Verify production the same way: `deployment-allByCompose`, `deployment-readLogs`, `GET /api/health`, Sentry production environment.
 7. Docs-only changes do not deploy; do not expect a build for them.
 
 ## Rollback
 1. Find the last good commit in `deployment-allByCompose` or `git log main`.
-2. Preferred: `git revert` the bad commit(s) on `main` and push; auto-deploy rebuilds.
+2. Preferred: `git revert` the bad commit(s) on a branch off `main`, open a PR to `main` and merge it; auto-deploy rebuilds. Direct pushes to `main` are refused by the `protect main` ruleset.
 3. Alternative: redeploy the previous commit from Dokploy (see the skill); it is overwritten by the next push to `main`.
 4. Migrations are NOT reversed. If the bad release added a migration, write a forward migration or fix the data by hand before redeploying.
 5. Verify with `GET /api/health` and the logs.
