@@ -17,6 +17,7 @@
         "socialite-development",
         "inertia-react-development",
         "tailwindcss-development",
-        "deploying-to-dokploy"
+        "deploying-to-dokploy",
+        "sentry-autofix"
     ]
 }
