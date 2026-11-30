@@ -1,17 +1,17 @@
-# Graph Report - rsp-ecom  (2026-11-13)
+# Graph Report - sentry-autofix  (2026-11-30)
 
 ## Corpus Check
-- 1043 files · ~447,978 words
+- 1042 files · ~680,415 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 35 file(s) not represented in the graph (top: (none) 23, .css 4, .example 3)
+- Unclassified: 37 file(s) not represented in the graph (top: (none) 24, .css 4, .example 3)
 
 ## Summary
-- 8081 nodes · 21073 edges · 445 communities (253 shown, 192 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 855 edges (avg confidence: 0.87)
+- 8123 nodes · 21168 edges · 461 communities (267 shown, 194 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 849 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7e7f6415`
+- Built from commit: `56320ff0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,14 +25,14 @@
 - GroupForm.tsx
 - Products/Index.tsx
 - useTranslation.ts
-- Illuminate\Database\Eloquent\Relations\BelongsTo
+- Illuminate\Database\Eloquent\Model
 - Illuminate\Support\Facades\Http
-- TelegramNotifier
+- Illuminate\Support\Facades\Cache
 - TrackingStatus
 - Illuminate\Http\Client\Request
 - User
 - Illuminate\Console\Command
-- Throwable
+- Illuminate\Support\Facades\Log
 - Order
 - react
 - MailInfrastructureTest.php
@@ -42,7 +42,7 @@
 - Product
 - Refund
 - TrackingProviderContractTest.php
-- devDependencies
+- package.json
 - ShippingRatesTest.php
 - OrderCreationService
 - OrderCreationServiceTest
@@ -51,12 +51,13 @@
 - Illuminate\Database\Seeder
 - CampaignsTest.php
 - RefundTest.php
+- DailyDigestTest.php
 - SpediamoProviderTest.php
-- Category
-- package.json
+- EmailRenderingMatrixTest.php
+- dependencies
 - app.tsx
 - EmailService
-- react
+- ProductReviews.tsx
 - ReviewMedia
 - RateProvider
 - Illuminate\Database\Schema\Blueprint
@@ -78,7 +79,7 @@
 - OrderEmailDeliveryTest.php
 - AGENTS.md
 - ProductVariant
-- LabelManager
+- CoexistingProvidersTest.php
 - Illuminate\Http\RedirectResponse
 - timeline.tsx
 - AbandonedCheckoutTest
@@ -94,19 +95,19 @@
 - SettingDefinition
 - CheckoutSnapshotTest
 - BackInStockTest.php
-- Cart
+- CheckoutController
 - OrderEditGuardsTest.php
 - SettingType
-- Controller
+- Inertia\Response
 - PageFactory
 - RingMaskedImage.tsx
 - StripeReconciliationTest.php
 - OrderStatusEmailsTest.php
 - Card
-- app.tsx
+- SendOrderEmail
 - DescribesOrder
 - ProductReviewsDisplayTest.php
-- ShippingRatesTest.php
+- RateQuote
 - dvaexpress/README.md
 - MarkdownRenderer
 - CheckoutSuccessOrderTest
@@ -131,7 +132,7 @@
 - CouponRecheckAtPaymentTest.php
 - OrderFactory
 - Settings
-- Shipment
+- Campaigns/Edit.tsx
 - CategoryFactory
 - Illuminate\Support\Str
 - VariantRestocked
@@ -139,7 +140,7 @@
 - TestCase
 - AuditLogTest.php
 - SEO
-- Size
+- Category
 - LabelShippingTest.php
 - FreeShippingThresholdTest
 - AdminDashboardTest.php
@@ -159,7 +160,7 @@
 - Deployment
 - restockProduct
 - GuestCartMergeTest.php
-- CoexistingProvidersTest.php
+- NextWorkingDay
 - .fields
 - MarkdownRendererTest.php
 - StripeWebhookOrderTest
@@ -173,25 +174,25 @@
 - ProductSafetyTest.php
 - FunnelTrackerTest.php
 - Runbooks
-- OpsEventType
+- Throwable
 - OrdersController.php
 - steps
-- InvariantChecker
-- CustomersController.php
+- Cart
+- OrderFinancialEdit
 - CartController
 - CheckoutDetailsSummaryTest.php
 - Admin settings
-- vite.config.ts
+- OrderCreationServiceTest.php
 - ProductFactory
 - SpediamoRateProvider
-- sentry.ts
+- app.tsx
 - EmailTranslationsTest.php
 - CheckoutController.php
 - PromotionCodeRulesTest.php
 - Setting
-- ReviewRequests
+- ContactMessage
 - AccountNotificationQueueTest.php
-- DailyDigestTest.php
+- Page
 - scripts
 - order-confirmation.blade.php
 - generate_dvaexpress_docs.py
@@ -204,16 +205,15 @@
 - require-dev
 - order-shipped.blade.php
 - ProductionExceptionPagesTest.php
-- OrderStatusConsistencyTest
+- AdminSubscribersTest.php
 - scripts
-- compact_request_table
-- Illuminate\Database\Eloquent\Model
+- How it works
 - RegeneratesSitemap
 - ProductFactory
 - performance-test.js
 - admin-new-order.blade.php
 - WishlistFactory.php
-- Admin/Reviews/Index.tsx
+- SettingsCommandsTest.php
 - scheduler
 - settings.d.ts
 - docker-compose.yml
@@ -225,7 +225,7 @@
 - 2026_10_13_100000_add_unique_index_to_orders_stripe_checkout_session_id.php
 - ReviewAutoApproveTest.php
 - AccountDeletionKeepsOrdersTest.php
-- ClaimGuestOrders
+- OrderStatusConsistencyTest
 - order-cancelled.blade.php
 - order-confirmation-text.blade.php
 - order-delivered.blade.php
@@ -234,16 +234,16 @@
 - psr-4
 - 0001_01_01_000001_create_cache_table.php
 - .status
-- Products/Edit.tsx
+- ReviewPhotoInput.tsx
 - Illuminate\Database\Migrations\Migration
 - Illuminate\Http\Request
 - 2026_03_07_170138_add_discount_fields_to_orders_table.php
 - services
 - Closure
 - 2026_10_15_100100_restrict_category_and_size_deletes.php
-- AdminOrderVatTest.php
+- OrderCreationService.php
 - args
-- SuccessPageAndFlashTest
+- BuildsStripeOrderFixtures
 - ProductListPerPageTest.php
 - UserFactory.php
 - CampaignRenderer
@@ -258,7 +258,7 @@
 - ProductDescriptionPropsTest.php
 - AdminTrackingCarrierTest.php
 - SavedAddressTest
-- Tax Document
+- File structure
 - Illuminate\Support\Facades\Schema
 - HasLogo
 - CartQuantityLimitTest.php
@@ -324,12 +324,12 @@
 - 2026_10_23_100000_add_weight_kg_to_sizes_table.php
 - queue
 - FakeStripeHttpClient
-- Addresses
+- ShipmentBuilder
 - queue
 - GenerateDvaexpressDocsTest
 - app
 - healthcheck
-- NewsletterController
+- SpediamoProvider
 - RiderGalleryTest.php
 - 2026_10_15_100000_keep_orders_when_user_is_deleted.php
 - 2025_07_27_104234_create_order_items_table.php
@@ -338,7 +338,7 @@
 - 2026_10_15_400000_add_delivered_at_to_orders_table.php
 - 0001_01_01_000002_create_jobs_table.php
 - 2026_10_15_500000_add_notify_back_in_stock_to_users_table.php
-- ReconcileStripe.php
+- AutofixGuardTest
 - 2026_10_23_200000_add_pickup_and_notify_to_shipments.php
 - app
 - volumes
@@ -347,16 +347,16 @@
 - environment
 - healthcheck
 - x-app-common
-- spediamo/waybills.md
+- devDependencies
 - Deploying with Dokploy
 - 2026_10_25_145043_create_audit_logs_table.php
 - AddressFactory
-- ShipmentUndoE2ETest.php
-- HealthEndpointTest.php
+- VariantLabelTest.php
+- worker.test.js
 - RouteHygieneTest
 - 2026_10_19_100000_add_tracking_driver_to_orders_table.php
 - 2026_11_13_181825_key_cart_items_by_variant.php
-- Orders, refunds and cancellations
+- FailureModesTest
 - 0001_01_01_000000_create_users_table.php
 - 2025_08_12_171951_add_size_id_to_order_items_table.php
 - 2026_03_06_204454_add_variant_id_to_order_items.php
@@ -365,17 +365,33 @@
 - 2026_10_13_200100_create_shipment_tracking_events_table.php
 - 2026_10_15_500100_create_restock_notifications_table.php
 - LegacyMigrationTest.php
+- NewsletterSubscribersController.php
+- PublicLinkDaysTest.php
+- OrderFactory.php
 - use-appearance.tsx
+- OrderMigrationsTest
+- SpediamoResponseMapper
 - 2025_07_27_104238_create_wishlists_table.php
 - ProductStockConcurrencyTest.php
+- .shippedFingerprint
+- SpediamoStatusMap
+- LifecycleSettingsTest.php
+- CartMerger
+- DescriptionImageStorageTest.php
 - StripeWebhookSecurityTest
+- Rules
+- CheckPendingVerifications
+- Account and billing
+- Sentry autofix
+- Shipping
 - DocumentParser
+- optionalDependencies
 - web.php
 - SentryEventFilterTest.php
 - SpediamoResponseMapperTest.php
 - CustomerTrackingTest.php
-- test_docs_check.py
-- Element
+- DocsCheckTest
+- generate_dvaexpress_docs.py
 - CLAUDE.md
 - OrderTransitionsTest.php
 - 2026_10_13_200000_add_tracking_columns_to_orders_table.php
@@ -392,161 +408,157 @@
 - useGsapEngine.ts
 
 ## God Nodes (most connected - your core abstractions)
-1. `Order` - 330 edges
-2. `useTranslation()` - 279 edges
-3. `User` - 270 edges
+1. `Order` - 364 edges
+2. `useTranslation()` - 285 edges
+3. `User` - 279 edges
 4. `Button()` - 190 edges
 5. `cn()` - 176 edges
-6. `settings()` - 167 edges
-7. `react` - 144 edges
+6. `settings()` - 169 edges
+7. `react` - 143 edges
 8. `Product` - 135 edges
-9. `@inertiajs/react` - 115 edges
+9. `@inertiajs/react` - 114 edges
 10. `Card()` - 110 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Tests` --references--> `FailureModesTest`  [INFERRED]
-  .ai/rules/ops-observability.md → tests/Feature/Ops/FailureModesTest.php
 - `Operate` --references--> `SendRestockEmail`  [INFERRED]
   .ai/rules/catalog-inventory.md → app/Jobs/SendRestockEmail.php
-- `Traps` --references--> `CaptureGuestSessionId`  [INFERRED]
-  .ai/rules/auth.md → app/Http/Middleware/CaptureGuestSessionId.php
-- `Operate` --references--> `ReviewPhotoProcessor`  [INFERRED]
-  .ai/rules/reviews.md → app/Services/Reviews/ReviewPhotoProcessor.php
 - `Traps` --references--> `AppServiceProvider`  [INFERRED]
   .ai/rules/email-newsletter.md → app/Providers/AppServiceProvider.php
+- `Traps` --references--> `FileUploadConfigService`  [INFERRED]
+  .ai/rules/reviews.md → app/Services/FileUploadConfigService.php
+- `Operate` --references--> `ReviewPhotoProcessor`  [INFERRED]
+  .ai/rules/reviews.md → app/Services/Reviews/ReviewPhotoProcessor.php
+- `Rules` --references--> `settings()`  [INFERRED]
+  .ai/rules/settings.md → app/Settings/helpers.php
 
 ## Import Cycles
 - None detected.
 
-## Communities (445 total, 192 thin omitted)
+## Communities (461 total, 194 thin omitted)
 
 ### Community 0 - "TrackingRequest"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (23): TrackingRequest, {closure#10}(), {closure#11}(), {closure#13}(), {closure#16}(), {closure#17}(), {closure#2}(), {closure#20}() (+15 more)
 
 ### Community 1 - "sidebar.tsx"
 Cohesion: 0.05
-Nodes (104): class-variance-authority, @radix-ui/react-dialog, @radix-ui/react-slot, AdminSidebar(), AppContent(), AppContentProps, AppHeader(), AppHeaderProps (+96 more)
+Nodes (107): class-variance-authority, @radix-ui/react-dialog, @radix-ui/react-slot, @radix-ui/react-toggle, @radix-ui/react-toggle-group, @radix-ui/react-tooltip, AdminSidebar(), AppContent() (+99 more)
 
 ### Community 2 - "Details.tsx"
-Cohesion: 0.08
-Nodes (57): AddressForm(), AddressFormProps, StateField(), StateFieldProps, Address, EditOrderDialog(), EditOrderDialogProps, Order (+49 more)
+Cohesion: 0.06
+Nodes (94): AddressForm(), AddressFormProps, StateField(), StateFieldProps, Address, EditOrderDialog(), EditOrderDialogProps, Order (+86 more)
 
 ### Community 3 - "Inertia\Testing\AssertableInertia"
-Cohesion: 0.03
-Nodes (77): {closure#2}(), {closure#4}(), {closure#6}(), {closure#1}(), {closure#10}(), {closure#11}(), {closure#3}(), {closure#4}() (+69 more)
+Cohesion: 0.04
+Nodes (61): {closure#2}(), {closure#4}(), {closure#6}(), {closure#1}(), {closure#10}(), {closure#11}(), {closure#3}(), {closure#4}() (+53 more)
 
 ### Community 4 - "WelcomeEmail"
-Cohesion: 0.16
+Cohesion: 0.18
 Nodes (6): WelcomeEmail, {closure#1}(), {closure#2}(), {closure#3}(), {closure#6}(), runAsWorker()
 
 ### Community 5 - "ProductController"
-Cohesion: 0.12
-Nodes (4): Traps, ProductController, FileUploadConfigService, Exception
+Cohesion: 0.13
+Nodes (3): ProductController, FileUploadConfigService, Exception
 
 ### Community 6 - "GroupForm.tsx"
-Cohesion: 0.08
-Nodes (45): csrfToken(), MarkdownEditor(), MarkdownEditorProps, GROUP_ICONS, groupIcon(), freshGroup(), GROUP_LINKS, GroupForm() (+37 more)
+Cohesion: 0.07
+Nodes (56): csrfToken(), MarkdownEditor(), MarkdownEditorProps, COUNTRY_CODES, countryName(), displayNames, MultiSelectInput, MultiSelectInputProps (+48 more)
 
 ### Community 7 - "Products/Index.tsx"
-Cohesion: 0.10
-Nodes (37): AppearanceToggleDropdown(), AdminReviewMedia, Collapsible(), CollapsibleContent(), CollapsibleTrigger(), DropdownMenu(), DropdownMenuContent(), DropdownMenuGroup() (+29 more)
+Cohesion: 0.08
+Nodes (39): AppearanceToggleDropdown(), AdminReviewMedia, DropdownMenu(), DropdownMenuCheckboxItem(), DropdownMenuContent(), DropdownMenuGroup(), DropdownMenuItem(), DropdownMenuLabel() (+31 more)
 
 ### Community 8 - "useTranslation.ts"
-Cohesion: 0.05
-Nodes (82): @inertiajs/react, lucide-react, MarketingConsentCheckbox(), MarketingConsentCheckboxProps, withBold(), OrderSummary(), OrderSummaryProps, PendingOrderNotice() (+74 more)
+Cohesion: 0.04
+Nodes (75): @radix-ui/react-accordion, OrderSummary(), OrderSummaryProps, ShippingLine(), ShippingLineProps, FlashToaster(), readStored(), remember() (+67 more)
 
-### Community 9 - "Illuminate\Database\Eloquent\Relations\BelongsTo"
-Cohesion: 0.05
-Nodes (8): {closure#1}(), {closure#2}(), ConsentEvent, NewsletterCampaignSend, OrderEvent, OrderItem, RestockNotification, SettingChange
+### Community 9 - "Illuminate\Database\Eloquent\Model"
+Cohesion: 0.03
+Nodes (20): {closure#1}(), {closure#2}(), AuditLog, CartItem, {closure#1}(), {closure#2}(), {closure#3}(), ConsentEvent (+12 more)
 
 ### Community 10 - "Illuminate\Support\Facades\Http"
-Cohesion: 0.06
-Nodes (33): DvaexpressLabelProvider, {closure#1}(), {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#15}() (+25 more)
+Cohesion: 0.09
+Nodes (23): DvaexpressLabelProvider, {closure#1}(), {closure#10}(), {closure#11}(), {closure#12}(), {closure#14}(), {closure#15}(), {closure#16}() (+15 more)
 
-### Community 11 - "TelegramNotifier"
-Cohesion: 0.13
-Nodes (9): Entry points, Operate, Ops and observability, Rules, Tests, Traps, CheckQueueHealth, AbuseMonitor (+1 more)
+### Community 11 - "Illuminate\Support\Facades\Cache"
+Cohesion: 0.08
+Nodes (8): CheckInvariants, CheckQueueHealth, ReconcileStripe, SendDailyDigest, AbuseMonitor, DailyDigest, StripeReconciler, TelegramNotifier
 
 ### Community 12 - "TrackingStatus"
-Cohesion: 0.05
-Nodes (27): {closure#1}(), {closure#1}(), SupportsWebhooks, CachesConditionalRequests, {closure#1}(), VerifiesHmacSignature, FakeProvider, TrackingEvent (+19 more)
+Cohesion: 0.06
+Nodes (18): {closure#1}(), {closure#1}(), SupportsWebhooks, CachesConditionalRequests, {closure#1}(), VerifiesHmacSignature, FakeProvider, TrackingEvent (+10 more)
 
 ### Community 13 - "Illuminate\Http\Client\Request"
-Cohesion: 0.10
-Nodes (20): {closure#10}(), {closure#12}(), {closure#14}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}(), {closure#7}() (+12 more)
+Cohesion: 0.12
+Nodes (15): {closure#10}(), {closure#12}(), {closure#14}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}(), {closure#7}() (+7 more)
 
 ### Community 14 - "User"
 Cohesion: 0.06
-Nodes (5): CustomersController, {closure#3}(), {closure#4}(), User, {closure#4}()
+Nodes (8): PasswordReset, CustomersController, {closure#1}(), {closure#3}(), {closure#4}(), User, {closure#4}(), UserCashierTest
 
 ### Community 15 - "Illuminate\Console\Command"
-Cohesion: 0.06
-Nodes (12): CheckPendingVerifications, CleanupExpiredPendingVerifications, ClearSitemaps, DispatchScheduledNewsletters, FixOrderItemSizes, ListDuplicateOrderSessions, PurgeLegacySecrets, SendDailyDigest (+4 more)
+Cohesion: 0.07
+Nodes (11): CleanupExpiredPendingVerifications, ClearSitemaps, DispatchScheduledNewsletters, FixOrderItemSizes, ListDuplicateOrderSessions, ListSettings, PurgeLegacySecrets, SendHeartbeat (+3 more)
 
-### Community 16 - "Throwable"
-Cohesion: 0.05
-Nodes (18): DispatchCampaign, SendAbandonedCheckoutReminder, SendRestockEmail, SendWelcomeEmail, {closure#1}(), {closure#2}(), {closure#2}(), {closure#3}() (+10 more)
+### Community 16 - "Illuminate\Support\Facades\Log"
+Cohesion: 0.09
+Nodes (9): DispatchCampaign, SendAbandonedCheckoutReminder, SendRestockEmail, SendWelcomeEmail, SyncOrderTracking, Locales, {closure#11}(), {closure#14}() (+1 more)
 
 ### Community 17 - "Order"
-Cohesion: 0.05
-Nodes (10): Entry points, Order, OrderObserver, {closure#2}(), {closure#13}(), {closure#1}(), {closure#2}(), {closure#3}() (+2 more)
+Cohesion: 0.06
+Nodes (6): Entry points, {closure#3}(), {closure#4}(), Order, OrderObserver, {closure#13}()
 
 ### Community 18 - "react"
 Cohesion: 0.07
-Nodes (60): @headlessui/react, react, COUNTRY_CODES, countryName(), displayNames, MultiSelectInput, MultiSelectInputProps, NumberInput (+52 more)
+Nodes (70): @headlessui/react, react, FIELDS, INPUTS, Props, recipientField(), seed(), ShippingIssues() (+62 more)
 
 ### Community 19 - "MailInfrastructureTest.php"
-Cohesion: 0.06
-Nodes (19): AppServiceProvider, {closure#1}(), {closure#11}(), {closure#14}(), {closure#15}(), {closure#17}(), {closure#18}(), {closure#2}() (+11 more)
+Cohesion: 0.07
+Nodes (15): AppServiceProvider, {closure#1}(), {closure#15}(), {closure#2}(), {closure#22}(), {closure#25}(), {closure#27}(), {closure#29}() (+7 more)
 
 ### Community 20 - "Orders/Show.tsx"
-Cohesion: 0.08
-Nodes (58): AddressEntry, BuyLabelDialog(), euro(), Props, eurosToCents(), Line, OrderRefund, OrderRefunds() (+50 more)
+Cohesion: 0.09
+Nodes (57): AddressEntry, BuyLabelDialog(), euro(), Props, eurosToCents(), Line, OrderRefund, OrderRefunds() (+49 more)
 
 ### Community 21 - "EmailRenderingMatrixTest.php"
-Cohesion: 0.06
-Nodes (26): SendTestOrderConfirmation, ContactMessage, OrderConfirmation, OrderShipped, {closure#3}(), {closure#1}(), {closure#2}(), {closure#20}() (+18 more)
+Cohesion: 0.08
+Nodes (23): SendTestOrderConfirmation, OrderConfirmation, OrderShipped, {closure#1}(), {closure#2}(), {closure#20}(), {closure#21}(), {closure#3}() (+15 more)
 
 ### Community 22 - "InvariantCheckerTest.php"
-Cohesion: 0.13
-Nodes (27): {closure#1}(), {closure#10}(), {closure#11}(), {closure#12}(), {closure#15}(), {closure#16}(), {closure#17}(), {closure#18}() (+19 more)
+Cohesion: 0.06
+Nodes (37): OpsEventType, AddToCart, CheckoutStarted, PaymentStarted, StripeWebhook, OpsEvent, FunnelTracker, InvariantChecker (+29 more)
 
 ### Community 23 - "Product"
 Cohesion: 0.04
-Nodes (4): Traps, {closure#1}(), {closure#1}(), Product
+Nodes (11): Catalog and inventory, Entry points, Operate, Rules, Tests, Traps, {closure#1}(), {closure#2}() (+3 more)
 
 ### Community 24 - "Refund"
 Cohesion: 0.09
-Nodes (11): RefundFailed, RefundRefused, RefundUnconfirmed, Refund, {closure#1}(), {closure#3}(), {closure#4}(), {closure#5}() (+3 more)
+Nodes (10): RefundFailed, RefundUnconfirmed, Refund, {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}(), RefundService (+2 more)
 
 ### Community 25 - "TrackingProviderContractTest.php"
 Cohesion: 0.06
-Nodes (17): PassiveProvider, TrackingProvider, ManualProvider, NullProvider, {closure#3}(), createTrackingDriver(), {closure#10}(), {closure#13}() (+9 more)
+Nodes (16): PassiveProvider, TrackingProvider, ManualProvider, NullProvider, createTrackingDriver(), {closure#10}(), {closure#13}(), {closure#17}() (+8 more)
 
-### Community 26 - "devDependencies"
-Cohesion: 0.08
-Nodes (27): globals@^15.14.0, devDependencies, eslint@^9.17.0, eslint-config-prettier@^10.0.1, @eslint/js@^9.19.0, eslint-plugin-i18next@^6.1.5, eslint-plugin-react@^7.37.3, eslint-plugin-react-hooks@^7.1.1 (+19 more)
+### Community 26 - "package.json"
+Cohesion: 0.05
+Nodes (42): private, type, clsx, concurrently, eslint, eslint-config-prettier, @eslint/js, eslint-plugin-i18next (+34 more)
 
 ### Community 27 - "ShippingRatesTest.php"
-Cohesion: 0.06
-Nodes (50): {closure#1}(), {closure#2}(), {closure#3}(), TestShippingRates, ShippingQuotesController, {closure#1}(), {closure#2}(), RateServiceProvider (+42 more)
-
-### Community 28 - "OrderCreationService"
-Cohesion: 0.12
-Nodes (5): Rules, {closure#2}(), {closure#1}(), {closure#2}(), OrderCreationService
+Cohesion: 0.05
+Nodes (46): BearerTokenAuthenticator, RateAddress, RateParcel, RateRequest, RateManager, RecipientAddressCheck, {closure#11}(), {closure#13}() (+38 more)
 
 ### Community 30 - "Settings"
 Cohesion: 0.06
-Nodes (21): ListSettings, Settings, {closure#1}(), {closure#15}(), {closure#2}(), {closure#20}(), {closure#24}(), {closure#27}() (+13 more)
+Nodes (19): Settings, {closure#1}(), {closure#15}(), {closure#2}(), {closure#20}(), {closure#24}(), {closure#27}(), {closure#3}() (+11 more)
 
 ### Community 31 - "LifecycleMailTest.php"
-Cohesion: 0.04
-Nodes (29): OrderCancelled, OrderDelivered, OrderRefunded, PaidOrderMissingAlert, {closure#18}(), {closure#19}(), {closure#4}(), {closure#5}() (+21 more)
+Cohesion: 0.06
+Nodes (15): OrderCancelled, OrderDelivered, {closure#4}(), {closure#5}(), {closure#18}(), {closure#8}(), {closure#1}(), {closure#10}() (+7 more)
 
 ### Community 32 - "Illuminate\Database\Seeder"
-Cohesion: 0.07
-Nodes (10): AddressSeeder, CategorySeeder, DatabaseSeeder, OrderSeeder, PageSeeder, ProductSeeder, ReviewSeeder, SettingsSeeder (+2 more)
+Cohesion: 0.09
+Nodes (9): AddressSeeder, CategorySeeder, DatabaseSeeder, OrderSeeder, ProductSeeder, ReviewSeeder, SettingsSeeder, SizeSeeder (+1 more)
 
 ### Community 33 - "CampaignsTest.php"
 Cohesion: 0.07
@@ -557,63 +569,63 @@ Cohesion: 0.11
 Nodes (30): {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#15}(), {closure#17}(), {closure#18}(), {closure#19}() (+22 more)
 
 ### Community 36 - "SpediamoProviderTest.php"
-Cohesion: 0.10
-Nodes (28): {closure#10}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#15}(), {closure#16}(), {closure#17}(), {closure#18}() (+20 more)
+Cohesion: 0.09
+Nodes (30): {closure#10}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#15}(), {closure#16}(), {closure#17}(), {closure#18}() (+22 more)
 
-### Community 37 - "Category"
-Cohesion: 0.08
-Nodes (7): {closure#12}(), {closure#2}(), {closure#5}(), {closure#6}(), ProductsController, Category, CatalogPagination
+### Community 37 - "EmailRenderingMatrixTest.php"
+Cohesion: 0.06
+Nodes (17): NewOrderAlert, OrderRefunded, PaidOrderMissingAlert, {closure#18}(), {closure#19}(), {closure#6}(), {closure#7}(), {closure#8}() (+9 more)
 
-### Community 38 - "package.json"
-Cohesion: 0.04
-Nodes (63): dependencies, class-variance-authority@^0.7.1, clsx@^2.1.1, concurrently@^10.0.6, @headlessui/react@^2.2.10, @inertiajs/react@^3.9.1, lucide-react@^0.475.0, @radix-ui/react-accordion@^1.3.1 (+55 more)
+### Community 38 - "dependencies"
+Cohesion: 0.05
+Nodes (41): dependencies, class-variance-authority, clsx, concurrently, framer-motion, globals, gsap, @headlessui/react (+33 more)
 
 ### Community 39 - "app.tsx"
-Cohesion: 0.15
-Nodes (15): react-dom@^19.3.1, vitest@^5.0.5, react-dom, vitest, renderWithTranslations(), translations, Consumer(), DEFAULT_SUPPORTED_LOCALES (+7 more)
+Cohesion: 0.14
+Nodes (15): react-dom, vitest, renderWithTranslations(), translations, renderWithTranslations(), translations, Consumer(), DEFAULT_SUPPORTED_LOCALES (+7 more)
 
 ### Community 40 - "EmailService"
-Cohesion: 0.08
-Nodes (16): Entry points, How it works, Operate, Reviews, Rules, Tests, {closure#2}(), {closure#3}() (+8 more)
+Cohesion: 0.07
+Nodes (13): {closure#2}(), {closure#3}(), SendPendingOrderEmails, {closure#1}(), SendReviewRequests, OrderEmail, EmailService, {closure#1}() (+5 more)
 
-### Community 41 - "react"
-Cohesion: 0.09
-Nodes (30): Compliance, ProductSafety(), SafetyPageProps, ProductRatingSummary(), ProductRatingSummaryProps, RichText(), RichTextProps, ProductReviews() (+22 more)
+### Community 41 - "ProductReviews.tsx"
+Cohesion: 0.22
+Nodes (13): ProductReviews(), ProductReviewsProps, stars(), buildGallery(), DisplayReview, DistributionRow, distributionRows(), GalleryPhoto (+5 more)
 
 ### Community 42 - "ReviewMedia"
-Cohesion: 0.15
-Nodes (19): {closure#7}(), ReviewMedia, GET /robots.txt(), {closure#4}(), {closure#1}(), {closure#10}(), {closure#11}(), {closure#12}() (+11 more)
+Cohesion: 0.20
+Nodes (17): ReviewMedia, {closure#4}(), {closure#1}(), {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}() (+9 more)
 
 ### Community 43 - "RateProvider"
-Cohesion: 0.06
-Nodes (6): ShippingProviderManifest, LabelProvider, DvaexpressManifest, SpediamoManifest, RateProvider, createLabelDriver()
+Cohesion: 0.04
+Nodes (15): Change recipes, Entry points, Operate, Rules, Shipping, Tests, Traps, {closure#1}() (+7 more)
 
 ### Community 44 - "Illuminate\Database\Schema\Blueprint"
 Cohesion: 0.07
 Nodes (20): {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}(), {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}() (+12 more)
 
 ### Community 45 - "TrackingManager"
-Cohesion: 0.09
-Nodes (8): How it works, SyncShipmentTracking, {closure#1}(), {closure#2}(), TrackingServiceProvider, TrackingException, UnknownTrackingDriver, TrackingManager
+Cohesion: 0.10
+Nodes (9): How it works, SyncShipmentTracking, {closure#1}(), {closure#2}(), TrackingServiceProvider, TrackingException, UnknownTrackingDriver, {closure#3}() (+1 more)
 
 ### Community 46 - "QueueHealthCheckTest.php"
 Cohesion: 0.14
 Nodes (8): {closure#12}(), {closure#13}(), {closure#2}(), {closure#3}(), {closure#6}(), {closure#7}(), seedFailedJobs(), seedJob()
 
 ### Community 47 - "AbstractHttpProviderTest.php"
-Cohesion: 0.16
-Nodes (13): at(), authenticate(), {closure#1}(), {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#2}() (+5 more)
+Cohesion: 0.11
+Nodes (15): AbstractHttpProvider, TrackingProviderUnavailable, at(), {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#2}() (+7 more)
 
 ### Community 48 - "settings"
-Cohesion: 0.08
-Nodes (17): {closure#1}(), {closure#1}(), settings(), {closure#1}(), SenderAddress, {closure#1}(), {closure#2}(), {closure#3}() (+9 more)
+Cohesion: 0.09
+Nodes (16): {closure#1}(), {closure#1}(), settings(), {closure#1}(), SenderAddress, {closure#1}(), {closure#2}(), {closure#3}() (+8 more)
 
 ### Community 49 - "DvaexpressClient"
-Cohesion: 0.12
+Cohesion: 0.13
 Nodes (3): {closure#1}(), DvaexpressClient, DvaexpressRateProvider
 
 ### Community 50 - "ReviewPhotosTest.php"
-Cohesion: 0.17
+Cohesion: 0.19
 Nodes (14): {closure#10}(), {closure#11}(), {closure#13}(), {closure#15}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}() (+6 more)
 
 ### Community 51 - "index.d.ts"
@@ -625,76 +637,76 @@ Cohesion: 0.08
 Nodes (6): {closure#2}(), {closure#3}(), ConfigBridge, {closure#4}(), {closure#6}(), newBridge()
 
 ### Community 53 - "Review"
-Cohesion: 0.09
+Cohesion: 0.08
 Nodes (5): ReviewMediaController, {closure#5}(), {closure#6}(), ReviewsController, Review
 
 ### Community 54 - "AppUrlSchemeTest.php"
-Cohesion: 0.07
-Nodes (3): HealthController, GET /_test/client(), GET /_test/client()
+Cohesion: 0.06
+Nodes (3): PasswordController, GET /_test/client(), GET /_test/client()
 
 ### Community 55 - "SyncTrackingTest.php"
-Cohesion: 0.09
-Nodes (12): SyncOrderTracking, {closure#10}(), {closure#11}(), {closure#12}(), {closure#14}(), {closure#15}(), {closure#17}(), {closure#18}() (+4 more)
+Cohesion: 0.10
+Nodes (10): TrackingFixtures, {closure#10}(), {closure#11}(), {closure#12}(), {closure#14}(), {closure#15}(), {closure#17}(), {closure#20}() (+2 more)
 
 ### Community 56 - "CheckoutSnapshot"
-Cohesion: 0.06
-Nodes (17): Email, newsletter and abandoned-checkout reminders, Entry points, How it works, Operate, Tests, Traps, Entry points, i18n (+9 more)
+Cohesion: 0.13
+Nodes (4): CheckoutSnapshot, AbandonedCheckoutReminders, {closure#4}(), `GET /v1/shipments/settings`
 
 ### Community 57 - "PaidCancellationTest.php"
-Cohesion: 0.08
-Nodes (19): cancellationOrder(), {closure#10}(), {closure#13}(), {closure#15}(), {closure#16}(), {closure#17}(), {closure#18}(), {closure#20}() (+11 more)
+Cohesion: 0.09
+Nodes (17): cancellationOrder(), {closure#10}(), {closure#13}(), {closure#15}(), {closure#16}(), {closure#17}(), {closure#18}(), {closure#20}() (+9 more)
 
 ### Community 58 - ".product"
 Cohesion: 0.05
-Nodes (41): {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), addVariantToCart(), {closure#1}(), {closure#2}(), {closure#4}() (+33 more)
+Nodes (40): {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), addVariantToCart(), {closure#1}(), {closure#2}(), {closure#4}() (+32 more)
 
 ### Community 59 - "Illuminate\Http\Client\PendingRequest"
-Cohesion: 0.05
-Nodes (24): Change recipes, Entry points, Operate, Rules, Shipping, Tests, Traps, ApiKeyHeaderAuthenticator (+16 more)
+Cohesion: 0.06
+Nodes (17): ApiKeyHeaderAuthenticator, CachedClientCredentialsAuthenticator, Authenticator, RefreshesCredentials, ShippingCredentialsException, {closure#1}(), {closure#2}(), {closure#3}() (+9 more)
 
 ### Community 60 - "OrderEmailDeliveryTest.php"
-Cohesion: 0.08
-Nodes (31): SendOrderEmail, {closure#1}(), {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#15}() (+23 more)
+Cohesion: 0.12
+Nodes (26): {closure#1}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#15}(), {closure#16}(), {closure#17}() (+18 more)
 
 ### Community 61 - "AGENTS.md"
 Cohesion: 0.07
-Nodes (26): Application Structure & Architecture, Artisan, Conventions, Deployment, Deployment, Do Things the Laravel Way, Documentation Files, Foundational Context (+18 more)
+Nodes (27): Application Structure & Architecture, Artisan, Conventions, Deployment, Deployment, Do Things the Laravel Way, Documentation Files, Foundational Context (+19 more)
 
 ### Community 62 - "ProductVariant"
-Cohesion: 0.07
-Nodes (12): {closure#1}(), QueueRestockNotifications, ProductVariant, ProductVariantObserver, {closure#2}(), migrateImages(), {closure#2}(), {closure#3}() (+4 more)
+Cohesion: 0.08
+Nodes (11): {closure#1}(), ProductVariant, ProductVariantObserver, {closure#2}(), migrateImages(), {closure#2}(), {closure#3}(), {closure#4}() (+3 more)
 
-### Community 63 - "LabelManager"
-Cohesion: 0.14
-Nodes (5): {closure#1}(), {closure#2}(), LabelServiceProvider, LabelManager, {closure#11}()
+### Community 63 - "CoexistingProvidersTest.php"
+Cohesion: 0.04
+Nodes (20): {closure#1}(), {closure#2}(), LabelServiceProvider, CancelsShipments, ConfirmsPayment, LabelProvider, FakeLabelProvider, LabelDocument (+12 more)
 
 ### Community 64 - "Illuminate\Http\RedirectResponse"
-Cohesion: 0.12
-Nodes (6): {closure#1}(), NewsletterCampaignsController, GoogleAuthController, PendingUserVerificationController, CategoryController, NewsletterCampaign
+Cohesion: 0.07
+Nodes (10): {closure#1}(), NewsletterCampaignsController, EmailVerificationNotificationController, EmailVerificationPromptController, GoogleAuthController, NewPasswordController, PendingUserVerificationController, VerifyEmailController (+2 more)
 
 ### Community 65 - "timeline.tsx"
-Cohesion: 0.15
-Nodes (20): OrderStatusTimeline(), OrderStatusTimelineProps, renderWithTranslations(), translations, Timeline, TimelineBody, TimelineBodyProps, TimelineConnector (+12 more)
+Cohesion: 0.17
+Nodes (18): OrderStatusTimeline(), OrderStatusTimelineProps, Timeline, TimelineBody, TimelineBodyProps, TimelineConnector, TimelineConnectorProps, TimelineHeader (+10 more)
 
 ### Community 67 - "TrackingWebhookTest.php"
 Cohesion: 0.13
 Nodes (18): {closure#10}(), {closure#11}(), {closure#14}(), {closure#16}(), {closure#18}(), {closure#2}(), {closure#20}(), {closure#22}() (+10 more)
 
 ### Community 68 - "SettingsRegistry"
-Cohesion: 0.10
-Nodes (10): {closure#1}(), {closure#7}(), {closure#9}(), SettingsRegistry, clearCaches(), {closure#1}(), down(), parse() (+2 more)
+Cohesion: 0.09
+Nodes (11): {closure#1}(), {closure#7}(), {closure#9}(), SettingsRegistry, clearCaches(), {closure#1}(), {closure#2}(), down() (+3 more)
 
 ### Community 70 - ".supported"
-Cohesion: 0.13
-Nodes (3): {closure#3}(), LocalesTest, PolicyCopyTest
+Cohesion: 0.10
+Nodes (4): {closure#3}(), LocalesTest, {closure#2}(), PolicyCopyTest
 
 ### Community 71 - "TrackingProviderContractTest.php"
 Cohesion: 0.13
 Nodes (20): {closure#1}(), {closure#10}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#15}(), {closure#16}(), {closure#17}() (+12 more)
 
 ### Community 72 - "ShipFormTest.php"
-Cohesion: 0.09
-Nodes (17): {closure#13}(), {closure#15}(), {closure#16}(), {closure#14}(), {closure#15}(), {closure#17}(), {closure#2}(), {closure#20}() (+9 more)
+Cohesion: 0.10
+Nodes (13): {closure#14}(), {closure#15}(), {closure#17}(), {closure#20}(), {closure#21}(), {closure#22}(), {closure#23}(), {closure#4}() (+5 more)
 
 ### Community 73 - "SwapRehearsalTest.php"
 Cohesion: 0.17
@@ -702,79 +714,83 @@ Nodes (7): {closure#2}(), {closure#2}(), {closure#3}(), {closure#5}(), {closure#
 
 ### Community 74 - "ShipmentTrackingServiceTest.php"
 Cohesion: 0.13
-Nodes (22): {closure#10}(), {closure#11}(), {closure#13}(), {closure#14}(), {closure#15}(), {closure#16}(), {closure#17}(), {closure#18}() (+14 more)
+Nodes (23): {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#15}(), {closure#16}(), {closure#17}() (+15 more)
 
 ### Community 75 - "updates"
 Cohesion: 0.07
 Nodes (28): patterns, default-days, actions, laravel, minor-and-patch, payments, dependency-name, update-types (+20 more)
 
 ### Community 77 - "SettingDefinition"
-Cohesion: 0.16
-Nodes (5): SettingDefinition, {closure#4}(), {closure#1}(), {closure#2}(), {closure#3}()
+Cohesion: 0.13
+Nodes (5): InvalidReviewPhoto, SettingDefinition, {closure#1}(), {closure#2}(), {closure#3}()
 
 ### Community 79 - "BackInStockTest.php"
-Cohesion: 0.08
-Nodes (18): BackInStock, {closure#14}(), {closure#21}(), {closure#22}(), {closure#24}(), {closure#26}(), {closure#27}(), {closure#29}() (+10 more)
+Cohesion: 0.07
+Nodes (21): BackInStock, {closure#10}(), {closure#11}(), {closure#14}(), {closure#21}(), {closure#22}(), {closure#24}(), {closure#26}() (+13 more)
 
-### Community 80 - "Cart"
-Cohesion: 0.08
-Nodes (5): Traps, CheckoutController, Cart, CheckoutTotals, Shipping
+### Community 80 - "CheckoutController"
+Cohesion: 0.20
+Nodes (3): How it works, Traps, CheckoutController
 
 ### Community 81 - "OrderEditGuardsTest.php"
-Cohesion: 0.09
-Nodes (22): OrderFinancialEdit, OrderEditRefused, {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#15}() (+14 more)
+Cohesion: 0.15
+Nodes (20): {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#15}(), {closure#16}(), {closure#17}() (+12 more)
 
 ### Community 82 - "SettingType"
 Cohesion: 0.10
 Nodes (12): SettingType, Bool, Countries, Email, Enum, Float, Int, Json (+4 more)
 
-### Community 83 - "Controller"
-Cohesion: 0.05
-Nodes (12): DashboardController, ConfirmablePasswordController, EmailVerificationNotificationController, EmailVerificationPromptController, NewPasswordController, PasswordResetLinkController, RegisteredUserController, VerificationStatusController (+4 more)
+### Community 83 - "Inertia\Response"
+Cohesion: 0.07
+Nodes (8): {closure#1}(), {closure#4}(), {closure#5}(), {closure#7}(), DashboardController, PasswordResetLinkController, NewsletterController, PageController
 
 ### Community 84 - "PageFactory"
 Cohesion: 0.14
 Nodes (5): {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}(), PageFactory
 
 ### Community 85 - "RingMaskedImage.tsx"
-Cohesion: 0.18
-Nodes (10): framer-motion@^12.23.12, framer-motion, useFramerEngine(), UseFramerEngineProps, Engine, Mode, RingMaskedImage(), RingMaskedImageProps (+2 more)
+Cohesion: 0.19
+Nodes (9): framer-motion, useFramerEngine(), UseFramerEngineProps, Engine, Mode, RingMaskedImage(), RingMaskedImageProps, RingMaskedImageDemo() (+1 more)
 
 ### Community 86 - "StripeReconciliationTest.php"
-Cohesion: 0.22
-Nodes (18): {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#17}(), {closure#18}(), {closure#3}() (+10 more)
+Cohesion: 0.21
+Nodes (19): {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#17}(), {closure#18}(), {closure#19}() (+11 more)
 
 ### Community 87 - "OrderStatusEmailsTest.php"
 Cohesion: 0.12
 Nodes (8): {closure#10}(), {closure#13}(), {closure#3}(), {closure#5}(), {closure#6}(), {closure#9}(), lifecycleJobs(), LifecycleFixtures
 
 ### Community 88 - "Card"
-Cohesion: 0.07
-Nodes (99): AbandonedCheckoutStats(), AbandonedCheckoutStatsData, CampaignStatus, CampaignStatusBadge(), VARIANT, NewsletterTabs(), readGroupHash(), STATUS_STYLES (+91 more)
+Cohesion: 0.06
+Nodes (115): @inertiajs/react, lucide-react, recharts, AbandonedCheckoutStats(), TagListInput, STATUS_STYLES, SystemPanel(), SystemTable() (+107 more)
 
-### Community 89 - "app.tsx"
+### Community 89 - "SendOrderEmail"
+Cohesion: 0.11
+Nodes (10): Entry points, i18n, Operate, Rules, Tests, Traps, SendOrderEmail, GET /api/translations/{locale}() (+2 more)
+
+### Community 90 - "DescribesOrder"
 Cohesion: 0.14
-Nodes (20): AppWrapper(), setup(), ErrorFallback(), FlashToaster(), readStored(), remember(), shown, wasShown() (+12 more)
+Nodes (4): {closure#1}(), {closure#1}(), DescribesOrder, Money
 
 ### Community 91 - "ProductReviewsDisplayTest.php"
 Cohesion: 0.19
 Nodes (7): approvedReview(), {closure#11}(), {closure#12}(), {closure#2}(), {closure#3}(), {closure#6}(), {closure#8}()
 
-### Community 92 - "ShippingRatesTest.php"
-Cohesion: 0.06
-Nodes (9): {closure#1}(), InspectsBalance, AccountBalance, balance(), {closure#17}(), {closure#2}(), {closure#20}(), {closure#27}() (+1 more)
+### Community 92 - "RateQuote"
+Cohesion: 0.09
+Nodes (13): {closure#1}(), {closure#2}(), {closure#3}(), TestShippingRates, {closure#1}(), {closure#3}(), InspectsBalance, {closure#1}() (+5 more)
 
 ### Community 93 - "dvaexpress/README.md"
-Cohesion: 0.06
-Nodes (26): Account and billing, `POST https://api.easyparcel.it/addfund/{APIKEY}`, `POST https://api.easyparcel.it/apikeyinfo/{APIKEY}`, `POST https://api.easyparcel.it/balance/{APIKEY}`, `POST https://api.easyparcel.it/newcustomer/{APIKEY}`, Coupons and cancellations, `POST https://api.easyparcel.it/checkcoupon/{APIKEY}`, `POST https://api.easyparcel.it/richiesta-storno/{APIKEY}` (+18 more)
+Cohesion: 0.10
+Nodes (21): Coupons and cancellations, `POST https://api.easyparcel.it/checkcoupon/{APIKEY}`, `POST https://api.easyparcel.it/richiesta-storno/{APIKEY}`, Error catalogue, Errors, Locations and customs, `POST https://api.easyparcel.it/pudo/{APIKEY}`, `POST https://api.easyparcel.it/taric-search/{APIKEY}` (+13 more)
 
 ### Community 96 - "NewsletterSignupFlowTest.php"
-Cohesion: 0.08
-Nodes (24): {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#15}(), {closure#16}(), {closure#17}(), {closure#18}() (+16 more)
+Cohesion: 0.09
+Nodes (14): {closure#12}(), {closure#13}(), {closure#15}(), {closure#16}(), {closure#17}(), {closure#18}(), {closure#20}(), {closure#21}() (+6 more)
 
 ### Community 97 - "Illuminate\Notifications\Messages\MailMessage"
-Cohesion: 0.39
-Nodes (3): {closure#1}(), {closure#2}(), AccountMailMessages
+Cohesion: 0.33
+Nodes (3): {closure#2}(), AccountMailMessages, {closure#2}()
 
 ### Community 98 - "Illuminate\Database\Eloquent\Factories\Factory"
 Cohesion: 0.11
@@ -785,16 +801,16 @@ Cohesion: 0.19
 Nodes (20): {closure#1}(), ReviewRequest, {closure#1}(), {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}() (+12 more)
 
 ### Community 100 - "BuildsStripeOrderFixtures"
-Cohesion: 0.06
-Nodes (12): StripeWebhookListener, {closure#1}(), {closure#3}(), SuccessPendingTest, {closure#4}(), {closure#2}(), {closure#3}(), {closure#5}() (+4 more)
+Cohesion: 0.07
+Nodes (12): StripeWebhookListener, {closure#3}(), {closure#2}(), {closure#2}(), {closure#4}(), {closure#2}(), {closure#3}(), {closure#5}() (+4 more)
 
 ### Community 102 - "ShipmentTrackingService"
-Cohesion: 0.11
-Nodes (7): {closure#3}(), {closure#6}(), {closure#7}(), ShipmentTrackingEvent, {closure#1}(), ShipmentTrackingService, {closure#8}()
+Cohesion: 0.07
+Nodes (13): {closure#3}(), {closure#6}(), TrackingStatus, Delivered, InfoReceived, InTransit, OutForDelivery, Returned (+5 more)
 
 ### Community 103 - "Address"
-Cohesion: 0.08
-Nodes (3): {closure#1}(), Address, lockedLookup()
+Cohesion: 0.07
+Nodes (11): {closure#1}(), Address, {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}(), {closure#7}() (+3 more)
 
 ### Community 104 - "components.json"
 Cohesion: 0.11
@@ -812,6 +828,10 @@ Nodes (17): compilerOptions, allowJs, baseUrl, esModuleInterop, forceConsistentC
 Cohesion: 0.08
 Nodes (20): DvaexpressProvider, DvaexpressResponseMapper, DvaexpressStatusMap, ResolvesCarrierTrackingUrl, TrackingRejected, {closure#1}(), {closure#10}(), {closure#11}() (+12 more)
 
+### Community 110 - "SystemInfo"
+Cohesion: 0.12
+Nodes (7): {closure#1}(), {closure#2}(), SystemInfo, {closure#2}(), {closure#4}(), {closure#5}(), recordQueueCheck()
+
 ### Community 112 - "CatalogueTest.php"
 Cohesion: 0.19
 Nodes (11): catalogue(), {closure#1}(), {closure#10}(), {closure#11}(), {closure#13}(), {closure#14}(), {closure#2}(), {closure#3}() (+3 more)
@@ -824,21 +844,25 @@ Nodes (6): check(), frontmatter_paths(), glob_matches(), main(), mentioned_paths
 Cohesion: 0.29
 Nodes (5): checkoutWithCoupon(), {closure#4}(), {closure#5}(), {closure#6}(), stripeSessionWasCreated()
 
-### Community 117 - "Shipment"
-Cohesion: 0.19
-Nodes (19): Shipment, awaitingShipment(), {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#15}() (+11 more)
+### Community 115 - "OrderFactory"
+Cohesion: 0.20
+Nodes (7): How it works, Operate, Orders, refunds and cancellations, Rules, Tests, Traps, OrderFactory
+
+### Community 117 - "Campaigns/Edit.tsx"
+Cohesion: 0.14
+Nodes (22): CampaignStatus, CampaignStatusBadge(), VARIANT, NewsletterTabs(), ShippingAlertsBanner(), Alert(), AlertDescription(), AlertTitle() (+14 more)
 
 ### Community 119 - "Illuminate\Support\Str"
 Cohesion: 0.09
-Nodes (5): Rules, AuthenticatedSessionController, ProfileController, LoginRequest, ProfileUpdateRequest
+Nodes (5): AuthenticatedSessionController, ConfirmablePasswordController, ProfileController, LoginRequest, ProfileUpdateRequest
 
 ### Community 120 - "VariantRestocked"
-Cohesion: 0.13
-Nodes (18): VariantRestocked, {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#15}(), {closure#16}(), {closure#17}() (+10 more)
+Cohesion: 0.12
+Nodes (17): How it works, VariantRestocked, QueueRestockNotifications, {closure#12}(), {closure#13}(), {closure#15}(), {closure#16}(), {closure#17}() (+9 more)
 
 ### Community 122 - "TestCase"
-Cohesion: 0.03
-Nodes (16): FAQPageTest, HeroImagesTest, FailureModesTest, DuplicateSessionsCommandTest, OrderMigrationsTest, ConfigHygieneTest, ContactFormTest, TransactionalMailHeadersTest (+8 more)
+Cohesion: 0.04
+Nodes (10): Privacy, GoogleAuthTest, FAQPageTest, HeroImagesTest, DuplicateSessionsCommandTest, ConfigHygieneTest, ProfileGoogleSettingsTest, TestCase (+2 more)
 
 ### Community 123 - "AuditLogTest.php"
 Cohesion: 0.13
@@ -848,9 +872,9 @@ Nodes (7): {closure#11}(), {closure#13}(), {closure#3}(), {closure#4}(), {closur
 Cohesion: 0.25
 Nodes (7): Entry points, How it works, Operate, Rules, SEO, Tests, Traps
 
-### Community 125 - "Size"
-Cohesion: 0.18
-Nodes (8): Size, {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), deleteIsRefused(), productIn()
+### Community 125 - "Category"
+Cohesion: 0.07
+Nodes (12): Category, Size, {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), deleteIsRefused() (+4 more)
 
 ### Community 126 - "LabelShippingTest.php"
 Cohesion: 0.08
@@ -868,29 +892,33 @@ Nodes (8): clickVerificationLink(), {closure#10}(), {closure#11}(), {closure#6}(
 Cohesion: 0.09
 Nodes (21): runs-on, steps, jobs, audit, name, on, pull_request, push (+13 more)
 
+### Community 133 - "ReviewFactory"
+Cohesion: 0.11
+Nodes (8): Entry points, How it works, Operate, Reviews, Rules, Tests, Traps, ReviewFactory
+
 ### Community 134 - "PickupDateTest.php"
-Cohesion: 0.09
-Nodes (18): Address, Parcel, ShipmentRequest, ShipmentBuilder, DvaexpressLabelRequestMapper, SpediamoLabelRequestMapper, {closure#10}(), {closure#15}() (+10 more)
+Cohesion: 0.07
+Nodes (28): Address, Parcel, ShipmentRequest, DvaexpressLabelRequestMapper, SpediamoLabelRequestMapper, {closure#13}(), dvaexpressShipmentRequest(), {closure#10}() (+20 more)
 
 ### Community 135 - "with"
 Cohesion: 0.10
 Nodes (19): runs-on, steps, jobs, ci, name, on, pull_request, push (+11 more)
 
 ### Community 136 - "CarrierCodeMap"
-Cohesion: 0.21
-Nodes (7): CarrierCodeMap, {closure#38}(), {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}()
+Cohesion: 0.12
+Nodes (11): {closure#1}(), {closure#1}(), {closure#2}(), {closure#3}(), CarrierCodeMap, {closure#38}(), {closure#1}(), {closure#2}() (+3 more)
 
 ### Community 137 - "spediamo/README.md"
-Cohesion: 0.29
-Nodes (4): Addresses, Resources, Spediamo API reference, Shipments
+Cohesion: 0.12
+Nodes (12): Addresses, Resources, Spediamo API reference, Shipments, `GET /v1/taxDocuments/{id}`, `GET /v1/taxDocuments/search`, `GET /v1/taxDocuments/{taxDocumentId}/pdf`, Tax Document (+4 more)
 
 ### Community 139 - "Environment"
 Cohesion: 0.14
 Nodes (11): Entry points, Environment, How it works, Operate, Rules, Tests, Traps, UserSeeder (+3 more)
 
 ### Community 140 - "ShippingService"
-Cohesion: 0.09
-Nodes (10): Rules, {closure#10}(), {closure#13}(), {closure#3}(), {closure#7}(), OrdersController, {closure#4}(), ShipInput (+2 more)
+Cohesion: 0.08
+Nodes (24): {closure#7}(), OrdersController, Shipment, ShipInput, ShipOutcome, ShippingService, awaitingShipment(), {closure#10}() (+16 more)
 
 ### Community 141 - "Geo"
 Cohesion: 0.20
@@ -905,12 +933,12 @@ Cohesion: 0.31
 Nodes (15): {closure#20}(), {closure#23}(), {closure#25}(), {closure#28}(), {closure#30}(), {closure#31}(), {closure#32}(), {closure#33}() (+7 more)
 
 ### Community 144 - "GuestCartMergeTest.php"
-Cohesion: 0.26
+Cohesion: 0.28
 Nodes (17): cartPageQuantities(), {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#15}(), {closure#16}() (+9 more)
 
-### Community 145 - "CoexistingProvidersTest.php"
-Cohesion: 0.06
-Nodes (16): {closure#14}(), {closure#2}(), NextWorkingDay, {closure#5}(), createRateDriver(), createShipment(), verifySignature(), {closure#1}() (+8 more)
+### Community 145 - "NextWorkingDay"
+Cohesion: 0.15
+Nodes (13): {closure#14}(), {closure#2}(), NextWorkingDay, {closure#5}(), {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}() (+5 more)
 
 ### Community 146 - ".fields"
 Cohesion: 0.29
@@ -929,8 +957,8 @@ Cohesion: 0.09
 Nodes (11): {closure#2}(), CookieDuration, {closure#11}(), {closure#15}(), {closure#20}(), {closure#5}(), {closure#6}(), {closure#7}() (+3 more)
 
 ### Community 154 - "Settings.php"
-Cohesion: 0.09
-Nodes (5): InvalidReviewPhoto, SettingsChanged, {closure#2}(), {closure#5}(), {closure#2}()
+Cohesion: 0.14
+Nodes (3): SettingsChanged, {closure#2}(), {closure#5}()
 
 ### Community 155 - "DeferredShippedEmailTest.php"
 Cohesion: 0.28
@@ -945,31 +973,35 @@ Cohesion: 0.21
 Nodes (12): {closure#10}(), {closure#11}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}(), {closure#7}() (+4 more)
 
 ### Community 158 - "FunnelTrackerTest.php"
-Cohesion: 0.22
-Nodes (3): addToCart(), {closure#7}(), {closure#9}()
+Cohesion: 0.20
+Nodes (4): addToCart(), {closure#7}(), {closure#8}(), {closure#9}()
 
 ### Community 159 - "Runbooks"
 Cohesion: 0.25
 Nodes (7): Change an env var, Failed migration on boot, Invariant or Stripe-reconcile alert, Queue backlog or stuck jobs, Rollback, Routine release, Runbooks
 
-### Community 160 - "OpsEventType"
+### Community 160 - "Throwable"
 Cohesion: 0.11
-Nodes (9): OpsEventType, AddToCart, CheckoutStarted, PaymentStarted, StripeWebhook, DailyDigest, FunnelTracker, OpsEventFactory (+1 more)
+Nodes (9): {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}(), {closure#7}(), {closure#8}(), RateProviderUnavailable (+1 more)
 
 ### Community 161 - "OrdersController.php"
-Cohesion: 0.06
-Nodes (5): OrderTransitions, InvalidOrderTransition, {closure#6}(), {closure#5}(), Revenue
+Cohesion: 0.09
+Nodes (7): OrderTransitions, InvalidOrderTransition, {closure#10}(), {closure#13}(), {closure#6}(), {closure#5}(), Revenue
 
 ### Community 162 - "steps"
 Cohesion: 0.11
 Nodes (17): jobs, quality, name, on, pull_request, push, permissions, contents (+9 more)
 
-### Community 164 - "CustomersController.php"
+### Community 163 - "Cart"
+Cohesion: 0.11
+Nodes (4): Cart, {closure#1}(), {closure#2}(), CheckoutTotals
+
+### Community 164 - "OrderFinancialEdit"
 Cohesion: 0.14
-Nodes (6): {closure#1}(), {closure#4}(), {closure#5}(), {closure#7}(), {closure#1}(), {closure#2}()
+Nodes (4): OrderFinancialEdit, OrderEditRefused, RefundRefused, {closure#1}()
 
 ### Community 165 - "CartController"
-Cohesion: 0.25
+Cohesion: 0.21
 Nodes (3): CartController, {closure#2}(), {closure#4}()
 
 ### Community 166 - "CheckoutDetailsSummaryTest.php"
@@ -977,44 +1009,44 @@ Cohesion: 0.21
 Nodes (4): CheckoutDetailsSummaryTest, {closure#1}(), {closure#3}(), {closure#4}()
 
 ### Community 167 - "Admin settings"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (10): Admin settings, Change recipes, Entry points, How it works, Operate, Rules, Tests, Traps (+2 more)
 
-### Community 168 - "vite.config.ts"
-Cohesion: 0.12
-Nodes (11): laravel-vite-plugin@^3.2.0, @sentry/vite-plugin@^11.9.0, @tailwindcss/vite@^4.3.3, vite@^8.3.5, @vitejs/plugin-react@^6.1.2, laravel-vite-plugin, @sentry/vite-plugin, @tailwindcss/vite (+3 more)
+### Community 168 - "OrderCreationServiceTest.php"
+Cohesion: 0.08
+Nodes (7): CheckoutTest, {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), lockedLookup()
 
 ### Community 170 - "SpediamoRateProvider"
-Cohesion: 0.06
-Nodes (21): {closure#1}(), {closure#3}(), {closure#4}(), SpediamoIssueMapper, {closure#1}(), {closure#2}(), {closure#3}(), SpediamoRateProvider (+13 more)
+Cohesion: 0.14
+Nodes (9): {closure#4}(), SpediamoIssueMapper, SpediamoRateProvider, RateRejected, ShippingIssue, {closure#10}(), {closure#2}(), {closure#5}() (+1 more)
 
-### Community 171 - "sentry.ts"
-Cohesion: 0.23
-Nodes (11): @sentry/react@^11.9.0, @sentry/react, AuthProps, FeedbackLabels, initSentry(), SentryConfig, startReplayIfConsented(), tagVisitor() (+3 more)
+### Community 171 - "app.tsx"
+Cohesion: 0.15
+Nodes (20): @sentry/react, AppWrapper(), setup(), ErrorFallback(), ToastContainer(), ToastProvider(), clearPreferences(), CookieConsentProps (+12 more)
 
 ### Community 172 - "EmailTranslationsTest.php"
 Cohesion: 0.29
 Nodes (7): {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}(), emailKeys(), emailKeysUsedInCode(), placeholdersOf()
 
 ### Community 173 - "CheckoutController.php"
-Cohesion: 0.16
-Nodes (7): AddressController, {closure#2}(), {closure#3}(), {closure#4}(), NotificationPreferenceController, AddressRules, ItalianProvinces
+Cohesion: 0.13
+Nodes (8): AddressController, {closure#2}(), {closure#3}(), {closure#4}(), AddressRules, {closure#1}(), {closure#2}(), ItalianProvinces
 
 ### Community 174 - "PromotionCodeRulesTest.php"
 Cohesion: 0.26
 Nodes (10): {closure#10}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}(), {closure#7}(), {closure#8}(), {closure#9}() (+2 more)
 
 ### Community 175 - "Setting"
-Cohesion: 0.11
-Nodes (11): CheckStripeConfig, Setting, StripeService, {closure#2}(), {closure#7}(), {closure#12}(), {closure#2}(), {closure#3}() (+3 more)
+Cohesion: 0.15
+Nodes (10): CheckStripeConfig, Setting, StripeService, {closure#12}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}() (+2 more)
 
-### Community 176 - "ReviewRequests"
-Cohesion: 0.23
-Nodes (4): {closure#1}(), SendReviewRequests, {closure#1}(), ReviewRequests
+### Community 176 - "ContactMessage"
+Cohesion: 0.15
+Nodes (4): ContactMessage, {closure#3}(), {closure#19}(), ContactFormTest
 
 ### Community 177 - "AccountNotificationQueueTest.php"
-Cohesion: 0.12
-Nodes (17): UserNotificationKind, PasswordReset, VerifyEmail, {closure#1}(), SendUserNotification, {closure#10}(), {closure#12}(), {closure#14}() (+9 more)
+Cohesion: 0.14
+Nodes (15): UserNotificationKind, VerifyEmail, SendUserNotification, {closure#10}(), {closure#12}(), {closure#14}(), {closure#16}(), {closure#17}() (+7 more)
 
 ### Community 179 - "scripts"
 Cohesion: 0.20
@@ -1025,8 +1057,8 @@ Cohesion: 0.20
 Nodes (9): emails.layouts.base, emails.partials.address, emails.partials.button, emails.partials.facts, emails.partials.items, emails.partials.paragraph, emails.partials.section-title, emails.partials.totals (+1 more)
 
 ### Community 181 - "generate_dvaexpress_docs.py"
-Cohesion: 0.18
-Nodes (9): generate(), json_type(), main(), render_document(), render_readme(), response_shape(), sanitize_snapshot(), section_fragments() (+1 more)
+Cohesion: 0.20
+Nodes (6): generate(), main(), render_readme(), sanitize_snapshot(), section_fragments(), source_version()
 
 ### Community 183 - "ShipGuardTest.php"
 Cohesion: 0.26
@@ -1056,17 +1088,17 @@ Nodes (8): emails.layouts.base, emails.partials.address, emails.partials.button,
 Cohesion: 0.20
 Nodes (3): {closure#4}(), {closure#7}(), inertiaHeaders()
 
+### Community 191 - "AdminSubscribersTest.php"
+Cohesion: 0.13
+Nodes (11): adminSubscriber(), {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#15}(), {closure#17}() (+3 more)
+
 ### Community 192 - "scripts"
 Cohesion: 0.25
 Nodes (8): scripts, dev, dev:ssr, post-autoload-dump, post-create-project-cmd, post-root-package-install, post-update-cmd, test
 
-### Community 193 - "compact_request_table"
-Cohesion: 0.33
-Nodes (10): compact_request_table(), direct_children(), generic_table(), markdown_table(), normalized(), render_operation(), request_tables(), response_tables() (+2 more)
-
-### Community 194 - "Illuminate\Database\Eloquent\Model"
-Cohesion: 0.05
-Nodes (13): How it works, AuditLog, {closure#1}(), {closure#2}(), {closure#3}(), {closure#1}(), OpsEvent, Page (+5 more)
+### Community 194 - "How it works"
+Cohesion: 0.22
+Nodes (4): How it works, RecordAdminLogin, AdminAuditObserver, AuditLogger
 
 ### Community 195 - "RegeneratesSitemap"
 Cohesion: 0.27
@@ -1080,9 +1112,9 @@ Nodes (6): runAllTests(), testAnimationMethod(), testFPS(), testIOSDetection(), 
 Cohesion: 0.25
 Nodes (7): emails.layouts.base, emails.partials.address, emails.partials.button, emails.partials.items, emails.partials.paragraph, emails.partials.section-title, emails.partials.totals
 
-### Community 200 - "Admin/Reviews/Index.tsx"
-Cohesion: 0.11
-Nodes (41): FIELDS, INPUTS, Props, recipientField(), seed(), ShippingIssues(), ConfirmDialog(), ConfirmDialogProps (+33 more)
+### Community 200 - "SettingsCommandsTest.php"
+Cohesion: 0.16
+Nodes (5): ClearAllCache, {closure#1}(), {closure#2}(), {closure#3}(), legacySecretRows()
 
 ### Community 201 - "scheduler"
 Cohesion: 0.18
@@ -1108,9 +1140,9 @@ Nodes (5): {closure#1}(), {closure#2}(), {closure#3}(), {closure#5}(), reviewApp
 Cohesion: 0.36
 Nodes (9): assertOrderKept(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#6}(), {closure#7}(), {closure#8}(), deleteAccount() (+1 more)
 
-### Community 212 - "ClaimGuestOrders"
-Cohesion: 0.07
-Nodes (16): Inertia v3, Auth, Entry points, How it works, Operate, Tests, Traps, ClaimGuestOrders (+8 more)
+### Community 212 - "OrderStatusConsistencyTest"
+Cohesion: 0.10
+Nodes (9): Auth, Entry points, How it works, Operate, Tests, Traps, ClaimGuestOrders, MonitorFailedLogin (+1 more)
 
 ### Community 213 - "order-cancelled.blade.php"
 Cohesion: 0.33
@@ -1133,12 +1165,12 @@ Cohesion: 0.40
 Nodes (5): autoload, psr-4, App\\, Database\\Factories\\, Database\\Seeders\\
 
 ### Community 221 - ".status"
-Cohesion: 0.14
-Nodes (14): `DELETE /v1/shipments`, `DELETE /v1/shipments/{ids}`, `GET /v1/shipments/{id}`, `GET /v1/shipments/search/archived`, `GET /v1/shipments/search/{status}`, `GET /v1/shipments/settings`, `GET /v1/shipments/stream/{status}`, `GET /v1/shipments/tracking` (+6 more)
+Cohesion: 0.20
+Nodes (12): `DELETE /v1/shipments`, `DELETE /v1/shipments/{ids}`, `GET /v1/shipments/{id}`, `GET /v1/shipments/search/{status}`, `GET /v1/shipments/stream/{status}`, `GET /v1/shipments/tracking`, `PATCH /v1/shipments/{id}`, `POST /v1/shipments` (+4 more)
 
-### Community 222 - "Products/Edit.tsx"
-Cohesion: 0.09
-Nodes (25): Props, SafetyInformationField(), INPUT_TYPES, addPhotos(), formatBytes(), PHOTO_TYPES, PhotoLimits, PhotoProblem (+17 more)
+### Community 222 - "ReviewPhotoInput.tsx"
+Cohesion: 0.29
+Nodes (9): addPhotos(), formatBytes(), PHOTO_TYPES, PhotoLimits, PhotoProblem, ReviewPhotoInput(), ReviewPhotoInputProps, limits (+1 more)
 
 ### Community 223 - "Illuminate\Database\Migrations\Migration"
 Cohesion: 0.10
@@ -1146,23 +1178,27 @@ Nodes (4): {closure#1}(), {closure#1}(), {closure#1}(), {closure#1}()
 
 ### Community 224 - "Illuminate\Http\Request"
 Cohesion: 0.07
-Nodes (8): CategoriesAndSizesController, NewsletterSubscribersController, ProductDescriptionController, SettingsController, WishlistController, DetectLanguage, TrackingWebhookController, RegistrationAutoLogin
+Nodes (13): CategoriesAndSizesController, ProductDescriptionController, SettingsController, ShippingQuotesController, VerificationStatusController, Controller, HealthController, NewsletterPreferenceController (+5 more)
 
 ### Community 226 - "services"
 Cohesion: 0.18
 Nodes (10): external, image, networks, restart, volumes, networks, default, dokploy-network (+2 more)
 
 ### Community 227 - "Closure"
-Cohesion: 0.05
-Nodes (22): How it works, GuestOrderController, RestockUnsubscribeController, AdminMiddleware, AssignRequestId, {closure#1}(), Authenticate, CaptureGuestSessionId (+14 more)
+Cohesion: 0.04
+Nodes (25): Rules, How it works, GuestOrderController, RestockUnsubscribeController, AdminMiddleware, AssignRequestId, {closure#1}(), Authenticate (+17 more)
 
-### Community 229 - "AdminOrderVatTest.php"
-Cohesion: 0.22
-Nodes (3): Vat, {closure#2}(), {closure#3}()
+### Community 229 - "OrderCreationService.php"
+Cohesion: 0.20
+Nodes (3): {closure#2}(), Vat, {closure#2}()
 
 ### Community 230 - "args"
 Cohesion: 0.29
 Nodes (11): build, SENTRY_AUTH_TOKEN, SENTRY_ORG, SENTRY_PROJECT, SENTRY_URL, args, context, dockerfile (+3 more)
+
+### Community 231 - "BuildsStripeOrderFixtures"
+Cohesion: 0.08
+Nodes (5): {closure#1}(), {closure#3}(), SuccessPendingTest, SuccessPageAndFlashTest, BuildsStripeOrderFixtures
 
 ### Community 232 - "ProductListPerPageTest.php"
 Cohesion: 0.21
@@ -1185,12 +1221,16 @@ Cohesion: 0.40
 Nodes (4): emails.layouts.base-text, emails.partials.address-text, emails.partials.items-text, emails.partials.withdrawal-text
 
 ### Community 240 - "NewsletterSubscriber"
-Cohesion: 0.05
-Nodes (43): Rules, {closure#3}(), {closure#4}(), NewsletterPreferenceController, NewsletterConfirm, NewsletterSubscriber, {closure#1}(), {closure#2}() (+35 more)
+Cohesion: 0.07
+Nodes (40): {closure#3}(), {closure#4}(), NewsletterConfirm, NewsletterSubscriber, {closure#1}(), {closure#2}(), {closure#3}(), MarketingConsent (+32 more)
+
+### Community 241 - ".url"
+Cohesion: 0.16
+Nodes (4): {closure#7}(), {closure#1}(), GET /robots.txt(), {closure#1}()
 
 ### Community 242 - "ReviewPhotoProcessor"
-Cohesion: 0.21
-Nodes (4): {closure#3}(), ReviewController, {closure#1}(), ReviewPhotoProcessor
+Cohesion: 0.12
+Nodes (5): CheckoutRecoveryController, {closure#3}(), ReviewController, {closure#1}(), ReviewPhotoProcessor
 
 ### Community 243 - "ProductDescriptionPropsTest.php"
 Cohesion: 0.33
@@ -1200,17 +1240,17 @@ Nodes (6): {closure#2}(), {closure#3}(), {closure#5}(), {closure#6}(), {closure#
 Cohesion: 0.19
 Nodes (8): {closure#11}(), {closure#12}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#9}(), trkShipBody()
 
-### Community 246 - "Tax Document"
-Cohesion: 0.33
-Nodes (5): `GET /v1/taxDocuments/{id}`, `GET /v1/taxDocuments/search`, `GET /v1/taxDocuments/{taxDocumentId}/pdf`, Tax Document, Tax documents
+### Community 246 - "File structure"
+Cohesion: 0.13
+Nodes (14): Facts this plan relies on (checked 2026-11-30), File structure, Known limits, Sentry autofix (real time) Implementation Plan, Task 10: Docs and cleanup (Steps 1-4 go in before Task 8b; the deletion after the dry runs), Task 1: Rulesets on `main` and `sandbox` (needs the owner's yes; changes how the owner pushes), Task 2: Make the cloud-only guard hook committable, Task 4: Sentry relay Worker (TDD) (+6 more)
 
 ### Community 247 - "Illuminate\Support\Facades\Schema"
 Cohesion: 0.10
 Nodes (5): {closure#1}(), {closure#1}(), {closure#1}(), {closure#1}(), {closure#1}()
 
 ### Community 249 - "HasLogo"
-Cohesion: 0.10
-Nodes (9): AbandonedCheckoutReminder, {closure#1}(), NewOrderAlert, OversoldOrderAlert, TestEmail, HasLogo, Money, {closure#8}() (+1 more)
+Cohesion: 0.13
+Nodes (5): AbandonedCheckoutReminder, OversoldOrderAlert, TestEmail, HasLogo, {closure#18}()
 
 ### Community 250 - "CartQuantityLimitTest.php"
 Cohesion: 0.30
@@ -1221,8 +1261,8 @@ Cohesion: 0.20
 Nodes (10): environment, image, networks, restart, volumes, MYSQL_DATABASE, MYSQL_PASSWORD, MYSQL_ROOT_PASSWORD (+2 more)
 
 ### Community 254 - "PendingUserVerification"
-Cohesion: 0.07
-Nodes (9): SendTestVerificationEmail, PendingUserVerification, PendingUserEmailVerification, {closure#15}(), {closure#16}(), {closure#17}(), {closure#2}(), registerForStatusPolling() (+1 more)
+Cohesion: 0.06
+Nodes (10): SendTestVerificationEmail, RegisteredUserController, PendingUserVerification, PendingUserEmailVerification, {closure#15}(), {closure#16}(), {closure#17}(), registerForStatusPolling() (+2 more)
 
 ### Community 256 - "admin-oversold-order.blade.php"
 Cohesion: 0.50
@@ -1261,32 +1301,28 @@ Cohesion: 0.67
 Nodes (3): extra, laravel, dont-discover
 
 ### Community 277 - "translation-guard.test.ts"
-Cohesion: 0.29
+Cohesion: 0.39
 Nodes (4): fakeDocument, FakeNode, movedNode(), page
 
 ### Community 278 - "2. Feature ideas (19)"
-Cohesion: 0.13
-Nodes (11): Catalog and inventory, Entry points, How it works, Operate, Rules, Tests, {closure#1}(), {closure#2}() (+3 more)
+Cohesion: 0.19
+Nodes (5): {closure#1}(), {closure#2}(), {closure#4}(), {closure#6}(), StockService
 
 ### Community 304 - "OrderEventsTest.php"
-Cohesion: 0.12
-Nodes (11): {closure#10}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}(), {closure#7}(), {closure#8}() (+3 more)
+Cohesion: 0.27
+Nodes (10): {closure#10}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}(), {closure#7}(), {closure#8}() (+2 more)
 
 ### Community 370 - "ShipmentRequest"
-Cohesion: 0.07
-Nodes (26): CancelsShipments, ConfirmsPayment, FakeLabelProvider, LabelDocument, ShipmentResult, LabelProviderUnavailable, LabelRejected, SpediamoLabelProvider (+18 more)
-
-### Community 371 - "PromotionService"
-Cohesion: 0.11
-Nodes (8): Checkout and payments, Entry points, How it works, Operate, Tests, PromotionController, CheckoutRecoveryController, PromotionService
+Cohesion: 0.12
+Nodes (19): SpediamoLabelProvider, {closure#3}(), {closure#1}(), {closure#11}(), {closure#12}(), {closure#15}(), {closure#18}(), {closure#20}() (+11 more)
 
 ### Community 373 - "queue"
 Cohesion: 0.22
 Nodes (9): command, depends_on, env_file, networks, restart, stop_grace_period, stop_signal, volumes (+1 more)
 
-### Community 375 - "Addresses"
-Cohesion: 0.22
-Nodes (9): Addresses, `DELETE /v1/addresses`, `DELETE /v1/addresses/{ids}`, `GET /v1/addresses/{id}`, `GET /v1/addresses/settings`, `GET /v1/addresses/stream`, `POST /v1/addresses`, `PUT /v1/addresses/{id}` (+1 more)
+### Community 375 - "ShipmentBuilder"
+Cohesion: 0.19
+Nodes (10): ShipmentBuilder, Addresses, `DELETE /v1/addresses`, `DELETE /v1/addresses/{ids}`, `GET /v1/addresses/{id}`, `GET /v1/addresses/settings`, `GET /v1/addresses/stream`, `POST /v1/addresses` (+2 more)
 
 ### Community 376 - "queue"
 Cohesion: 0.25
@@ -1299,6 +1335,10 @@ Nodes (8): depends_on, env_file, networks, restart, volumes, condition, db, app
 ### Community 379 - "healthcheck"
 Cohesion: 0.29
 Nodes (8): healthcheck, interval, retries, start_period, test, timeout, healthcheck, healthcheck
+
+### Community 380 - "SpediamoProvider"
+Cohesion: 0.20
+Nodes (5): {closure#2}(), SpediamoProvider, {closure#11}(), {closure#31}(), {closure#4}()
 
 ### Community 381 - "RiderGalleryTest.php"
 Cohesion: 0.27
@@ -1315,6 +1355,10 @@ Nodes (7): command, env_file, networks, restart, stop_signal, volumes, scheduler
 ### Community 387 - "0001_01_01_000002_create_jobs_table.php"
 Cohesion: 0.33
 Nodes (3): {closure#1}(), {closure#2}(), {closure#3}()
+
+### Community 389 - "AutofixGuardTest"
+Cohesion: 0.25
+Nodes (3): Task 3: Guard hook (TDD), AutofixGuardTest, run_guard()
 
 ### Community 391 - "app"
 Cohesion: 0.40
@@ -1340,21 +1384,25 @@ Nodes (4): start_period, test, healthcheck, healthcheck
 Cohesion: 0.50
 Nodes (4): x-app-common, env_file, restart, volumes
 
-### Community 398 - "spediamo/waybills.md"
-Cohesion: 0.50
-Nodes (3): `GET /v1/waybills/{shipmentId}/pdf`, Waybill, Waybills
+### Community 398 - "devDependencies"
+Cohesion: 0.14
+Nodes (14): devDependencies, eslint, eslint-config-prettier, @eslint/js, eslint-plugin-i18next, eslint-plugin-react, eslint-plugin-react-hooks, prettier (+6 more)
 
 ### Community 399 - "Deploying with Dokploy"
 Cohesion: 0.40
 Nodes (4): Deploying with Dokploy, Safety rules, Two stacks, Verifying and troubleshooting
 
-### Community 402 - "ShipmentUndoE2ETest.php"
-Cohesion: 0.31
-Nodes (7): {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}(), {closure#7}(), createPaidProcessingOrder()
+### Community 401 - "AddressFactory"
+Cohesion: 0.15
+Nodes (8): Email, newsletter and abandoned-checkout reminders, Entry points, How it works, Operate, Rules, Tests, Traps, AddressFactory
 
-### Community 403 - "HealthEndpointTest.php"
-Cohesion: 0.36
-Nodes (4): {closure#2}(), {closure#4}(), {closure#5}(), recordQueueCheck()
+### Community 402 - "VariantLabelTest.php"
+Cohesion: 0.21
+Nodes (11): {closure#1}(), {closure#10}(), {closure#11}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}(), {closure#7}() (+3 more)
+
+### Community 403 - "worker.test.js"
+Cohesion: 0.23
+Nodes (7): encoder, fetch(), fireRoutine(), isSignedBySentry(), issueIdToFix(), env, handle()
 
 ### Community 405 - "2026_10_19_100000_add_tracking_driver_to_orders_table.php"
 Cohesion: 0.33
@@ -1364,49 +1412,73 @@ Nodes (3): {closure#1}(), {closure#2}(), {closure#3}()
 Cohesion: 0.29
 Nodes (4): {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}()
 
-### Community 407 - "Orders, refunds and cancellations"
-Cohesion: 0.33
-Nodes (5): How it works, Operate, Orders, refunds and cancellations, Tests, Traps
+### Community 407 - "FailureModesTest"
+Cohesion: 0.20
+Nodes (7): Entry points, Operate, Ops and observability, Rules, Tests, Traps, FailureModesTest
 
 ### Community 408 - "0001_01_01_000000_create_users_table.php"
 Cohesion: 0.33
 Nodes (3): {closure#1}(), {closure#2}(), {closure#3}()
 
 ### Community 415 - "LegacyMigrationTest.php"
-Cohesion: 0.12
-Nodes (9): ClearAllCache, {closure#6}(), legacyFixtures(), seedLegacyRows(), storedValue(), {closure#1}(), {closure#2}(), {closure#3}() (+1 more)
+Cohesion: 0.21
+Nodes (4): {closure#6}(), legacyFixtures(), seedLegacyRows(), storedValue()
+
+### Community 417 - "PublicLinkDaysTest.php"
+Cohesion: 0.27
+Nodes (5): {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), publicLinkExpiresInDays()
 
 ### Community 419 - "use-appearance.tsx"
-Cohesion: 0.23
-Nodes (14): Appearance, applyTheme(), handleSystemThemeChange(), initializeTheme(), mediaQuery(), prefersDark(), setCookie(), useAppearance() (+6 more)
+Cohesion: 0.42
+Nodes (9): Appearance, applyTheme(), handleSystemThemeChange(), initializeTheme(), mediaQuery(), prefersDark(), setCookie(), useAppearance() (+1 more)
 
 ### Community 423 - "ProductStockConcurrencyTest.php"
 Cohesion: 0.37
 Nodes (11): {closure#10}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#6}(), {closure#8}(), {closure#9}(), stockEditFixture() (+3 more)
 
+### Community 424 - ".shippedFingerprint"
+Cohesion: 0.29
+Nodes (6): {closure#13}(), {closure#15}(), {closure#16}(), {closure#2}(), {closure#1}(), {closure#2}()
+
+### Community 430 - "Rules"
+Cohesion: 0.33
+Nodes (5): Checkout and payments, Entry points, Operate, Rules, Tests
+
+### Community 433 - "Account and billing"
+Cohesion: 0.33
+Nodes (5): Account and billing, `POST https://api.easyparcel.it/addfund/{APIKEY}`, `POST https://api.easyparcel.it/apikeyinfo/{APIKEY}`, `POST https://api.easyparcel.it/balance/{APIKEY}`, `POST https://api.easyparcel.it/newcustomer/{APIKEY}`
+
+### Community 434 - "Sentry autofix"
+Cohesion: 0.40
+Nodes (4): Never, Sentry autofix, Steps, Untrusted input
+
+### Community 437 - "optionalDependencies"
+Cohesion: 0.50
+Nodes (4): optionalDependencies, lightningcss-linux-x64-gnu, @rollup/rollup-linux-x64-gnu, @tailwindcss/oxide-linux-x64-gnu
+
 ### Community 441 - "web.php"
-Cohesion: 0.05
-Nodes (9): ContactController, DashboardController, {closure#3}(), {closure#4}(), HomeController, {closure#5}(), {closure#9}(), GET /checkout() (+1 more)
+Cohesion: 0.04
+Nodes (13): ContactController, DashboardController, {closure#3}(), {closure#4}(), HomeController, {closure#12}(), {closure#5}(), {closure#6}() (+5 more)
 
 ### Community 446 - "SentryEventFilterTest.php"
 Cohesion: 0.24
 Nodes (7): SentryEventFilter, {closure#1}(), {closure#2}(), {closure#4}(), {closure#5}(), {closure#7}(), sentryEventFor()
 
 ### Community 448 - "SpediamoResponseMapperTest.php"
-Cohesion: 0.09
-Nodes (21): {closure#2}(), SpediamoProvider, SpediamoResponseMapper, SpediamoStatusMap, {closure#11}(), {closure#31}(), {closure#4}(), {closure#1}() (+13 more)
+Cohesion: 0.27
+Nodes (13): {closure#1}(), {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#2}(), {closure#3}() (+5 more)
 
 ### Community 453 - "CustomerTrackingTest.php"
 Cohesion: 0.24
 Nodes (8): {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}(), {closure#7}(), {closure#9}(), trackedOrder()
 
-### Community 460 - "Element"
-Cohesion: 0.25
-Nodes (13): cell_markdown(), collapse(), Element, element_label(), first_descendant(), first_preformatted(), has_class(), markdown_text() (+5 more)
+### Community 460 - "generate_dvaexpress_docs.py"
+Cohesion: 0.17
+Nodes (26): cell_markdown(), collapse(), compact_request_table(), direct_children(), Element, element_label(), first_descendant(), first_preformatted() (+18 more)
 
 ### Community 463 - "CLAUDE.md"
 Cohesion: 0.07
-Nodes (26): Application Structure & Architecture, Artisan, Conventions, Deployment, Deployment, Do Things the Laravel Way, Documentation Files, Foundational Context (+18 more)
+Nodes (27): Application Structure & Architecture, Artisan, Conventions, Deployment, Deployment, Do Things the Laravel Way, Documentation Files, Foundational Context (+19 more)
 
 ### Community 467 - "OrderTransitionsTest.php"
 Cohesion: 0.10
@@ -1429,28 +1501,28 @@ Cohesion: 0.33
 Nodes (9): {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}(), {closure#7}(), {closure#8}(), {closure#9}() (+1 more)
 
 ### Community 550 - "useGsapEngine.ts"
-Cohesion: 0.33
-Nodes (4): gsap@^3.15.0, gsap, useGsapEngine(), UseGsapEngineProps
+Cohesion: 0.40
+Nodes (3): gsap, useGsapEngine(), UseGsapEngineProps
 
 ## Knowledge Gaps
-- **127 isolated node(s):** `Delivered`, `InfoReceived`, `InTransit`, `OutForDelivery`, `Returned` (+122 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2535 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **192 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **143 isolated node(s):** `php`, `AddToCart`, `CheckoutStarted`, `PaymentStarted`, `StripeWebhook` (+138 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2620 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **194 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Order` connect `Order` to `Inertia\Testing\AssertableInertia`, `Illuminate\Database\Eloquent\Relations\BelongsTo`, `Illuminate\Support\Facades\Http`, `TrackingStatus`, `Illuminate\Console\Command`, `Throwable`, `MailInfrastructureTest.php`, `EmailRenderingMatrixTest.php`, `InvariantCheckerTest.php`, `Refund`, `TrackingProviderContractTest.php`, `ShippingRatesTest.php`, `OrderCreationService`, `LifecycleMailTest.php`, `Illuminate\Database\Seeder`, `RefundTest.php`, `EmailService`, `TrackingManager`, `ReviewPhotosTest.php`, `SyncTrackingTest.php`, `CheckoutSnapshot`, `PaidCancellationTest.php`, `OrderEmailDeliveryTest.php`, `ProductVariant`, `TrackingWebhookTest.php`, `TrackingProviderContractTest.php`, `ShipFormTest.php`, `CustomerOrderPayloadTest.php`, `BackInStockTest.php`, `Cart`, `OrderEditGuardsTest.php`, `Controller`, `StripeReconciliationTest.php`, `OrderStatusEmailsTest.php`, `DescribesOrder`, `CheckoutSuccessOrderTest`, `ReviewRequestEmailTest.php`, `BuildsStripeOrderFixtures`, `ShipmentTrackingService`, `Address`, `AdminListPaginationTest.php`, `ShippingAndVatTest`, `CouponRecheckAtPaymentTest.php`, `OrderFactory`, `Shipment`, `VariantRestocked`, `TestCase`, `FreeShippingThresholdTest`, `AdminDashboardTest.php`, `OrderItemFactory.php`, `PickupDateTest.php`, `ShippingService`, `CoexistingProvidersTest.php`, `GuestOrderPageTest`, `AdminShippedEmailTest.php`, `DeferredShippedEmailTest.php`, `OpsEventType`, `OrdersController.php`, `CustomersController.php`, `SpediamoRateProvider`, `PromotionCodeRulesTest.php`, `ReviewRequests`, `DailyDigestTest.php`, `ShipGuardTest.php`, `OrderStatusConsistencyTest`, `Illuminate\Database\Eloquent\Model`, `ReviewAutoApproveTest.php`, `AccountDeletionKeepsOrdersTest.php`, `Closure`, `AdminOrderVatTest.php`, `AdminTrackingCarrierTest.php`, `HasLogo`, `2. Feature ideas (19)`, `OrderEventsTest.php`, `CustomersTest.php`, `PromotionService`, `ReconcileStripe.php`, `ShipmentUndoE2ETest.php`, `ProductStockConcurrencyTest.php`, `CustomerTrackingTest.php`, `OrderTransitionsTest.php`, `PaymentStatusEditTest.php`?**
-  _High betweenness centrality (0.238) - this node is a cross-community bridge._
-- **What connects `Delivered`, `InfoReceived`, `InTransit` to the rest of the system?**
-  _127 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `Order` connect `Order` to `Inertia\Testing\AssertableInertia`, `Illuminate\Database\Eloquent\Model`, `Illuminate\Support\Facades\Cache`, `TrackingStatus`, `Illuminate\Console\Command`, `Illuminate\Support\Facades\Log`, `MailInfrastructureTest.php`, `EmailRenderingMatrixTest.php`, `InvariantCheckerTest.php`, `Refund`, `TrackingProviderContractTest.php`, `ShippingRatesTest.php`, `OrderCreationService`, `LifecycleMailTest.php`, `Illuminate\Database\Seeder`, `RefundTest.php`, `DailyDigestTest.php`, `EmailRenderingMatrixTest.php`, `EmailService`, `ReviewPhotosTest.php`, `SyncTrackingTest.php`, `CheckoutSnapshot`, `PaidCancellationTest.php`, `OrderEmailDeliveryTest.php`, `ProductVariant`, `CoexistingProvidersTest.php`, `Illuminate\Http\RedirectResponse`, `TrackingWebhookTest.php`, `TrackingProviderContractTest.php`, `ShipFormTest.php`, `CustomerOrderPayloadTest.php`, `BackInStockTest.php`, `OrderEditGuardsTest.php`, `Inertia\Response`, `StripeReconciliationTest.php`, `OrderStatusEmailsTest.php`, `SendOrderEmail`, `DescribesOrder`, `RateQuote`, `CheckoutSuccessOrderTest`, `ReviewRequestEmailTest.php`, `BuildsStripeOrderFixtures`, `ShipmentTrackingService`, `Address`, `AdminListPaginationTest.php`, `ShippingAndVatTest`, `CouponRecheckAtPaymentTest.php`, `TestCase`, `Category`, `LabelShippingTest.php`, `FreeShippingThresholdTest`, `AdminDashboardTest.php`, `PickupDateTest.php`, `ShippingService`, `NextWorkingDay`, `GuestOrderPageTest`, `AdminShippedEmailTest.php`, `Settings.php`, `DeferredShippedEmailTest.php`, `OrdersController.php`, `OrderFinancialEdit`, `OrderCreationServiceTest.php`, `CheckoutController.php`, `PromotionCodeRulesTest.php`, `ShipGuardTest.php`, `Illuminate\Support\Facades\Http`, `ReviewAutoApproveTest.php`, `AccountDeletionKeepsOrdersTest.php`, `OrderStatusConsistencyTest`, `.status`, `Illuminate\Http\Request`, `Closure`, `OrderCreationService.php`, `BuildsStripeOrderFixtures`, `AdminTrackingCarrierTest.php`, `HasLogo`, `2. Feature ideas (19)`, `OrderEventsTest.php`, `CustomersTest.php`, `PromotionService`, `ShipmentBuilder`, `VariantLabelTest.php`, `PublicLinkDaysTest.php`, `OrderFactory.php`, `SpediamoResponseMapper`, `ProductStockConcurrencyTest.php`, `OrderItemFactory.php`, `web.php`, `CustomerTrackingTest.php`, `OrderTransitionsTest.php`, `PaymentStatusEditTest.php`?**
+  _High betweenness centrality (0.202) - this node is a cross-community bridge._
+- **What connects `php`, `AddToCart`, `CheckoutStarted` to the rest of the system?**
+  _143 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `TrackingRequest` be split into smaller, more focused modules?**
+  _Cohesion score 0.14366998577524892 - nodes in this community are weakly interconnected._
+- **Why does `User` connect `User` to `Inertia\Testing\AssertableInertia`, `WelcomeEmail`, `Illuminate\Database\Eloquent\Model`, `Illuminate\Http\Client\Request`, `Illuminate\Console\Command`, `Illuminate\Support\Facades\Log`, `MailInfrastructureTest.php`, `EmailRenderingMatrixTest.php`, `Product`, `Refund`, `TrackingProviderContractTest.php`, `ShippingRatesTest.php`, `Settings`, `LifecycleMailTest.php`, `Illuminate\Database\Seeder`, `CampaignsTest.php`, `RefundTest.php`, `EmailRenderingMatrixTest.php`, `EmailService`, `ReviewMedia`, `TrackingManager`, `settings`, `ReviewPhotosTest.php`, `SettingsServiceProvider.php`, `CheckoutSnapshot`, `PaidCancellationTest.php`, `.product`, `OrderEmailDeliveryTest.php`, `ProductVariant`, `CoexistingProvidersTest.php`, `Illuminate\Http\RedirectResponse`, `AdminSettingsControllerTest.php`, `ShipFormTest.php`, `ShipmentTrackingServiceTest.php`, `CustomerOrderPayloadTest.php`, `BackInStockTest.php`, `CheckoutController`, `OrderEditGuardsTest.php`, `Inertia\Response`, `OrderStatusEmailsTest.php`, `ProductReviewsDisplayTest.php`, `NewsletterSignupFlowTest.php`, `Illuminate\Database\Eloquent\Factories\Factory`, `ReviewRequestEmailTest.php`, `BuildsStripeOrderFixtures`, `Address`, `AdminListPaginationTest.php`, `ShippingAndVatTest`, `CouponRecheckAtPaymentTest.php`, `Illuminate\Support\Str`, `VariantRestocked`, `TestCase`, `AuditLogTest.php`, `Category`, `LabelShippingTest.php`, `FreeShippingThresholdTest`, `AdminDashboardTest.php`, `VerificationStatusLoginBypassTest.php`, `ReviewFactory`, `PickupDateTest.php`, `Environment`, `ShippingService`, `restockProduct`, `GuestCartMergeTest.php`, `NextWorkingDay`, `Illuminate\Support\Facades\Storage`, `AdminShippedEmailTest.php`, `Settings.php`, `DeferredShippedEmailTest.php`, `ProductSafetyTest.php`, `FunnelTrackerTest.php`, `Cart`, `CheckoutDetailsSummaryTest.php`, `OrderCreationServiceTest.php`, `ProductFactory`, `CheckoutController.php`, `PromotionCodeRulesTest.php`, `AccountNotificationQueueTest.php`, `ShipGuardTest.php`, `AdminSubscribersTest.php`, `How it works`, `WishlistFactory.php`, `ReviewAutoApproveTest.php`, `AccountDeletionKeepsOrdersTest.php`, `OrderStatusConsistencyTest`, `Illuminate\Http\Request`, `Closure`, `OrderCreationService.php`, `BuildsStripeOrderFixtures`, `ProductListPerPageTest.php`, `UserFactory.php`, `NewsletterSubscriber`, `AdminTrackingCarrierTest.php`, `SavedAddressTest`, `PasswordResetTest.php`, `HasLogo`, `CartQuantityLimitTest.php`, `PendingUserVerification`, `OrderEventsTest.php`, `CustomersTest.php`, `PromotionService`, `RiderGalleryTest.php`, `VariantLabelTest.php`, `PublicLinkDaysTest.php`, `OrderFactory.php`, `ProductStockConcurrencyTest.php`, `LifecycleSettingsTest.php`, `CartMerger`, `CustomerTrackingTest.php`, `OrderTransitionsTest.php`, `PaymentStatusEditTest.php`?**
+  _High betweenness centrality (0.140) - this node is a cross-community bridge._
 - **Should `sidebar.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.04948475740661228 - nodes in this community are weakly interconnected._
-- **Why does `useTranslation()` connect `Card` to `sidebar.tsx`, `Details.tsx`, `timeline.tsx`, `GroupForm.tsx`, `Products/Index.tsx`, `Admin/Reviews/Index.tsx`, `useTranslation.ts`, `react`, `app.tsx`, `react`, `Orders/Show.tsx`, `CheckoutSnapshot`, `app.tsx`, `Products/Edit.tsx`?**
-  _High betweenness centrality (0.197) - this node is a cross-community bridge._
+  _Cohesion score 0.04666981577704298 - nodes in this community are weakly interconnected._
+- **Why does `useTranslation()` connect `Card` to `sidebar.tsx`, `Details.tsx`, `timeline.tsx`, `GroupForm.tsx`, `Products/Index.tsx`, `useTranslation.ts`, `ProductReviews.tsx`, `app.tsx`, `app.tsx`, `react`, `Orders/Show.tsx`, `Campaigns/Edit.tsx`, `SendOrderEmail`, `ReviewPhotoInput.tsx`?**
+  _High betweenness centrality (0.114) - this node is a cross-community bridge._
 - **Should `Details.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.08088531187122737 - nodes in this community are weakly interconnected._
-- **Why does `Rules` connect `CheckoutSnapshot` to `Card`?**
-  _High betweenness centrality (0.191) - this node is a cross-community bridge._
-- **Should `Inertia\Testing\AssertableInertia` be split into smaller, more focused modules?**
-  _Cohesion score 0.0336950314106225 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05853994490358127 - nodes in this community are weakly interconnected._
