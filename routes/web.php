@@ -118,6 +118,8 @@ Route::post('/webhooks/tracking/{driver}', TrackingWebhookController::class)
 
 Route::get('/about', [PageController::class, 'about'])->name('about');
 
+Route::get('/cylinder-heads', [PageController::class, 'cylinderHeads'])->name('cylinder-heads');
+
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
 

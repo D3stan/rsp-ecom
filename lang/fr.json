@@ -2391,5 +2391,27 @@
         "your_choices": "Vos choix",
         "your_choices_text": "Vous pouvez modifier ou retirer votre consentement à tout moment. Le bandeau s'affichera de nouveau et ce qui est stocké dans une catégorie refusée est supprimé.",
         "change_preferences": "Modifier les préférences de cookies"
+    },
+    "cylinder_heads": {
+        "head_title": "Culasses",
+        "eyebrow": "Culasses",
+        "hero_title": "Deux pièces. Une chambre.",
+        "hero_text": "Un dôme de combustion remplaçable logé dans un couvre-culasse usiné, pour les deux-temps TM, Yamaha YZ et Husqvarna.",
+        "scroll_hint": "Faites défiler pour explorer",
+        "chamber_eyebrow": "Chambre de combustion",
+        "chamber_title": "La chambre, c'est le moteur.",
+        "chamber_text": "La forme du dôme décide de la combustion du mélange. C'est un insert séparé : la chambre change sans remplacer la culasse.",
+        "compression_eyebrow": "Compression et squish",
+        "compression_title": "Tout se joue dans le dôme.",
+        "compression_text": "Chaque dôme a son propre taux de compression et son angle de squish. Changez l'insert pour les modifier.",
+        "compression_ratio": "Taux de compression",
+        "squish_angle": "Angle de squish",
+        "fitment_eyebrow": "Compatibilité",
+        "fitment_title": "Conçue pour votre moto.",
+        "fitment_text": "Couvre-culasses pour les deux-temps TM, Yamaha YZ et Husqvarna.",
+        "cta_title": "Trouvez la culasse de votre moto.",
+        "cta_button": "Voir les culasses",
+        "loading": "Chargement du modèle 3D",
+        "variant": "Variante"
     }
 }
