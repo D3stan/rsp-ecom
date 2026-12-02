@@ -2391,5 +2391,27 @@
         "your_choices": "Tus opciones",
         "your_choices_text": "Puedes cambiar o retirar tu consentimiento en cualquier momento. El banner volverá a mostrarse y se elimina lo guardado en una categoría que rechaces.",
         "change_preferences": "Cambiar preferencias de cookies"
+    },
+    "cylinder_heads": {
+        "head_title": "Culatas",
+        "eyebrow": "Culatas",
+        "hero_title": "Dos piezas. Una cámara.",
+        "hero_text": "Una cúpula de combustión intercambiable alojada en una tapa de culata mecanizada, para los dos tiempos TM, Yamaha YZ y Husqvarna.",
+        "scroll_hint": "Desplázate para explorar",
+        "chamber_eyebrow": "Cámara de combustión",
+        "chamber_title": "La cámara es el motor.",
+        "chamber_text": "La forma de la cúpula decide cómo se quema la mezcla. Es un inserto separado, así que la cámara cambia sin sustituir la culata.",
+        "compression_eyebrow": "Compresión y squish",
+        "compression_title": "Todo está en la cúpula.",
+        "compression_text": "Cada cúpula tiene su propia relación de compresión y su ángulo de squish. Cambia el inserto para cambiarlos.",
+        "compression_ratio": "Relación de compresión",
+        "squish_angle": "Ángulo de squish",
+        "fitment_eyebrow": "Compatibilidad",
+        "fitment_title": "Hecha para tu moto.",
+        "fitment_text": "Tapas de culata para los dos tiempos TM, Yamaha YZ y Husqvarna.",
+        "cta_title": "Encuentra la culata para tu moto.",
+        "cta_button": "Ver culatas",
+        "loading": "Cargando modelo 3D",
+        "variant": "Variante"
     }
 }
