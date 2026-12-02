@@ -2391,5 +2391,27 @@
         "your_choices": "Ihre Auswahl",
         "your_choices_text": "Sie können Ihre Einwilligung jederzeit ändern oder widerrufen. Das Banner erscheint erneut, und alles, was unter einer abgelehnten Kategorie gespeichert wurde, wird entfernt.",
         "change_preferences": "Cookie-Einstellungen ändern"
+    },
+    "cylinder_heads": {
+        "head_title": "Zylinderköpfe",
+        "eyebrow": "Zylinderköpfe",
+        "hero_title": "Zwei Teile. Ein Brennraum.",
+        "hero_text": "Eine austauschbare Brennraumkalotte in einem gefrästen Kopfdeckel, für Zweitakter von TM, Yamaha YZ und Husqvarna.",
+        "scroll_hint": "Scrollen zum Entdecken",
+        "chamber_eyebrow": "Brennraum",
+        "chamber_title": "Der Brennraum ist der Motor.",
+        "chamber_text": "Die Form der Kalotte bestimmt, wie die Ladung verbrennt. Sie ist ein separater Einsatz, der Brennraum lässt sich also ändern, ohne den Kopf zu tauschen.",
+        "compression_eyebrow": "Verdichtung und Quetschkante",
+        "compression_title": "In der Kalotte festgelegt.",
+        "compression_text": "Jede Kalotte hat ihr eigenes Verdichtungsverhältnis und ihren eigenen Quetschkantenwinkel. Einsatz tauschen, Werte ändern.",
+        "compression_ratio": "Verdichtung",
+        "squish_angle": "Quetschkantenwinkel",
+        "fitment_eyebrow": "Passend für",
+        "fitment_title": "Für dein Motorrad gemacht.",
+        "fitment_text": "Kopfdeckel für Zweitakter von TM, Yamaha YZ und Husqvarna.",
+        "cta_title": "Finde den Kopf für dein Motorrad.",
+        "cta_button": "Zylinderköpfe ansehen",
+        "loading": "3D-Modell wird geladen",
+        "variant": "Variante"
     }
 }
