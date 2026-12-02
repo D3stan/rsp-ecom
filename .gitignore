@@ -36,3 +36,5 @@ graphify-out/cache/
 *.sql.gz
 __pycache__/
 /public/robots.txt
+
+/dist
