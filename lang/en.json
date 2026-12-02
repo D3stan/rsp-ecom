@@ -2391,5 +2391,27 @@
         "your_choices": "Your choices",
         "your_choices_text": "You can change or withdraw your consent at any time. The banner will show again and anything stored under a category you decline is removed.",
         "change_preferences": "Change cookie preferences"
+    },
+    "cylinder_heads": {
+        "head_title": "Cylinder Heads",
+        "eyebrow": "Cylinder heads",
+        "hero_title": "Two pieces. One chamber.",
+        "hero_text": "A replaceable combustion dome seated in a machined head cover, for two-stroke TM, Yamaha YZ and Husqvarna.",
+        "scroll_hint": "Scroll to explore",
+        "chamber_eyebrow": "Combustion chamber",
+        "chamber_title": "The chamber is the engine.",
+        "chamber_text": "The dome shape decides how the charge burns. It is a separate insert, so the chamber can change without replacing the head.",
+        "compression_eyebrow": "Compression and squish",
+        "compression_title": "Set in the dome.",
+        "compression_text": "Each dome carries its own compression ratio and squish angle. Swap the insert to change them.",
+        "compression_ratio": "Compression ratio",
+        "squish_angle": "Squish angle",
+        "fitment_eyebrow": "Fitment",
+        "fitment_title": "Made for your bike.",
+        "fitment_text": "Head covers for TM, Yamaha YZ and Husqvarna two-strokes.",
+        "cta_title": "Find the head for your bike.",
+        "cta_button": "Shop cylinder heads",
+        "loading": "Loading 3D model",
+        "variant": "Variant"
     }
 }

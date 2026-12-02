@@ -6,6 +6,7 @@ use App\Support\CookieDuration;
 use Artesaos\SEOTools\Facades\OpenGraph;
 use Artesaos\SEOTools\Facades\SEOMeta;
 use Artesaos\SEOTools\Facades\TwitterCard;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 use Whitecube\LaravelCookieConsent\CookiesManager;
@@ -31,6 +32,26 @@ class PageController extends Controller
         TwitterCard::setDescription('Learn more about '.settings('store.name').', our mission, values, and commitment to quality.');
 
         return Inertia::render('about');
+    }
+
+    /**
+     * Display the Cylinder Heads landing page.
+     *
+     * `?v=1|2|3` picks one of three scroll-driven 3D variants under comparison; anything else falls back to 1.
+     */
+    public function cylinderHeads(Request $request): Response
+    {
+        $variant = in_array($request->query('v'), ['1', '2', '3'], true) ? (int) $request->query('v') : 1;
+
+        SEOMeta::setTitle('Cylinder Heads – '.settings('store.name'));
+        SEOMeta::setDescription('Two-piece cylinder heads for TM, Yamaha YZ and Husqvarna: a replaceable combustion chamber dome in a machined head cover.');
+        SEOMeta::setCanonical(route('cylinder-heads'));
+
+        OpenGraph::setType('website');
+        OpenGraph::setUrl(route('cylinder-heads'));
+        OpenGraph::setTitle('Cylinder Heads – '.settings('store.name'));
+
+        return Inertia::render('cylinder-heads', ['variant' => $variant]);
     }
 
     /**

@@ -2391,5 +2391,27 @@
         "your_choices": "Le tue scelte",
         "your_choices_text": "Puoi modificare o revocare il consenso in qualsiasi momento. Il banner verrà mostrato di nuovo e quanto salvato in una categoria che rifiuti viene rimosso.",
         "change_preferences": "Modifica preferenze cookie"
+    },
+    "cylinder_heads": {
+        "head_title": "Teste cilindro",
+        "eyebrow": "Teste cilindro",
+        "hero_title": "Due pezzi. Una camera.",
+        "hero_text": "Una cupola di combustione sostituibile montata in un copritesta lavorato, per i due tempi TM, Yamaha YZ e Husqvarna.",
+        "scroll_hint": "Scorri per esplorare",
+        "chamber_eyebrow": "Camera di combustione",
+        "chamber_title": "La camera è il motore.",
+        "chamber_text": "La forma della cupola decide come brucia la miscela. È un inserto separato, così la camera cambia senza sostituire la testa.",
+        "compression_eyebrow": "Compressione e squish",
+        "compression_title": "Tutto nella cupola.",
+        "compression_text": "Ogni cupola ha il suo rapporto di compressione e il suo angolo di squish. Cambi l'inserto, cambi i valori.",
+        "compression_ratio": "Rapporto di compressione",
+        "squish_angle": "Angolo di squish",
+        "fitment_eyebrow": "Compatibilità",
+        "fitment_title": "Fatta per la tua moto.",
+        "fitment_text": "Copritesta per i due tempi TM, Yamaha YZ e Husqvarna.",
+        "cta_title": "Trova la testa per la tua moto.",
+        "cta_button": "Scopri le teste cilindro",
+        "loading": "Caricamento modello 3D",
+        "variant": "Variante"
     }
 }
