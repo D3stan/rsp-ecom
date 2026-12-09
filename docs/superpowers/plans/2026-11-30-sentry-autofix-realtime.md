@@ -8,7 +8,7 @@
 
 **Tech Stack:** Cloudflare Workers (plain JS module, WebCrypto), Vitest, Python unittest, Sentry internal integration + issue alert, Claude Code routines (research preview, API trigger beta header `experimental-cc-routine-2026-04-01`), GitHub rulesets, Laravel Boost skills.
 
-**Replaces:** `docs/superpowers/specs/2026-11-05-sentry-autofix-pipeline-design.md` (homelab runner + agy design). Task 10 deletes it.
+**Replaces:** the earlier homelab-runner + agy design spec (never committed). Task 10 deletes it.
 
 ---
 
@@ -618,7 +618,7 @@ A routine clones the default branch, and its hooks and the skill file load from 
 
 ### Task 10: Docs and cleanup (Steps 1-4 go in before Task 8b; the deletion after the dry runs)
 
-**Files:** Modify `.ai/rules/ops-observability.md`; Delete `docs/superpowers/specs/2026-11-05-sentry-autofix-pipeline-design.md` (owner confirms) and this plan once landed.
+**Files:** Modify `.ai/rules/ops-observability.md`; Delete this plan once landed.
 
 - [ ] **Step 1:** Add to `.ai/rules/ops-observability.md` before "## Traps":
 
