@@ -1,7 +1,7 @@
+import react from '@eslint-react/eslint-plugin';
 import js from '@eslint/js';
 import prettier from 'eslint-config-prettier';
 import i18next from 'eslint-plugin-i18next';
-import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import typescript from 'typescript-eslint';
@@ -11,21 +11,18 @@ export default [
     js.configs.recommended,
     ...typescript.configs.recommended,
     {
-        ...react.configs.flat.recommended,
-        ...react.configs.flat['jsx-runtime'], // Required for React 17+
+        files: ['**/*.{ts,tsx}'],
+        ...react.configs['recommended-typescript'],
+        rules: {
+            ...react.configs['recommended-typescript'].rules,
+            // False positive here: groupIcon() looks up an existing lucide component, it does not create one.
+            '@eslint-react/static-components': 'off',
+        },
+    },
+    {
         languageOptions: {
             globals: {
                 ...globals.browser,
-            },
-        },
-        rules: {
-            'react/react-in-jsx-scope': 'off',
-            'react/prop-types': 'off',
-            'react/no-unescaped-entities': 'off',
-        },
-        settings: {
-            react: {
-                version: 'detect',
             },
         },
     },
