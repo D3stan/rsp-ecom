@@ -17,6 +17,24 @@ export default [
             ...react.configs['recommended-typescript'].rules,
             // False positive here: groupIcon() looks up an existing lucide component, it does not create one.
             '@eslint-react/static-components': 'off',
+            // eslint-plugin-react-hooks runs these two; the copies here ignore its existing disable comments.
+            '@eslint-react/exhaustive-deps': 'off',
+            '@eslint-react/rules-of-hooks': 'off',
+            // React Compiler rules: they only pay off once the compiler is adopted (it is not), and SSR is not served.
+            '@eslint-react/purity': 'off',
+            '@eslint-react/set-state-in-effect': 'off',
+            // React 19 API modernisation (mostly shadcn ui/ files): the older forms still work.
+            '@eslint-react/no-forward-ref': 'off',
+            '@eslint-react/no-context-provider': 'off',
+            '@eslint-react/no-use-context': 'off',
+            // Style only.
+            '@eslint-react/naming-convention-ref-name': 'off',
+            '@eslint-react/naming-convention-id-name': 'off',
+            '@eslint-react/use-state': 'off',
+            // Index keys here are static lists or rows of controlled inputs.
+            '@eslint-react/no-array-index-key': 'off',
+            // RichText prints MarkdownRenderer output (raw HTML stripped, tested); the rest are Laravel pagination labels.
+            '@eslint-react/dom-no-dangerously-set-innerhtml': 'off',
         },
     },
     {
