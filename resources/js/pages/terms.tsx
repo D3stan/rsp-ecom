@@ -3,8 +3,11 @@ import { useSetting } from '@/hooks/use-setting';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Head } from '@inertiajs/react';
 
+/** Date the terms text last changed: update it whenever the terms copy in lang/*.json changes. */
+const LAST_UPDATED = new Date('2026-10-14T12:00:00Z');
+
 export default function Terms() {
-    const { t } = useTranslation();
+    const { t, locale } = useTranslation();
     const email = useSetting('contact.support_email', '');
 
     return (
@@ -79,7 +82,7 @@ export default function Terms() {
 
                     <div className="mt-12 border-t border-gray-200 pt-8 text-center">
                         <p className="text-sm text-gray-500">
-                            {t('last_updated')}: {new Date().toLocaleDateString()}
+                            {t('last_updated')}: {LAST_UPDATED.toLocaleDateString(locale)}
                         </p>
                     </div>
                 </div>

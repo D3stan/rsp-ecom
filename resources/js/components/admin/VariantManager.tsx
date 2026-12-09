@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useTranslation } from '@/hooks/useTranslation';
 import { GripVertical, Plus, Star, Trash2, X } from 'lucide-react';
-import { useState } from 'react';
+import { useRef } from 'react';
 
 interface Variant {
     id?: number;
@@ -34,7 +34,16 @@ interface VariantManagerProps {
 
 export function VariantManager({ variants, baseSku, onVariantsChange, validationErrors = {}, uploadLimits }: VariantManagerProps) {
     const { t } = useTranslation();
-    const [previews, setPreviews] = useState<Record<number, string[]>>({});
+    // Previews are derived from each variant's own File list, so removing a variant cannot leave them under another one.
+    const previewUrls = useRef(new WeakMap<File, string>());
+    const previewUrl = (file: File) => {
+        let url = previewUrls.current.get(file);
+        if (!url) {
+            url = URL.createObjectURL(file);
+            previewUrls.current.set(file, url);
+        }
+        return url;
+    };
 
     const addVariant = () => {
         const newVariant: Variant = {
@@ -93,13 +102,6 @@ export function VariantManager({ variants, baseSku, onVariantsChange, validation
         }
 
         updateVariant(variantIndex, { images: [...currentImages, ...newFiles] });
-
-        // Create previews
-        const newPreviews = newFiles.map((f) => URL.createObjectURL(f));
-        setPreviews((prev) => ({
-            ...prev,
-            [variantIndex]: [...(prev[variantIndex] || []), ...newPreviews],
-        }));
     };
 
     const removeImage = (variantIndex: number, imageIndex: number, isExisting: boolean) => {
@@ -113,11 +115,6 @@ export function VariantManager({ variants, baseSku, onVariantsChange, validation
         const variant = variants[variantIndex];
         const updatedImages = variant.images.filter((_, i) => i !== imageIndex);
         updateVariant(variantIndex, { images: updatedImages });
-
-        setPreviews((prev) => ({
-            ...prev,
-            [variantIndex]: prev[variantIndex]?.filter((_, i) => i !== imageIndex) || [],
-        }));
     };
 
     return (
@@ -213,7 +210,11 @@ export function VariantManager({ variants, baseSku, onVariantsChange, validation
                                             type="file"
                                             multiple
                                             accept="image/*"
-                                            onChange={(e) => handleImageChange(index, e.target.files)}
+                                            onChange={(e) => {
+                                                handleImageChange(index, e.target.files);
+                                                // the thumbnails show the picked files; a cleared picker cannot show a stale name after a variant is removed
+                                                e.target.value = '';
+                                            }}
                                             disabled={variant.images.length >= uploadLimits.maxFilesPerVariant}
                                         />
 
@@ -231,9 +232,9 @@ export function VariantManager({ variants, baseSku, onVariantsChange, validation
                                                     </button>
                                                 </div>
                                             ))}
-                                            {previews[index]?.map((preview, imgIndex) => (
+                                            {variant.images.map((file, imgIndex) => (
                                                 <div key={`new-${imgIndex}`} className="relative h-20 w-20">
-                                                    <img src={preview} alt="" className="h-full w-full rounded object-cover" />
+                                                    <img src={previewUrl(file)} alt="" className="h-full w-full rounded object-cover" />
                                                     <button
                                                         type="button"
                                                         onClick={() => removeImage(index, imgIndex, false)}
