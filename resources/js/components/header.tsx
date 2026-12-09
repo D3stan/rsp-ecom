@@ -131,12 +131,15 @@ export default function Header({ transparent = false }: HeaderProps) {
             }
         };
 
+        let animationTimer: ReturnType<typeof setTimeout> | undefined;
+
         const handleCartAnimation = (event: CustomEvent) => {
             const animationType = event.detail?.type || 'success';
             setCartAnimation(animationType);
 
-            // Reset animation after 1 second
-            setTimeout(() => {
+            // Reset animation after 1 second; a newer animation restarts the timer instead of being cut short
+            clearTimeout(animationTimer);
+            animationTimer = setTimeout(() => {
                 setCartAnimation('none');
             }, 1000);
         };
@@ -149,6 +152,7 @@ export default function Header({ transparent = false }: HeaderProps) {
             window.removeEventListener('cartUpdated', handleCartUpdate);
             window.removeEventListener('wishlistUpdated', handleWishlistUpdate);
             window.removeEventListener('cartAnimation', handleCartAnimation as EventListener);
+            clearTimeout(animationTimer);
         };
     }, [auth?.user]);
 

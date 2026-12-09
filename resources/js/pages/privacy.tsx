@@ -3,6 +3,9 @@ import { useSetting } from '@/hooks/use-setting';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Head, Link } from '@inertiajs/react';
 
+/** Date the privacy text last changed: update it whenever the policy copy in lang/*.json changes. */
+const LAST_UPDATED = new Date('2026-10-26T12:00:00Z');
+
 export default function Privacy() {
     const { t, locale } = useTranslation();
     const email = useSetting('contact.support_email', '');
@@ -96,7 +99,7 @@ export default function Privacy() {
 
                     <div className="mt-12 border-t border-gray-200 pt-8 text-center">
                         <p className="text-sm text-gray-500">
-                            {t('last_updated')}: {new Date().toLocaleDateString(locale)}
+                            {t('last_updated')}: {LAST_UPDATED.toLocaleDateString(locale)}
                         </p>
                     </div>
                 </div>

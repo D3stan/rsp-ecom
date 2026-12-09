@@ -34,23 +34,23 @@ function Step({ icon, tone, title, children }: { icon: ReactNode; tone: string; 
     );
 }
 
-function iconFor(event: OrderTimelineEvent): [ReactNode, string] {
+function iconFor(event: OrderTimelineEvent): { icon: ReactNode; tone: string } {
     if (event.type === 'refund' || event.type === 'refund_failed' || event.type === 'refund_unconfirmed') {
-        return [<CreditCard className="h-4 w-4 text-amber-600" />, 'bg-amber-100'];
+        return { icon: <CreditCard className="h-4 w-4 text-amber-600" />, tone: 'bg-amber-100' };
     }
     if (event.type === 'note') {
-        return [<StickyNote className="h-4 w-4 text-gray-600" />, 'bg-gray-100'];
+        return { icon: <StickyNote className="h-4 w-4 text-gray-600" />, tone: 'bg-gray-100' };
     }
 
     switch (event.to_status) {
         case 'delivered':
-            return [<CheckCircle className="h-4 w-4 text-green-600" />, 'bg-green-100'];
+            return { icon: <CheckCircle className="h-4 w-4 text-green-600" />, tone: 'bg-green-100' };
         case 'shipped':
-            return [<Truck className="h-4 w-4 text-purple-600" />, 'bg-purple-100'];
+            return { icon: <Truck className="h-4 w-4 text-purple-600" />, tone: 'bg-purple-100' };
         case 'cancelled':
-            return [<XCircle className="h-4 w-4 text-red-600" />, 'bg-red-100'];
+            return { icon: <XCircle className="h-4 w-4 text-red-600" />, tone: 'bg-red-100' };
         default:
-            return [<Package className="h-4 w-4 text-blue-600" />, 'bg-blue-100'];
+            return { icon: <Package className="h-4 w-4 text-blue-600" />, tone: 'bg-blue-100' };
     }
 }
 
@@ -104,7 +104,7 @@ export default function OrderTimeline({ createdAt, status, events, formatDate }:
             </Step>
 
             {events.map((event) => {
-                const [icon, tone] = iconFor(event);
+                const { icon, tone } = iconFor(event);
 
                 return (
                     <Step key={event.id} icon={icon} tone={tone} title={title(event)}>
