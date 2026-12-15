@@ -27,7 +27,7 @@ export default function ForgotPassword({ status }: { status?: string }) {
         <AuthLayout title={t('auth.forgot.title')} description={t('auth.forgot.description')}>
             <Head title={t('auth.forgot.head')} />
 
-            {status && <div className="mb-4 text-center text-sm font-medium text-green-600">{status}</div>}
+            {status && <div className="mb-4 text-center text-sm font-medium text-green-700">{status}</div>}
 
             <div className="space-y-6">
                 <form onSubmit={submit}>

@@ -298,16 +298,16 @@ export default function EditProduct({ product, categories, sizes, uploadLimits }
                 {/* Header */}
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold text-white">{t('admin.products.edit_product')}</h1>
-                        <p className="text-gray-500">{t('admin.products.edit_description')}</p>
+                        <h1 className="text-2xl font-bold text-foreground">{t('admin.products.edit_product')}</h1>
+                        <p className="text-muted-foreground">{t('admin.products.edit_description')}</p>
                     </div>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-6">
                     {/* General Error Display */}
                     {formErrors.error && (
-                        <div className="rounded-md border border-red-200 bg-red-50 p-4">
-                            <p className="text-sm text-red-600">{formErrors.error}</p>
+                        <div className="rounded-md border border-red-200 bg-red-50 p-4 dark:border-red-900 dark:bg-red-950/40">
+                            <p className="text-sm text-red-600 dark:text-red-400">{formErrors.error}</p>
                         </div>
                     )}
 
@@ -315,7 +315,7 @@ export default function EditProduct({ product, categories, sizes, uploadLimits }
                     <Card>
                         <CardHeader className="pb-4">
                             <div className="flex items-center gap-2">
-                                <Package className="h-5 w-5 text-blue-600" />
+                                <Package className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                                 <CardTitle className="text-lg">{t('admin.products.basic_information')}</CardTitle>
                             </div>
                             <CardDescription>{t('admin.products.basic_information_description')}</CardDescription>
@@ -378,7 +378,7 @@ export default function EditProduct({ product, categories, sizes, uploadLimits }
                                         className={formErrors.base_sku ? 'border-red-500' : ''}
                                     />
                                     {formErrors.base_sku && <p className="mt-1 text-sm text-red-500">{formErrors.base_sku}</p>}
-                                    <p className="mt-1 text-xs text-gray-500">{t('admin.products.base_sku_help')}</p>
+                                    <p className="mt-1 text-xs text-muted-foreground">{t('admin.products.base_sku_help')}</p>
                                 </div>
 
                                 <div>
@@ -467,7 +467,7 @@ export default function EditProduct({ product, categories, sizes, uploadLimits }
                                 <CardHeader className="cursor-pointer transition-colors hover:bg-muted/50">
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-2">
-                                            <Settings className="h-5 w-5 text-green-600" />
+                                            <Settings className="h-5 w-5 text-green-700 dark:text-green-400" />
                                             <CardTitle className="text-lg">{t('admin.products.advanced_options')}</CardTitle>
                                         </div>
                                         <ChevronDown className={`h-4 w-4 transition-transform ${isAdvancedOpen ? 'rotate-180' : ''}`} />
@@ -502,7 +502,7 @@ export default function EditProduct({ product, categories, sizes, uploadLimits }
                                             />
                                             {formErrors.seo_description && <p className="mt-1 text-sm text-red-500">{formErrors.seo_description}</p>}
                                             <p
-                                                className={`mt-1 text-xs ${((data.seo_description as string) || '').length > 500 ? 'text-red-500' : ((data.seo_description as string) || '').length > 160 ? 'text-amber-600' : 'text-gray-500'}`}
+                                                className={`mt-1 text-xs ${((data.seo_description as string) || '').length > 500 ? 'text-red-500' : ((data.seo_description as string) || '').length > 160 ? 'text-amber-700 dark:text-amber-400' : 'text-muted-foreground'}`}
                                             >
                                                 {t('admin.products.seo_description_counter', {
                                                     count: ((data.seo_description as string) || '').length,

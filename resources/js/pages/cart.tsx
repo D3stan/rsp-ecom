@@ -435,7 +435,7 @@ export default function Cart() {
                                         className="flex justify-between text-gray-700"
                                     />
                                     {(discountAmount ?? 0) > 0 && (
-                                        <div className="flex justify-between text-green-600">
+                                        <div className="flex justify-between text-green-700">
                                             <span>
                                                 {t('cart.discount')} {discountDescription && `(${discountDescription})`}
                                             </span>

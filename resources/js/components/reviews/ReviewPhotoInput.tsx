@@ -120,7 +120,7 @@ export default function ReviewPhotoInput({ value, onChange, limits, errors = [],
             )}
 
             {messages.length > 0 && (
-                <ul role="alert" className="space-y-1 text-sm text-red-600">
+                <ul role="alert" className="space-y-1 text-sm text-red-600 dark:text-red-400">
                     {messages.map((message, index) => (
                         <li key={index}>{message}</li>
                     ))}

@@ -70,7 +70,7 @@ export const RowsTableInput = memo(function RowsTableInput({ field, id, value, o
                                 {message && (
                                     <p
                                         id={messageId}
-                                        className={serverError ? 'text-xs text-destructive' : 'text-xs text-amber-600 dark:text-amber-400'}
+                                        className={serverError ? 'text-xs text-destructive' : 'text-xs text-amber-700 dark:text-amber-400'}
                                     >
                                         {message}
                                     </p>

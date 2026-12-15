@@ -23,7 +23,7 @@ export default function VerifyEmail({ status }: { status?: string }) {
             <Head title={t('auth.verify.head')} />
 
             {status === 'verification-link-sent' && (
-                <div className="mb-4 text-center text-sm font-medium text-green-600">{t('auth.verify.link_sent')}</div>
+                <div className="mb-4 text-center text-sm font-medium text-green-700">{t('auth.verify.link_sent')}</div>
             )}
 
             <form onSubmit={submit} className="space-y-6 text-center">

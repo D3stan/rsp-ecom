@@ -495,7 +495,7 @@ export default function Home() {
                                 </ul>
                             </div>
 
-                            <FooterSocialLinks hoverClassName="hover:text-black" />
+                            <FooterSocialLinks />
                         </div>
 
                         <NewsletterSignup className="mt-8" />

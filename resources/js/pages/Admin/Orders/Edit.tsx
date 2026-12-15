@@ -383,8 +383,8 @@ export default function Edit({ order, allowed_transitions = [], financials_locke
                 {/* Header */}
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold text-white">{t('admin.orders.edit_title', { order_number: order.order_number })}</h1>
-                        <p className="text-gray-500">
+                        <h1 className="text-2xl font-bold">{t('admin.orders.edit_title', { order_number: order.order_number })}</h1>
+                        <p className="text-muted-foreground">
                             {t('admin.orders.last_updated', {
                                 date: new Date(order.updated_at).toLocaleDateString(locale),
                             })}
@@ -400,7 +400,7 @@ export default function Edit({ order, allowed_transitions = [], financials_locke
                                 <CardHeader className="cursor-pointer pb-4 hover:bg-muted/50">
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-2">
-                                            <Package className="h-5 w-5 text-blue-600" />
+                                            <Package className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                                             <CardTitle className="text-lg">{t('admin.orders.section_order_details')}</CardTitle>
                                         </div>
                                         <ChevronDown className={`h-4 w-4 transition-transform ${openSections.orderDetails ? 'rotate-180' : ''}`} />
@@ -551,7 +551,7 @@ export default function Edit({ order, allowed_transitions = [], financials_locke
                                 <CardHeader className="cursor-pointer pb-4 hover:bg-muted/50">
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-2">
-                                            <Package className="h-5 w-5 text-blue-600" />
+                                            <Package className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                                             <CardTitle className="text-lg">{t('admin.orders.section_order_items')}</CardTitle>
                                             <Badge variant="secondary">{t('admin.orders.items_count', { count: formData.order_items.length })}</Badge>
                                         </div>
@@ -581,7 +581,7 @@ export default function Edit({ order, allowed_transitions = [], financials_locke
                                                         {item.variant_name && (
                                                             <p className="truncate text-sm text-muted-foreground">{item.variant_name}</p>
                                                         )}
-                                                        <p className="text-sm text-gray-600">
+                                                        <p className="text-sm text-muted-foreground">
                                                             {t('admin.orders.price_each', { price: formatCurrency(item.price) })}
                                                         </p>
                                                     </div>
@@ -612,7 +612,7 @@ export default function Edit({ order, allowed_transitions = [], financials_locke
                                                             variant="ghost"
                                                             size="sm"
                                                             onClick={() => removeOrderItem(item.id)}
-                                                            className="whitespace-nowrap text-red-600 hover:text-red-800"
+                                                            className="whitespace-nowrap text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
                                                         >
                                                             {t('admin.orders.remove')}
                                                         </Button>
@@ -622,8 +622,8 @@ export default function Edit({ order, allowed_transitions = [], financials_locke
                                         ))}
 
                                         {hasValidationError('order item') && formData.order_items.length === 0 && (
-                                            <div className="rounded-lg border border-red-200 bg-red-50 p-4">
-                                                <p className="text-sm text-red-600">{t('admin.orders.validation.item_required')}</p>
+                                            <div className="rounded-lg border border-red-200 bg-red-50 p-4 dark:border-red-900 dark:bg-red-950/40">
+                                                <p className="text-sm text-red-600 dark:text-red-400">{t('admin.orders.validation.item_required')}</p>
                                             </div>
                                         )}
                                     </div>
@@ -639,7 +639,7 @@ export default function Edit({ order, allowed_transitions = [], financials_locke
                                 <CardHeader className="cursor-pointer pb-4 hover:bg-muted/50">
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-2">
-                                            <DollarSign className="h-5 w-5 text-green-600" />
+                                            <DollarSign className="h-5 w-5 text-green-700 dark:text-green-400" />
                                             <CardTitle className="text-lg">{t('admin.orders.section_financial_summary')}</CardTitle>
                                         </div>
                                         <ChevronDown className={`h-4 w-4 transition-transform ${openSections.financial ? 'rotate-180' : ''}`} />
@@ -713,7 +713,7 @@ export default function Edit({ order, allowed_transitions = [], financials_locke
                                 <CardHeader className="cursor-pointer pb-4 hover:bg-muted/50">
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-2">
-                                            <MapPin className="h-5 w-5 text-red-600" />
+                                            <MapPin className="h-5 w-5 text-red-600 dark:text-red-400" />
                                             <CardTitle className="text-lg">{t('admin.orders.section_addresses')}</CardTitle>
                                         </div>
                                         <ChevronDown className={`h-4 w-4 transition-transform ${openSections.addresses ? 'rotate-180' : ''}`} />

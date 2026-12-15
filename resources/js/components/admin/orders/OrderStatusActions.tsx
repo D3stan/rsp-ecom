@@ -102,7 +102,7 @@ export default function OrderStatusActions({
                         size="sm"
                         onClick={() => open('cancel')}
                         disabled={disabled || busy}
-                        className="text-red-600 hover:text-red-700"
+                        className="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
                     >
                         {t('admin.orders.cancel_order')}
                     </Button>

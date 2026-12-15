@@ -326,7 +326,7 @@ export default function ShippingQuotes({ sender, rate_drivers = [], default_parc
                                 <Card>
                                     <CardHeader className="pb-3">
                                         <CardTitle className="flex items-center gap-2 text-sm font-semibold">
-                                            <MapPin className="h-4 w-4 text-emerald-600" />
+                                            <MapPin className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
                                             {t('admin.shipping.quotes.recipient_address', { defaultValue: 'Recipient (Destination)' })}
                                         </CardTitle>
                                     </CardHeader>
@@ -881,7 +881,7 @@ export default function ShippingQuotes({ sender, rate_drivers = [], default_parc
 
                                                         {/* Warnings */}
                                                         {quote.warnings && quote.warnings.length > 0 && (
-                                                            <div className="mt-2 space-y-0.5 text-xs text-amber-600 dark:text-amber-400">
+                                                            <div className="mt-2 space-y-0.5 text-xs text-amber-700 dark:text-amber-400">
                                                                 {quote.warnings.map((w, wIdx) => (
                                                                     <p key={wIdx}>• {w}</p>
                                                                 ))}

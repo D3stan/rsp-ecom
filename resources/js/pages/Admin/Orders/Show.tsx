@@ -151,20 +151,20 @@ interface Props {
 }
 
 const statusColors = {
-    pending: 'bg-yellow-100 text-yellow-800',
-    processing: 'bg-blue-100 text-blue-800',
-    shipped: 'bg-purple-100 text-purple-800',
-    delivered: 'bg-green-100 text-green-800',
-    cancelled: 'bg-red-100 text-red-800',
+    pending: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950/40 dark:text-yellow-300',
+    processing: 'bg-blue-100 text-blue-800 dark:bg-blue-950/40 dark:text-blue-300',
+    shipped: 'bg-purple-100 text-purple-800 dark:bg-purple-950/40 dark:text-purple-300',
+    delivered: 'bg-green-100 text-green-800 dark:bg-green-950/40 dark:text-green-300',
+    cancelled: 'bg-red-100 text-red-800 dark:bg-red-950/40 dark:text-red-300',
 };
 
 const paymentStatusColors = {
-    pending: 'bg-yellow-100 text-yellow-800',
-    processing: 'bg-blue-100 text-blue-800',
-    succeeded: 'bg-green-100 text-green-800',
-    failed: 'bg-red-100 text-red-800',
-    partially_refunded: 'bg-orange-100 text-orange-800',
-    refunded: 'bg-gray-100 text-gray-800',
+    pending: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950/40 dark:text-yellow-300',
+    processing: 'bg-blue-100 text-blue-800 dark:bg-blue-950/40 dark:text-blue-300',
+    succeeded: 'bg-green-100 text-green-800 dark:bg-green-950/40 dark:text-green-300',
+    failed: 'bg-red-100 text-red-800 dark:bg-red-950/40 dark:text-red-300',
+    partially_refunded: 'bg-orange-100 text-orange-800 dark:bg-orange-950/40 dark:text-orange-300',
+    refunded: 'bg-muted text-foreground',
 };
 
 const getStatusIcon = (status: string) => {
@@ -361,7 +361,7 @@ export default function OrderShow({
                 )}
 
                 {stock?.has_oversold_items && (
-                    <div className="flex items-start space-x-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-900">
+                    <div className="flex items-start space-x-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-100">
                         <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
                         <div>
                             <p className="font-medium">{t('admin.orders.oversold_title')}</p>
@@ -395,7 +395,7 @@ export default function OrderShow({
                                                 {t(`admin.orders.payment_status.${order.payment_status}`)}
                                             </Badge>
                                             {refund_due && (
-                                                <Badge variant="secondary" className="bg-red-100 text-red-800">
+                                                <Badge variant="secondary" className="bg-red-100 text-red-800 dark:bg-red-950/40 dark:text-red-300">
                                                     {t('admin.orders.refund_due')}
                                                 </Badge>
                                             )}
@@ -469,7 +469,7 @@ export default function OrderShow({
                                                         })}
                                                     </p>
                                                     {stock?.oversold[item.id] ? (
-                                                        <p className="text-sm font-medium text-amber-700">
+                                                        <p className="text-sm font-medium text-amber-700 dark:text-amber-400">
                                                             {t('admin.orders.oversold_line', {
                                                                 missing: stock.oversold[item.id],
                                                                 ordered: item.quantity,
@@ -555,7 +555,7 @@ export default function OrderShow({
                                                         <Button
                                                             size="sm"
                                                             variant="outline"
-                                                            className="h-7 px-2 text-xs text-red-600 hover:bg-red-50 hover:text-red-700"
+                                                            className="h-7 px-2 text-xs text-red-600 hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-950/40 dark:hover:text-red-300"
                                                             onClick={clearTrackingNumber}
                                                             disabled={isUpdating}
                                                         >
@@ -621,21 +621,27 @@ export default function OrderShow({
 
                                         {/* Status Display */}
                                         {order.status === 'shipped' || order.status === 'delivered' ? (
-                                            <div className="rounded-lg bg-blue-50 p-3">
-                                                <p className="text-sm font-medium text-blue-900">{t('admin.orders.package_status')}</p>
-                                                <p className="text-sm text-blue-700">
+                                            <div className="rounded-lg bg-blue-50 p-3 dark:bg-blue-950/40">
+                                                <p className="text-sm font-medium text-blue-900 dark:text-blue-100">
+                                                    {t('admin.orders.package_status')}
+                                                </p>
+                                                <p className="text-sm text-blue-700 dark:text-blue-300">
                                                     {order.status === 'shipped' ? t('admin.orders.in_transit') : t('admin.orders.status.delivered')}
                                                 </p>
                                                 {order.tracking_number && (
-                                                    <p className="mt-1 text-xs text-blue-600">
+                                                    <p className="mt-1 text-xs text-blue-600 dark:text-blue-400">
                                                         {t('admin.orders.track_package_with', { tracking_number: order.tracking_number })}
                                                     </p>
                                                 )}
                                             </div>
                                         ) : (
-                                            <div className="rounded-lg bg-yellow-50 p-3">
-                                                <p className="text-sm font-medium text-yellow-900">{t('admin.orders.preparing_shipment')}</p>
-                                                <p className="text-sm text-yellow-700">{t('admin.orders.order_being_processed')}</p>
+                                            <div className="rounded-lg bg-yellow-50 p-3 dark:bg-yellow-950/40">
+                                                <p className="text-sm font-medium text-yellow-900 dark:text-yellow-100">
+                                                    {t('admin.orders.preparing_shipment')}
+                                                </p>
+                                                <p className="text-sm text-yellow-700 dark:text-yellow-300">
+                                                    {t('admin.orders.order_being_processed')}
+                                                </p>
                                             </div>
                                         )}
 
@@ -695,7 +701,7 @@ export default function OrderShow({
                                                                     <Button
                                                                         variant="outline"
                                                                         size="sm"
-                                                                        className="text-red-600"
+                                                                        className="text-red-600 dark:text-red-400"
                                                                         onClick={() => setCancelShipmentId(shipment.id)}
                                                                     >
                                                                         {t('admin.orders.ship.cancel_shipment')}
@@ -715,13 +721,16 @@ export default function OrderShow({
                                                                 </Badge>
                                                             )}
                                                             {shipment.status === 'cancelled' ? (
-                                                                <Badge variant="outline" className="border-red-200 bg-red-50 text-xs text-red-700">
+                                                                <Badge
+                                                                    variant="outline"
+                                                                    className="border-red-200 bg-red-50 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+                                                                >
                                                                     {t('admin.orders.ship.status_cancelled')}
                                                                 </Badge>
                                                             ) : (
                                                                 <Badge
                                                                     variant="outline"
-                                                                    className="border-green-200 bg-green-50 text-xs text-green-700"
+                                                                    className="border-green-200 bg-green-50 text-xs text-green-700 dark:border-green-900 dark:bg-green-950/40 dark:text-green-300"
                                                                 >
                                                                     {t('admin.orders.ship.label_ready')}
                                                                 </Badge>
@@ -750,7 +759,7 @@ export default function OrderShow({
                                                                     <Button
                                                                         variant="outline"
                                                                         size="sm"
-                                                                        className="text-red-600"
+                                                                        className="text-red-600 dark:text-red-400"
                                                                         onClick={() => setCancelShipmentId(shipment.id)}
                                                                     >
                                                                         {t('admin.orders.ship.cancel_shipment')}

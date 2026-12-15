@@ -205,7 +205,7 @@ export default function VerificationPending({ email, status }: Props) {
                     <div className="space-y-2">
                         <CardTitle className="text-2xl font-semibold">{t('auth.check_email')}</CardTitle>
                         <CardDescription className="text-base">{t('auth.pending.sent_to')}</CardDescription>
-                        {email && <p className="rounded-md px-3 py-2 text-sm font-medium text-white">{email}</p>}
+                        {email && <p className="rounded-md px-3 py-2 text-sm font-medium text-gray-900">{email}</p>}
                     </div>
                 </CardHeader>
 
@@ -254,7 +254,7 @@ export default function VerificationPending({ email, status }: Props) {
                         </div>
                     )}
 
-                    <div className="space-y-3 text-sm text-gray-400">
+                    <div className="space-y-3 text-sm text-gray-500">
                         <div className="flex items-start space-x-3">
                             <Clock className="mt-0.5 h-4 w-4 flex-shrink-0" />
                             <p>
