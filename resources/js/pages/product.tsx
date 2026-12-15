@@ -215,7 +215,8 @@ export default function Product() {
 
     return (
         <>
-            <Head title={product.name} />
+            {/* no title: the server's SEO title honours the product's seo_title, see lib/page-title.ts */}
+            <Head />
 
             <div className="min-h-screen bg-white">
                 {/* Header */}

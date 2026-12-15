@@ -54,9 +54,9 @@ createInertiaApp({
         // Renders the page (this app has no persistent layouts) next to the FlashToaster: inside Inertia's page
         // context, mounted once for every page (storefront, account and admin) and kept across visits.
         root.render(
-            // shortcut: these are the app props, not the page props, so translations/locale arrive undefined (as before
-            // Inertia 3); pass props.initialPage.props once the first-render language choice is reviewed
-            <AppWrapper pageProps={props as unknown as Record<string, unknown>}>
+            // the first page's props: without the shared dictionary every t() renders its key until /api/translations
+            // answers, and crawlers (robots.txt disallows /api/) never get past the keys
+            <AppWrapper pageProps={props.initialPage.props as Record<string, unknown>}>
                 <App {...props}>
                     {({
                         Component,

@@ -26,7 +26,7 @@ class ProductsController extends Controller
     {
         // Set SEO for products listing page
         $pageTitle = 'Products';
-        $metaDescription = 'Browse our wide selection of high-quality products. Find the perfect items for your needs with filters and search.';
+        $metaDescription = 'Shop LED headlights, angel eye lights and motorcycle lighting accessories for motard and enduro bikes. Prices include VAT.';
 
         if ($search = $request->get('search')) {
             $pageTitle = "Search results for '{$search}'";

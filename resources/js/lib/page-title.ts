@@ -1,17 +1,17 @@
 import type { Page } from '@inertiajs/core';
 
 /**
- * Inertia title callback. The server's SEOMeta title (shared as `seoTitle`) wins over the page's <Head title>:
- * Inertia replaces the server-rendered <title> on hydration, so without this Google, which runs the JS, indexes
- * whatever the page renders before its translations load (e.g. "products.title - Laravel").
- * Pages without a server title get "<title> - <store name>".
+ * Inertia title callback: "<page title> - <store name>". A page that renders <Head> without a title gets the
+ * server's SEOMeta title (shared as `seoTitle`): home, the product list and product pages do, because there the
+ * server title carries what search should see (keywords, category name, seo_title). Inertia replaces the
+ * server-rendered <title> on hydration and Google runs the JS, so the client title is the indexed one.
  */
 export function pageTitle(title: string, page?: Page): string {
     const { seoTitle, name } = (page?.props ?? {}) as { seoTitle?: string | null; name?: string | null };
 
-    if (seoTitle) {
-        return seoTitle;
+    if (title) {
+        return [title, name].filter(Boolean).join(' - ');
     }
 
-    return [title, name].filter(Boolean).join(' - ');
+    return seoTitle || name || '';
 }
