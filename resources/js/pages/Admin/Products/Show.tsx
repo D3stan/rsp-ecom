@@ -1,3 +1,4 @@
+import RichText from '@/components/product/RichText';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -18,6 +19,8 @@ interface Product {
     name: string;
     slug: string;
     description?: string;
+    /** Server-rendered markdown of description. */
+    description_html?: string;
     price: number;
     compare_price?: number;
     stock_quantity: number;
@@ -415,13 +418,13 @@ export default function ProductsShow({ product }: Props) {
                 </Card>
 
                 {/* Description */}
-                {product.description && (
+                {product.description_html && (
                     <Card>
                         <CardHeader className="pb-4">
                             <CardTitle className="text-lg">{t('admin.products.description')}</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <p className="whitespace-pre-wrap text-gray-600">{product.description}</p>
+                            <RichText html={product.description_html} />
                         </CardContent>
                     </Card>
                 )}

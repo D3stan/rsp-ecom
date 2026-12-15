@@ -149,7 +149,7 @@ class OrdersController extends Controller
     {
         $order->load([
             'user',
-            'orderItems.product', 'orderItems.product.defaultVariant',
+            'orderItems.product', 'orderItems.product.defaultVariant', 'orderItems.productVariant',
             'billingAddress',
             'shippingAddress',
             'trackingEvents' => fn ($events) => $events->orderByDesc('occurred_at')->limit(20),
@@ -211,7 +211,7 @@ class OrdersController extends Controller
     {
         $order->load([
             'user',
-            'orderItems.product', 'orderItems.product.defaultVariant',
+            'orderItems.product', 'orderItems.product.defaultVariant', 'orderItems.productVariant',
             'billingAddress',
             'shippingAddress',
         ]);
@@ -550,7 +550,7 @@ class OrdersController extends Controller
                 ->with('error', "Order {$order->order_number} cannot ship now: it must be processing and paid.");
         }
 
-        $order->load(['user', 'orderItems.product', 'orderItems.product.defaultVariant', 'orderItems.size', 'shippingAddress']);
+        $order->load(['user', 'orderItems.product', 'orderItems.product.defaultVariant', 'orderItems.productVariant', 'orderItems.size', 'shippingAddress']);
 
         $labelsEnabled = app(ShippingService::class)->labelsEnabled();
         $trackingManager = app(TrackingManager::class);

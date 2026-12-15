@@ -42,6 +42,9 @@ interface Product {
         name: string;
         slug: string;
     } | null;
+    /** Optional, shown above the selected variant's description (server-rendered markdown). */
+    description_html: string;
+    description_text: string;
     variants: ProductVariant[];
     average_rating: number | null;
     review_count: number;
@@ -168,7 +171,7 @@ export default function Product() {
             if (navigator.share) {
                 await navigator.share({
                     title: product.name,
-                    text: selectedVariant.description_text || product.name,
+                    text: product.description_text || selectedVariant.description_text || product.name,
                     url: shareUrl,
                 });
                 return;
@@ -399,10 +402,10 @@ export default function Product() {
                                 </div>
                             </div>
 
-                            {/* Description (markdown rendered by the server) */}
-                            {selectedVariant.description_html && (
+                            {/* Description: the product's own text, then the selected variant's (both rendered by the server) */}
+                            {(product.description_html || selectedVariant.description_html) && (
                                 <div className="border-t border-gray-200 pt-6">
-                                    <RichText html={selectedVariant.description_html} collapsible />
+                                    <RichText html={product.description_html + selectedVariant.description_html} collapsible />
                                 </div>
                             )}
                         </div>

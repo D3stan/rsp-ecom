@@ -1,3 +1,4 @@
+import { MarkdownEditor } from '@/components/admin/MarkdownEditor';
 import { SafetyInformationField } from '@/components/admin/SafetyInformationField';
 import { VariantManager } from '@/components/admin/VariantManager';
 import { Button } from '@/components/ui/button';
@@ -50,6 +51,7 @@ interface Product {
     size_id: number;
     seo_title: string | null;
     seo_description: string | null;
+    description: string | null;
     safety_information: string | null;
     variants: ProductVariant[];
 }
@@ -101,6 +103,7 @@ export default function EditProduct({ product, categories, sizes, uploadLimits }
         base_sku: product.base_sku || '',
         seo_title: product.seo_title || '',
         seo_description: product.seo_description || '',
+        description: product.description || '',
         safety_information: product.safety_information || '',
         variants: transformVariants(product.variants),
     });
@@ -178,6 +181,7 @@ export default function EditProduct({ product, categories, sizes, uploadLimits }
         formData.append('base_sku', data.base_sku as string);
         formData.append('seo_title', data.seo_title as string);
         formData.append('seo_description', data.seo_description as string);
+        formData.append('description', data.description as string);
         formData.append('safety_information', data.safety_information as string);
 
         // Add variants as JSON (without images, with existing_images)
@@ -422,6 +426,16 @@ export default function EditProduct({ product, categories, sizes, uploadLimits }
                                         <Star className="h-4 w-4 text-yellow-500" />
                                         {t('admin.products.featured_product')}
                                     </Label>
+                                </div>
+
+                                <div>
+                                    <Label>{t('admin.products.description')}</Label>
+                                    <MarkdownEditor
+                                        value={data.description as string}
+                                        onChange={(value) => setData('description', value)}
+                                        placeholder={t('admin.products.description_placeholder')}
+                                    />
+                                    {formErrors.description && <p className="mt-1 text-sm text-red-500">{formErrors.description}</p>}
                                 </div>
 
                                 <SafetyInformationField

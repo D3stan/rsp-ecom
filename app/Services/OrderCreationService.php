@@ -7,6 +7,8 @@ use App\Models\Address;
 use App\Models\Cart;
 use App\Models\CheckoutSnapshot;
 use App\Models\Order;
+use App\Models\Product;
+use App\Models\ProductVariant;
 use App\Models\User;
 use App\Support\Locales;
 use App\Support\Vat;
@@ -336,12 +338,19 @@ class OrderCreationService
         $order = Order::create($orderData);
 
         if ($snapshot) {
+            // A product or variant deleted while the customer was paying would break the foreign key and lose the paid
+            // order: its id is dropped, the names below keep what was bought.
+            $lines = collect($snapshot->lines);
+            $existingProductIds = Product::whereKey($lines->pluck('product_id')->filter()->all())->pluck('id')->all();
+            $existingVariantIds = ProductVariant::whereKey($lines->pluck('product_variant_id')->filter()->all())->pluck('id')->all();
+
             foreach ($snapshot->lines as $line) {
                 $order->orderItems()->create([
-                    'product_id' => $line['product_id'] ?? null,
-                    'product_variant_id' => $line['product_variant_id'] ?? null,
+                    'product_id' => in_array($line['product_id'] ?? null, $existingProductIds, true) ? $line['product_id'] : null,
+                    'product_variant_id' => in_array($line['product_variant_id'] ?? null, $existingVariantIds, true) ? $line['product_variant_id'] : null,
                     'size_id' => $line['size_id'] ?? null,
                     'product_name' => mb_substr((string) ($line['product_name'] ?? 'Unknown Product'), 0, 255),
+                    'variant_name' => isset($line['variant_name']) ? mb_substr((string) $line['variant_name'], 0, 255) : null,
                     'quantity' => (int) $line['quantity'],
                     'price' => $line['price'],
                     'total' => round($line['price'] * (int) $line['quantity'], 2),
@@ -354,6 +363,7 @@ class OrderCreationService
                     'product_variant_id' => $cartItem->product_variant_id,
                     'size_id' => $cartItem->size_id,
                     'product_name' => $cartItem->product?->name ?? 'Unknown Product',
+                    'variant_name' => ($cartItem->productVariant ?? $cartItem->product?->defaultVariant)?->name,
                     'quantity' => $cartItem->quantity,
                     'price' => $cartItem->price,
                     'total' => $cartItem->price * $cartItem->quantity,
@@ -446,7 +456,7 @@ class OrderCreationService
 
     protected function findCart(array $metadata): ?Cart
     {
-        $with = ['cartItems.product', 'cartItems.size'];
+        $with = ['cartItems.product.defaultVariant', 'cartItems.productVariant', 'cartItems.size'];
         $cart = null;
 
         if (! empty($metadata['cart_id'])) {

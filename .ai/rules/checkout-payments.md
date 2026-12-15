@@ -32,6 +32,7 @@ Order lifecycle, refunds and cancellations: `.ai/rules/orders-refunds.md`. Email
 - MUST put `source`, `snapshot_id` and `cart_id`/`guest_session_id` in session metadata; `belongsToShop()` ignores sessions without them (`OrderCreationServiceTest`).
 - MUST NOT change what the customer is charged after the session exists; prices are refreshed with `Cart::refreshPrices()` before the snapshot (unenforced).
 - MUST keep money as VAT-inclusive 2-decimal floats in the app and integer cents only at the Stripe boundary (`round($total * 100)`, `/ 100` back); snapshot stores both `total` and `total_cents` (`CheckoutSnapshotTest` asserts `total_cents`).
+- MUST copy `product_name` and `variant_name` onto each order line at creation, and drop a `product_id`/`product_variant_id` whose row no longer exists (a variant deleted while the customer pays would break the foreign key and lose the paid order). `OrderCreationServiceTest`.
 - MUST read VAT rate from the order (`orders.tax_rate`) for old orders, never from the current setting (`Vat::portion`; `OrderCreationServiceTest` rate snapshot).
 
 ## How it works

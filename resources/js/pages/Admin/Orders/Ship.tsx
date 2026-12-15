@@ -541,7 +541,7 @@ export default function OrderShip({
                                 {(order.orderItems ?? []).map((item) => (
                                     <li key={item.id}>
                                         {item.quantity} × {item.product.name}
-                                        {item.variant?.name ? <span className="text-muted-foreground"> ({item.variant.name})</span> : null}
+                                        {item.variant?.name ? <span className="block pl-4 text-muted-foreground">{item.variant.name}</span> : null}
                                     </li>
                                 ))}
                             </ul>

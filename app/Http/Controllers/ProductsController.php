@@ -237,7 +237,7 @@ class ProductsController extends Controller
         // Set SEO meta tags for product page
         $pageTitle = $product->seo_title ?: $product->name;
         $metaDescription = $product->seo_description
-            ?: $markdown->toPlainText($product->defaultVariant?->description ?: $product->description);
+            ?: $markdown->toPlainText($product->description ?: $product->defaultVariant?->description);
 
         SEOMeta::setTitle($pageTitle.' – '.settings('store.name'));
         SEOMeta::setDescription(Str::limit($metaDescription, 160));
@@ -338,6 +338,9 @@ class ProductsController extends Controller
             // GPSR product identifier (the selected variant's SKU, else base_sku) and safety text: ProductSafety.tsx
             'base_sku' => $product->base_sku,
             'safety_information' => $product->safety_information,
+            // Optional product text shown above the selected variant's description, for every variant
+            'description_html' => $markdown->toHtml($product->description),
+            'description_text' => $markdown->toPlainText($product->description),
             'variants' => $product->activeVariants->map(fn ($v) => [
                 'id' => $v->id,
                 'name' => $v->name,
