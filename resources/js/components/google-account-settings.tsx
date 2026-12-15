@@ -32,7 +32,7 @@ export default function GoogleAccountSettings() {
                     {user.google_id ? (
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
-                                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50">
+                                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-950/40">
                                     <svg className="h-5 w-5" viewBox="0 0 24 24">
                                         <path
                                             fill="#4285F4"
@@ -64,8 +64,8 @@ export default function GoogleAccountSettings() {
                     ) : (
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
-                                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-50">
-                                    <svg className="h-5 w-5 text-gray-400" viewBox="0 0 24 24">
+                                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted">
+                                    <svg className="h-5 w-5 text-muted-foreground" viewBox="0 0 24 24">
                                         <path
                                             fill="currentColor"
                                             d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -94,8 +94,8 @@ export default function GoogleAccountSettings() {
                     )}
 
                     {user.google_id && !user.has_password && (
-                        <div className="mt-4 rounded-md border border-amber-200 bg-amber-50 p-3">
-                            <p className="text-sm text-amber-800">
+                        <div className="mt-4 rounded-md border border-amber-200 bg-amber-50 p-3 dark:border-amber-900 dark:bg-amber-950/40">
+                            <p className="text-sm text-amber-800 dark:text-amber-300">
                                 <strong>{t('account.google.note_label')}</strong> {t('account.google.note_body')}
                             </p>
                         </div>

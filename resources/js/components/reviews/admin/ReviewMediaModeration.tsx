@@ -25,9 +25,9 @@ interface Props {
 }
 
 const statusClasses: Record<AdminReviewMedia['status'], string> = {
-    pending: 'bg-yellow-100 text-yellow-800',
-    approved: 'bg-green-100 text-green-800',
-    rejected: 'bg-red-100 text-red-800',
+    pending: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950/40 dark:text-yellow-300',
+    approved: 'bg-green-100 text-green-800 dark:bg-green-950/40 dark:text-green-300',
+    rejected: 'bg-red-100 text-red-800 dark:bg-red-950/40 dark:text-red-300',
 };
 
 /**
@@ -93,7 +93,7 @@ export default function ReviewMediaModeration({ reviewId, reviewApproved, media,
                                         type="button"
                                         size="sm"
                                         variant="ghost"
-                                        className="h-7 px-2 text-green-700 hover:bg-green-50"
+                                        className="h-7 px-2 text-green-700 hover:bg-green-50 hover:text-green-800 dark:text-green-400 dark:hover:bg-green-950/40 dark:hover:text-green-300"
                                         disabled={busy}
                                         onClick={() => patch(mediaUrl('approve', item.id))}
                                         aria-label={t('reviews.admin.approve_photo_n', { n })}
@@ -108,7 +108,7 @@ export default function ReviewMediaModeration({ reviewId, reviewApproved, media,
                                         type="button"
                                         size="sm"
                                         variant="ghost"
-                                        className="h-7 px-2 text-red-700 hover:bg-red-50"
+                                        className="h-7 px-2 text-red-700 hover:bg-red-50 hover:text-red-800 dark:text-red-400 dark:hover:bg-red-950/40 dark:hover:text-red-300"
                                         disabled={busy}
                                         onClick={() => patch(mediaUrl('reject', item.id))}
                                         aria-label={t('reviews.admin.reject_photo_n', { n })}
@@ -143,7 +143,7 @@ export default function ReviewMediaModeration({ reviewId, reviewApproved, media,
                     type="button"
                     size="sm"
                     variant={compact ? 'outline' : 'default'}
-                    className={compact ? 'h-7' : 'bg-green-600 hover:bg-green-700'}
+                    className={compact ? 'h-7' : 'bg-green-700 text-white hover:bg-green-800'}
                     disabled={busy}
                     onClick={() => patch(route('admin.reviews.approve-with-media', reviewId))}
                 >

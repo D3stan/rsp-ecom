@@ -582,7 +582,7 @@ export default function OrderShip({
                                     {!sender_configured && (
                                         <div className="flex flex-col gap-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-amber-800 sm:flex-row sm:items-center sm:justify-between dark:text-amber-300">
                                             <div className="flex items-start gap-3">
-                                                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+                                                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-400" />
                                                 <div className="space-y-0.5 text-sm">
                                                     <p className="font-semibold">{t('admin.orders.ship.sender_not_configured_title')}</p>
                                                     <p className="text-xs text-amber-700/90 dark:text-amber-300/90">

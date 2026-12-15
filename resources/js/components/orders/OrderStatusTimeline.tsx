@@ -12,8 +12,8 @@ export default function OrderStatusTimeline({ status }: OrderStatusTimelineProps
 
     if (normalizedStatus === 'cancelled') {
         return (
-            <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
-                <XCircle className="h-4 w-4 shrink-0 text-red-600" />
+            <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+                <XCircle className="h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
                 <span className="font-medium">{t('orders.cancelled_state')}</span>
             </div>
         );
@@ -35,13 +35,13 @@ export default function OrderStatusTimeline({ status }: OrderStatusTimelineProps
         if (currentStatusIndex !== -1 && stepIndex === currentStatusIndex) {
             return <Package className="h-4 w-4 text-blue-500" />;
         }
-        return <Circle className="h-4 w-4 text-gray-400" />;
+        return <Circle className="h-4 w-4 text-muted-foreground" />;
     };
 
     const getStatusColor = (stepIndex: number) => {
-        if (currentStatusIndex !== -1 && stepIndex < currentStatusIndex) return 'text-green-600';
-        if (currentStatusIndex !== -1 && stepIndex === currentStatusIndex) return 'text-blue-600 font-medium';
-        return 'text-gray-400';
+        if (currentStatusIndex !== -1 && stepIndex < currentStatusIndex) return 'text-green-700 dark:text-green-400';
+        if (currentStatusIndex !== -1 && stepIndex === currentStatusIndex) return 'text-blue-600 dark:text-blue-400 font-medium';
+        return 'text-muted-foreground';
     };
 
     return (

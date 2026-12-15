@@ -93,7 +93,7 @@ export default function NewsletterSignup({ variant = 'dark', className }: Newsle
                     </Button>
                 </form>
             )}
-            <InputError message={errors.email} className="mt-2" />
+            <InputError message={errors.email} className={cn('mt-2', dark && 'text-red-400')} />
         </div>
     );
 }

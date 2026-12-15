@@ -133,10 +133,10 @@ export default function ProductsShow({ product }: Props) {
         } as const;
 
         const colors = {
-            active: 'bg-green-500',
-            inactive: 'bg-gray-500',
-            draft: 'bg-yellow-500',
-            unlisted: 'bg-blue-500',
+            active: 'border-transparent bg-green-100 text-green-800 dark:bg-green-950/40 dark:text-green-300',
+            inactive: 'border-transparent bg-muted text-foreground',
+            draft: 'border-transparent bg-yellow-100 text-yellow-800 dark:bg-yellow-950/40 dark:text-yellow-300',
+            unlisted: 'border-transparent bg-blue-100 text-blue-800 dark:bg-blue-950/40 dark:text-blue-300',
         };
 
         const labels: Record<string, string> = {
@@ -159,13 +159,13 @@ export default function ProductsShow({ product }: Props) {
         }
         if (stock <= lowStockThreshold) {
             return (
-                <Badge variant="outline" className="border-orange-600 text-orange-600">
+                <Badge variant="outline" className="border-orange-600 text-orange-700 dark:border-orange-400 dark:text-orange-400">
                     {t('admin.products.stock_low_stock')}
                 </Badge>
             );
         }
         return (
-            <Badge variant="default" className="bg-green-600">
+            <Badge variant="default" className="bg-green-700 text-white">
                 {t('admin.products.stock_in_stock')}
             </Badge>
         );
@@ -209,8 +209,10 @@ export default function ProductsShow({ product }: Props) {
                 {/* Header */}
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold text-white">{product.name}</h1>
-                        <p className="text-gray-500">{t('admin.products.sku_display', { sku: product.sku || t('admin.products.not_available') })}</p>
+                        <h1 className="text-2xl font-bold text-foreground">{product.name}</h1>
+                        <p className="text-muted-foreground">
+                            {t('admin.products.sku_display', { sku: product.sku || t('admin.products.not_available') })}
+                        </p>
                     </div>
                     <div className="flex gap-2">
                         <Button size="sm" variant="outline" onClick={copyPublicLink}>
@@ -235,7 +237,7 @@ export default function ProductsShow({ product }: Props) {
                         <CardContent>
                             {product.image_urls.length > 0 ? (
                                 <div className="space-y-4">
-                                    <div className="aspect-square overflow-hidden rounded-lg bg-gray-100">
+                                    <div className="aspect-square overflow-hidden rounded-lg bg-muted">
                                         <img
                                             src={product.main_image_url}
                                             alt={product.name}
@@ -248,7 +250,7 @@ export default function ProductsShow({ product }: Props) {
                                     {product.image_urls.length > 1 && (
                                         <div className="grid grid-cols-4 gap-2">
                                             {product.image_urls.slice(1).map((image, index) => (
-                                                <div key={index} className="aspect-square overflow-hidden rounded-lg bg-gray-100">
+                                                <div key={index} className="aspect-square overflow-hidden rounded-lg bg-muted">
                                                     <img
                                                         src={image}
                                                         alt={`${product.name} ${index + 2}`}
@@ -263,8 +265,8 @@ export default function ProductsShow({ product }: Props) {
                                     )}
                                 </div>
                             ) : (
-                                <div className="flex aspect-square items-center justify-center rounded-lg bg-gray-100">
-                                    <Package className="h-12 w-12 text-gray-400" />
+                                <div className="flex aspect-square items-center justify-center rounded-lg bg-muted">
+                                    <Package className="h-12 w-12 text-muted-foreground" />
                                 </div>
                             )}
                         </CardContent>
@@ -274,19 +276,19 @@ export default function ProductsShow({ product }: Props) {
                     <Card>
                         <CardHeader className="pb-4">
                             <div className="flex items-center gap-2">
-                                <Package className="h-5 w-5 text-blue-600" />
+                                <Package className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                                 <CardTitle className="text-lg">{t('admin.products.product_information')}</CardTitle>
                             </div>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <span className="text-sm font-medium text-gray-500">{t('admin.products.status')}</span>
+                                    <span className="text-sm font-medium text-muted-foreground">{t('admin.products.status')}</span>
                                     <div className="mt-1">{getStatusBadge(product.status)}</div>
                                 </div>
 
                                 <div>
-                                    <span className="text-sm font-medium text-gray-500">{t('admin.products.stock')}</span>
+                                    <span className="text-sm font-medium text-muted-foreground">{t('admin.products.stock')}</span>
                                     <div className="mt-1 flex items-center gap-2">
                                         <span className="font-bold">{product.stock_quantity}</span>
                                         {getStockBadge(product.stock_quantity)}
@@ -294,19 +296,22 @@ export default function ProductsShow({ product }: Props) {
                                 </div>
 
                                 <div>
-                                    <span className="text-sm font-medium text-gray-500">{t('admin.products.category')}</span>
+                                    <span className="text-sm font-medium text-muted-foreground">{t('admin.products.category')}</span>
                                     <div className="mt-1">{product.category?.name || t('admin.products.no_category')}</div>
                                 </div>
 
                                 <div>
-                                    <span className="text-sm font-medium text-gray-500">{t('admin.products.size')}</span>
+                                    <span className="text-sm font-medium text-muted-foreground">{t('admin.products.size')}</span>
                                     <div className="mt-1">{product.size?.name || t('admin.products.no_size')}</div>
                                 </div>
                             </div>
 
                             {product.featured && (
                                 <div className="mt-4">
-                                    <Badge variant="outline" className="border-yellow-600 text-yellow-600">
+                                    <Badge
+                                        variant="outline"
+                                        className="border-yellow-600 text-yellow-700 dark:border-yellow-400 dark:text-yellow-400"
+                                    >
                                         <Star className="mr-1 h-3 w-3" />
                                         {t('admin.products.featured_product')}
                                     </Badge>
@@ -351,26 +356,26 @@ export default function ProductsShow({ product }: Props) {
                 <Card>
                     <CardHeader className="pb-4">
                         <div className="flex items-center gap-2">
-                            <DollarSign className="h-5 w-5 text-green-600" />
+                            <DollarSign className="h-5 w-5 text-green-700 dark:text-green-400" />
                             <CardTitle className="text-lg">{t('admin.products.pricing')}</CardTitle>
                         </div>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                             <div>
-                                <span className="text-sm font-medium text-gray-500">{t('admin.products.current_price')}</span>
+                                <span className="text-sm font-medium text-muted-foreground">{t('admin.products.current_price')}</span>
                                 <div className="mt-1 text-2xl font-bold">{formatCurrency(product.price)}</div>
                             </div>
 
                             {product.compare_price && product.compare_price > product.price && (
                                 <>
                                     <div>
-                                        <span className="text-sm font-medium text-gray-500">{t('admin.products.compare_price')}</span>
-                                        <div className="mt-1 text-lg text-gray-500 line-through">{formatCurrency(product.compare_price)}</div>
+                                        <span className="text-sm font-medium text-muted-foreground">{t('admin.products.compare_price')}</span>
+                                        <div className="mt-1 text-lg text-muted-foreground line-through">{formatCurrency(product.compare_price)}</div>
                                     </div>
                                     {product.discount_percentage && (
                                         <div>
-                                            <span className="text-sm font-medium text-gray-500">{t('admin.products.discount')}</span>
+                                            <span className="text-sm font-medium text-muted-foreground">{t('admin.products.discount')}</span>
                                             <div className="mt-1">
                                                 <Badge variant="destructive" className="text-lg">
                                                     -{product.discount_percentage}%
@@ -402,7 +407,9 @@ export default function ProductsShow({ product }: Props) {
                                         onChange={(e) => setDiscountData('compare_price', e.target.value)}
                                         placeholder={t('admin.products.placeholder_compare_price')}
                                     />
-                                    {discountErrors.compare_price && <p className="text-sm text-red-600">{discountErrors.compare_price}</p>}
+                                    {discountErrors.compare_price && (
+                                        <p className="text-sm text-red-600 dark:text-red-400">{discountErrors.compare_price}</p>
+                                    )}
                                     <div className="flex gap-2">
                                         <Button type="submit" size="sm" disabled={discountProcessing} className="flex-1">
                                             {discountProcessing ? t('admin.products.updating') : t('admin.products.set_discount')}
@@ -446,12 +453,12 @@ export default function ProductsShow({ product }: Props) {
                     </CardHeader>
                     <CardContent className="space-y-4">
                         {/* Review Summary */}
-                        <div className="flex items-center gap-4 rounded-lg bg-gray-50 p-4">
+                        <div className="flex items-center gap-4 rounded-lg bg-muted/50 p-4">
                             <div className="flex items-center gap-1">
                                 <Star className="h-5 w-5 fill-yellow-400 text-yellow-400" />
                                 <span className="text-lg font-bold">{product.average_rating.toFixed(1)}</span>
                             </div>
-                            <div className="text-gray-600">
+                            <div className="text-muted-foreground">
                                 {product.review_count === 1
                                     ? t('admin.products.review_count_singular', { count: product.review_count })
                                     : t('admin.products.review_count_plural', { count: product.review_count })}
@@ -460,7 +467,7 @@ export default function ProductsShow({ product }: Props) {
 
                         {/* Add Review Form */}
                         {isAddingReview && (
-                            <form onSubmit={handleAddReview} className="space-y-4 rounded-lg border bg-gray-50 p-4">
+                            <form onSubmit={handleAddReview} className="space-y-4 rounded-lg border bg-muted/50 p-4">
                                 <h4 className="font-medium">{t('admin.products.add_new_review')}</h4>
                                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                                     <div>
@@ -529,21 +536,25 @@ export default function ProductsShow({ product }: Props) {
                                                         <Star
                                                             key={i}
                                                             className={`h-4 w-4 ${
-                                                                i < review.rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'
+                                                                i < review.rating
+                                                                    ? 'fill-yellow-400 text-yellow-400'
+                                                                    : 'text-gray-300 dark:text-gray-600'
                                                             }`}
                                                         />
                                                     ))}
                                                 </div>
                                             </div>
-                                            <span className="text-sm text-gray-500">{new Date(review.created_at).toLocaleDateString(locale)}</span>
+                                            <span className="text-sm text-muted-foreground">
+                                                {new Date(review.created_at).toLocaleDateString(locale)}
+                                            </span>
                                         </div>
-                                        <p className="text-gray-600">{review.comment}</p>
+                                        <p className="text-muted-foreground">{review.comment}</p>
                                     </div>
                                 ))}
                             </div>
                         ) : (
-                            <div className="py-8 text-center text-gray-500">
-                                <MessageSquare className="mx-auto mb-4 h-12 w-12 text-gray-300" />
+                            <div className="py-8 text-center text-muted-foreground">
+                                <MessageSquare className="mx-auto mb-4 h-12 w-12 text-gray-300 dark:text-gray-600" />
                                 <p>{t('admin.products.no_reviews_yet')}</p>
                                 <p className="text-sm">{t('admin.products.be_first_to_review')}</p>
                             </div>

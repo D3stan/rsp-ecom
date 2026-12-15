@@ -21,16 +21,11 @@ const TikTokIcon = ({ className }: { className?: string }) => (
     </svg>
 );
 
-interface FooterSocialLinksProps {
-    /** Tailwind hover colour of the icon buttons (the footers sit on different backgrounds). */
-    hoverClassName?: string;
-}
-
 /**
  * "Follow us" column of the footer. Links come from the social.* settings (admin: Settings > Social);
  * a network without a URL is not rendered, and the whole column disappears when none is set.
  */
-export default function FooterSocialLinks({ hoverClassName = 'hover:text-white' }: FooterSocialLinksProps) {
+export default function FooterSocialLinks() {
     const { t } = useTranslation();
     const facebook = useSetting('social.facebook', '');
     const instagram = useSetting('social.instagram', '');
@@ -53,7 +48,7 @@ export default function FooterSocialLinks({ hoverClassName = 'hover:text-white' 
             <div className="flex space-x-4">
                 {links.map(({ name, href, Icon }) => (
                     <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Follow us on ${name}`}>
-                        <Button variant="ghost" size="icon" className={`text-gray-400 ${hoverClassName}`}>
+                        <Button variant="ghost" size="icon" className="text-gray-400 hover:bg-white/10 hover:text-white">
                             <Icon className="h-5 w-5" />
                             <span className="sr-only">{name}</span>
                         </Button>

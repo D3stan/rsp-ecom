@@ -135,7 +135,7 @@ const ReviewCreatePage: React.FC<ReviewCreatePageProps> = ({ product, photoLimit
                                         ))}
                                     </div>
                                     {rating > 0 && <p className="text-sm text-muted-foreground">{t(`reviews.form.rating_${rating}`)}</p>}
-                                    {errors.rating && <p className="text-sm text-red-600">{errors.rating}</p>}
+                                    {errors.rating && <p className="text-sm text-red-600 dark:text-red-400">{errors.rating}</p>}
                                 </div>
 
                                 {/* Comment */}
@@ -151,7 +151,7 @@ const ReviewCreatePage: React.FC<ReviewCreatePageProps> = ({ product, photoLimit
                                         className="resize-none"
                                     />
                                     <p className="text-xs text-muted-foreground">{t('reviews.form.characters', { count: data.comment.length })}</p>
-                                    {errors.comment && <p className="text-sm text-red-600">{errors.comment}</p>}
+                                    {errors.comment && <p className="text-sm text-red-600 dark:text-red-400">{errors.comment}</p>}
                                 </div>
 
                                 {/* Photos: stored pending, shown only after moderation */}
