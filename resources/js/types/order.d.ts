@@ -42,7 +42,7 @@ export interface OrderItem {
     order_id: number;
     product_id: number;
     product_name: string;
-    /** The chosen variant; null when it has since been deleted. */
+    /** The variant as sold; kept when it is later renamed or deleted. */
     variant_name?: string | null;
     quantity: number;
     price: number;

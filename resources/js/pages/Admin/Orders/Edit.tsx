@@ -29,6 +29,8 @@ interface OrderItem {
     price: number;
     total: number;
     product: Product;
+    /** The variant as sold (raw order_items row). */
+    variant_name?: string | null;
 }
 
 interface User {
@@ -576,6 +578,9 @@ export default function Edit({ order, allowed_transitions = [], financials_locke
                                                     )}
                                                     <div className="min-w-0 flex-1">
                                                         <h4 className="truncate font-medium">{item.product.name}</h4>
+                                                        {item.variant_name && (
+                                                            <p className="truncate text-sm text-muted-foreground">{item.variant_name}</p>
+                                                        )}
                                                         <p className="text-sm text-gray-600">
                                                             {t('admin.orders.price_each', { price: formatCurrency(item.price) })}
                                                         </p>

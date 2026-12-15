@@ -1,3 +1,4 @@
+import { MarkdownEditor } from '@/components/admin/MarkdownEditor';
 import { SafetyInformationField } from '@/components/admin/SafetyInformationField';
 import { VariantManager } from '@/components/admin/VariantManager';
 import { Button } from '@/components/ui/button';
@@ -24,6 +25,7 @@ type ProductFormData = {
     base_sku: string;
     seo_title: string;
     seo_description: string;
+    description: string;
     safety_information: string;
     variants: Array<{
         name: string;
@@ -74,6 +76,7 @@ export default function CreateProduct({ categories, sizes, uploadLimits }: Props
         base_sku: '',
         seo_title: '',
         seo_description: '',
+        description: '',
         safety_information: '',
         variants: [
             {
@@ -136,6 +139,7 @@ export default function CreateProduct({ categories, sizes, uploadLimits }: Props
         formData.append('base_sku', data.base_sku);
         formData.append('seo_title', data.seo_title);
         formData.append('seo_description', data.seo_description);
+        formData.append('description', data.description);
         formData.append('safety_information', data.safety_information);
 
         // Add variants as JSON (without images)
@@ -172,7 +176,17 @@ export default function CreateProduct({ categories, sizes, uploadLimits }: Props
                     );
                 }
                 // Errors with no inline spot on this page (variants.N.*, variant_images_N.*) would be invisible: alert the first one
-                const shownInline = ['seo_title', 'seo_description', 'error', 'name', 'category_id', 'size_id', 'base_sku', 'safety_information'];
+                const shownInline = [
+                    'seo_title',
+                    'seo_description',
+                    'error',
+                    'name',
+                    'category_id',
+                    'size_id',
+                    'base_sku',
+                    'safety_information',
+                    'description',
+                ];
                 const firstHiddenMessage = Object.entries(serverErrors).find(([key]) => !shownInline.includes(key))?.[1];
                 if (firstHiddenMessage) {
                     alert(firstHiddenMessage);
@@ -323,6 +337,16 @@ export default function CreateProduct({ categories, sizes, uploadLimits }: Props
                                         <Star className="h-4 w-4 text-yellow-500" />
                                         {t('admin.products.featured_product')}
                                     </Label>
+                                </div>
+
+                                <div>
+                                    <Label>{t('admin.products.description')}</Label>
+                                    <MarkdownEditor
+                                        value={data.description}
+                                        onChange={(value) => setData('description', value)}
+                                        placeholder={t('admin.products.description_placeholder')}
+                                    />
+                                    {errors.description && <p className="mt-1 text-sm text-red-500">{errors.description}</p>}
                                 </div>
 
                                 <SafetyInformationField

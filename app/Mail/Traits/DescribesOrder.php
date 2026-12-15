@@ -109,8 +109,9 @@ trait DescribesOrder
 
             $options = [];
 
-            if ($variant && ($variant->name !== 'Standard' || ! $variant->is_default)) {
-                $options[] = __('emails.common.variant', ['variant' => $variant->name]);
+            // the name as sold; a single-variant product's "Standard" is not worth naming
+            if ($item->variant_name && $item->variant_name !== 'Standard') {
+                $options[] = __('emails.common.variant', ['variant' => $item->variant_name]);
             }
 
             if ($item->size?->name) {

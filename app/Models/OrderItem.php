@@ -15,6 +15,7 @@ class OrderItem extends Model
         'product_id', // Can be null for guest orders where we don't have a proper product reference
         'product_variant_id',
         'product_name',
+        'variant_name', // as sold: survives the variant being renamed or deleted (product_variant_id is then null)
         'size_id',
         'quantity',
         'price',

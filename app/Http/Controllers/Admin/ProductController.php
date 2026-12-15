@@ -151,6 +151,8 @@ class ProductController extends Controller
                 'seo_description' => 'nullable|string|max:500',
                 // GPSR: warnings and safety information shown on the product page
                 'safety_information' => 'nullable|string|max:5000',
+                // Optional markdown shown above the selected variant's description on the product page
+                'description' => 'nullable|string|max:'.MarkdownRenderer::MAX_LENGTH,
                 'variants' => 'required|array|min:1',
                 'variants.*.name' => 'required|string|max:255',
                 'variants.*.sku_suffix' => 'nullable|string|max:50',
@@ -184,6 +186,7 @@ class ProductController extends Controller
                 'seo_title' => $validated['seo_title'] ?? null,
                 'seo_description' => $validated['seo_description'] ?? null,
                 'safety_information' => $validated['safety_information'] ?? null,
+                'description' => $validated['description'] ?? null,
                 'price' => $firstVariant['price'],
                 'stock_quantity' => $firstVariant['stock_quantity'],
                 'sku' => $validated['base_sku'] ?: $this->generateSku($validated['name']),
@@ -409,6 +412,8 @@ class ProductController extends Controller
                 'seo_description' => 'nullable|string|max:500',
                 // GPSR: warnings and safety information shown on the product page
                 'safety_information' => 'nullable|string|max:5000',
+                // Optional markdown shown above the selected variant's description on the product page
+                'description' => 'nullable|string|max:'.MarkdownRenderer::MAX_LENGTH,
                 'variants' => 'required|array|min:1',
                 'variants.*.id' => 'nullable|exists:product_variants,id',
                 'variants.*.name' => 'required|string|max:255',
@@ -461,6 +466,10 @@ class ProductController extends Controller
             // Absent (a form without the field) keeps the stored text; an emptied field clears it
             if (array_key_exists('safety_information', $validated)) {
                 $productData['safety_information'] = $validated['safety_information'];
+            }
+
+            if (array_key_exists('description', $validated)) {
+                $productData['description'] = $validated['description'];
             }
 
             // Get price from the default variant for backward compatibility
@@ -787,9 +796,10 @@ class ProductController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Product $product)
+    public function show(Product $product, MarkdownRenderer $markdown)
     {
         $product->load(['category', 'size', 'reviews.user']);
+        $product->description_html = $markdown->toHtml($product->description);
 
         // Add computed attributes
         $product->main_image_url = $product->main_image_url;

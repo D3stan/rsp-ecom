@@ -147,7 +147,7 @@ class SuccessPageAndFlashTest extends TestCase
         $this->stripeHttp->responses['/v1/checkout/sessions/cs_test_123'] = $this->guestSessionPayload($cart) + ['created' => 1760000000];
 
         $this->withCookie(config('session.cookie'), $sid)->get('/checkout/success?session_id=cs_test_123')->assertOk();
-        Order::sole()->orderItems()->update(['size_id' => null, 'product_variant_id' => null]);
+        Order::sole()->orderItems()->update(['size_id' => null, 'product_variant_id' => null, 'variant_name' => null]);
 
         $this->withCookie(config('session.cookie'), $sid)
             ->get('/checkout/success?session_id=cs_test_123')

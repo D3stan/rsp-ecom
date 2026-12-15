@@ -37,8 +37,6 @@ import {
     XCircle,
 } from 'lucide-react';
 import { useState } from 'react';
-// Removed EditOrderDialog import as we're now using a dedicated edit page
-
 interface OrderItem {
     id: number;
     product: {
@@ -46,6 +44,7 @@ interface OrderItem {
         name: string;
         image_url?: string;
     };
+    variant?: { id: number | null; name: string } | null;
     quantity: number;
     price: number;
     total: number;
@@ -462,6 +461,7 @@ export default function OrderShow({
                                                 </div>
                                                 <div className="flex-1">
                                                     <h3 className="font-medium">{item.product.name}</h3>
+                                                    {item.variant && <p className="text-sm text-muted-foreground">{item.variant.name}</p>}
                                                     <p className="text-sm text-muted-foreground">
                                                         {t('admin.orders.qty_price', {
                                                             quantity: item.quantity,
@@ -878,7 +878,11 @@ export default function OrderShow({
                                 orderId={order.id}
                                 currency={order.currency}
                                 shippingAmount={Number(order.shipping_amount)}
-                                lines={order.orderItems.map((item) => ({ id: item.id, name: item.product.name, quantity: item.quantity }))}
+                                lines={order.orderItems.map((item) => ({
+                                    id: item.id,
+                                    name: item.variant ? `${item.product.name} – ${item.variant.name}` : item.product.name,
+                                    quantity: item.quantity,
+                                }))}
                                 refunds={refunds}
                                 info={refund}
                                 formatDate={formatDate}
