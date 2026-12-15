@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Settings\Settings;
 use App\Shipping\Support\ShippingAlerts;
 use App\Support\Locales;
+use Artesaos\SEOTools\Facades\SEOMeta;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -48,6 +49,8 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => settings('store.name'),
+            // the controller's SEOMeta title, used as the document title by resources/js/lib/page-title.ts
+            'seoTitle' => fn (): string => (string) SEOMeta::getTitle(),
             'supportedLocales' => Locales::supported(),
             // Admin settings marked public in config/settings.php, typed (numbers, booleans, lists), keyed by setting key
             'settings' => fn (): array => app(Settings::class)->public(),

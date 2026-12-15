@@ -193,7 +193,8 @@ export default function Products() {
 
     return (
         <>
-            <Head title={t('products.title')} />
+            {/* no title: the server's SEO title names the category or search, see lib/page-title.ts */}
+            <Head />
 
             <div className="min-h-screen bg-gray-50">
                 {/* Header */}

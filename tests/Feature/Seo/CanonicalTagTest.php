@@ -21,7 +21,7 @@ it('prints one canonical on a page that sets its own', function () {
     $product = CatalogFixtures::product();
 
     expect(canonicalsOf($this->get('/faq')->getContent()))->toBe([route('faq')])
-        ->and(canonicalsOf($this->get(route('products.show', $product->slug))->getContent()))->toBe([route('products.show', $product)]);
+        ->and(canonicalsOf($this->get(route('products.show', $product->slug))->getContent()))->toBe([route('products.show', $product->slug)]);
 });
 
 it('prints one canonical without the query string on a page that sets none', function () {

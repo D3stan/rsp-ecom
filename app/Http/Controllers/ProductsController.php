@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\ProductVariant;
 use App\Services\MarkdownRenderer;
 use App\Support\CatalogPagination;
 use Artesaos\SEOTools\Facades\JsonLd;
@@ -25,7 +26,7 @@ class ProductsController extends Controller
     {
         // Set SEO for products listing page
         $pageTitle = 'Products';
-        $metaDescription = 'Browse our wide selection of high-quality products. Find the perfect items for your needs with filters and search.';
+        $metaDescription = 'Shop LED headlights, angel eye lights and motorcycle lighting accessories for motard and enduro bikes. Prices include VAT.';
 
         if ($search = $request->get('search')) {
             $pageTitle = "Search results for '{$search}'";
@@ -239,9 +240,12 @@ class ProductsController extends Controller
         $metaDescription = $product->seo_description
             ?: $markdown->toPlainText($product->description ?: $product->defaultVariant?->description);
 
+        // the route binds by slug: route('products.show', $product) would print the id, a URL that 404s
+        $productUrl = route('products.show', $product->slug);
+
         SEOMeta::setTitle($pageTitle.' – '.settings('store.name'));
         SEOMeta::setDescription(Str::limit($metaDescription, 160));
-        SEOMeta::setCanonical(route('products.show', $product));
+        SEOMeta::setCanonical($productUrl);
 
         // reachable by direct link only; setRobots replaces the config default (addMeta would print a second robots tag)
         if ($product->status === 'unlisted') {
@@ -250,7 +254,7 @@ class ProductsController extends Controller
 
         // Open Graph for product
         OpenGraph::setType('product');
-        OpenGraph::setUrl(route('products.show', $product));
+        OpenGraph::setUrl($productUrl);
         OpenGraph::setTitle($pageTitle.' – '.settings('store.name'));
         OpenGraph::setDescription(Str::limit($metaDescription, 300));
 
@@ -270,49 +274,56 @@ class ProductsController extends Controller
         TwitterCard::setTitle($pageTitle.' – '.settings('store.name'));
         TwitterCard::setDescription(Str::limit($metaDescription, 200));
 
-        // JSON-LD Product structured data
+        // JSON-LD Product structured data, from the active variants (price, stock and images live there, not on products)
+        $variants = $product->activeVariants;
+        $defaultVariant = $variants->firstWhere('is_default', true) ?? $variants->first();
+
         JsonLd::setType('Product');
         JsonLd::addValue('name', $product->name);
         JsonLd::addValue('description', Str::limit($metaDescription, 300));
-        JsonLd::addValue('sku', $product->sku);
+        JsonLd::addValue('sku', $product->base_sku ? $product->base_sku.$defaultVariant?->sku_suffix : $product->sku);
 
-        // Add product images
-        $productImages = [];
-        if (! empty($product->images)) {
-            foreach ($product->images as $image) {
-                $imageUrl = $product->getImageUrl($image);
-                if (! filter_var($imageUrl, FILTER_VALIDATE_URL)) {
-                    $imageUrl = url($imageUrl);
-                }
-                $productImages[] = $imageUrl;
-            }
+        $productImages = $variants
+            ->flatMap(fn (ProductVariant $variant): array => is_array($variant->images) && $variant->images !== [] ? $variant->image_urls : [])
+            ->map(fn (string $imageUrl): string => filter_var($imageUrl, FILTER_VALIDATE_URL) ? $imageUrl : url($imageUrl))
+            ->unique()
+            ->values()
+            ->all();
+        if ($productImages === [] && $socialImageUrl) {
+            $productImages = [$socialImageUrl];
         }
-        if (! empty($productImages)) {
+        if ($productImages !== []) {
             JsonLd::addValue('image', $productImages);
         }
 
-        // Add brand if category exists
+        JsonLd::addValue('brand', [
+            '@type' => 'Brand',
+            'name' => settings('store.name'),
+        ]);
+
         if ($product->category) {
-            JsonLd::addValue('brand', [
-                '@type' => 'Brand',
-                'name' => $product->category->name,
-            ]);
+            JsonLd::addValue('category', $product->category->name);
         }
 
-        // Add offers data
-        JsonLd::addValue('offers', [
-            '@type' => 'Offer',
-            'price' => (string) $product->price,
+        $offer = [
             'priceCurrency' => 'EUR',
-            'availability' => $product->stock_quantity > 0
+            'availability' => ($variants->isEmpty() ? $product->stock_quantity > 0 : $variants->contains(fn (ProductVariant $variant): bool => $variant->stock_quantity > 0))
                 ? 'https://schema.org/InStock'
                 : 'https://schema.org/OutOfStock',
-            'url' => route('products.show', $product),
+            'itemCondition' => 'https://schema.org/NewCondition',
+            'url' => $productUrl,
             'seller' => [
                 '@type' => 'Organization',
                 'name' => settings('store.name'),
             ],
-        ]);
+        ];
+        $prices = $variants->pluck('price')->map(fn ($price): float => (float) $price);
+        if ($prices->unique()->count() > 1) {
+            $offer = ['@type' => 'AggregateOffer', 'lowPrice' => (string) $prices->min(), 'highPrice' => (string) $prices->max(), 'offerCount' => $variants->count()] + $offer;
+        } else {
+            $offer = ['@type' => 'Offer', 'price' => (string) ($prices->first() ?? $product->price)] + $offer;
+        }
+        JsonLd::addValue('offers', $offer);
 
         // Add aggregated rating if reviews exist
         if ($product->review_count > 0) {

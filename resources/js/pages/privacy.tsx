@@ -12,7 +12,7 @@ export default function Privacy() {
 
     return (
         <>
-            <Head title={`${t('privacy.title')} - Your Store`} />
+            <Head title={t('privacy.title')} />
 
             <div className="min-h-screen bg-white">
                 <Header />
