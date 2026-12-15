@@ -10,7 +10,7 @@ import FlashToaster from './components/flash-toaster';
 import { ToastContainer } from './components/Toast';
 import { ToastProvider } from './contexts/ToastContext';
 import { TranslationProvider } from './contexts/TranslationContext';
-import { initializeTheme } from './hooks/use-appearance';
+import { initializeTheme, setThemePage } from './hooks/use-appearance';
 import { type CookieConsentProps, setPreferencesConsent } from './lib/cookie-consent';
 import { initSentry, type SentryConfig } from './lib/sentry';
 import { guardAgainstBrowserTranslation } from './lib/translation-guard';
@@ -42,6 +42,8 @@ createInertiaApp({
         // Before anything renders: the theme and language code reads it on first render
         setPreferencesConsent(props.initialPage.props.cookieConsent as CookieConsentProps | undefined);
         router.on('navigate', (event) => setPreferencesConsent(event.detail.page.props.cookieConsent as CookieConsentProps | undefined));
+        setThemePage(props.initialPage.component);
+        router.on('navigate', (event) => setThemePage(event.detail.page.component));
 
         initSentry(
             props.initialPage.props.sentry as SentryConfig | undefined,
