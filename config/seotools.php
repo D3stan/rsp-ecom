@@ -61,7 +61,7 @@ return [
          */
         'defaults' => [
             'title' => false, // Don't set default to avoid duplication
-            'description' => 'Quality products with fast shipping and excellent customer service. Browse our wide selection of electronics, clothing, home goods and more.', // set false to total remove
+            'description' => 'Quality motorcycle LED lighting products with fast shipping and excellent customer service. Angel eye headlights, LED lights for motard and lighting accessories.', // set false to total remove
             'url' => null, // Set to null or 'full' to use Url::full(), set to 'current' to use Url::current(), set false to total remove
             'type' => 'WebPage',
             'images' => [],

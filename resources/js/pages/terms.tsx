@@ -12,7 +12,7 @@ export default function Terms() {
 
     return (
         <>
-            <Head title={`${t('terms.title')} - Your Store`} />
+            <Head title={t('terms.title')} />
 
             <div className="min-h-screen bg-white">
                 <Header />

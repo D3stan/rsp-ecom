@@ -12,10 +12,9 @@ import { ToastProvider } from './contexts/ToastContext';
 import { TranslationProvider } from './contexts/TranslationContext';
 import { initializeTheme, setThemePage } from './hooks/use-appearance';
 import { type CookieConsentProps, setPreferencesConsent } from './lib/cookie-consent';
+import { pageTitle } from './lib/page-title';
 import { initSentry, type SentryConfig } from './lib/sentry';
 import { guardAgainstBrowserTranslation } from './lib/translation-guard';
-
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
 guardAgainstBrowserTranslation();
 
@@ -36,7 +35,7 @@ function AppWrapper({ children, pageProps }: { children: React.ReactNode; pagePr
 }
 
 createInertiaApp({
-    title: (title) => (title ? `${title} - ${appName}` : appName),
+    title: pageTitle,
     resolve: (name) => resolvePageComponent(`./pages/${name}.tsx`, import.meta.glob<ResolvedComponent>('./pages/**/*.tsx')),
     setup({ el, App, props }) {
         // Before anything renders: the theme and language code reads it on first render
