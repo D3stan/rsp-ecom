@@ -95,8 +95,8 @@ interface Props {
 }
 
 const statusColors = {
-    approved: 'bg-green-100 text-green-800',
-    pending: 'bg-yellow-100 text-yellow-800',
+    approved: 'bg-green-100 text-green-800 dark:bg-green-950/40 dark:text-green-300',
+    pending: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950/40 dark:text-yellow-300',
 };
 
 export default function ReviewsIndex({ reviews, kpis, filters }: Props) {
@@ -164,7 +164,10 @@ export default function ReviewsIndex({ reviews, kpis, filters }: Props) {
         return (
             <div className="flex items-center gap-1">
                 {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} className={`h-4 w-4 ${star <= rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`} />
+                    <Star
+                        key={star}
+                        className={`h-4 w-4 ${star <= rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300 dark:text-gray-600'}`}
+                    />
                 ))}
                 <span className="ml-1 text-sm text-muted-foreground">({rating})</span>
             </div>
@@ -309,7 +312,7 @@ export default function ReviewsIndex({ reviews, kpis, filters }: Props) {
                         <div className="grid grid-cols-2 gap-3 lg:grid-cols-6">
                             <Card className="p-4">
                                 <div className="mb-2 flex items-center space-x-2">
-                                    <MessageSquare className="h-4 w-4 text-blue-600" />
+                                    <MessageSquare className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                                     <h3 className="text-xs font-medium">{t('admin.reviews.kpi_total')}</h3>
                                 </div>
                                 <div>
@@ -320,7 +323,7 @@ export default function ReviewsIndex({ reviews, kpis, filters }: Props) {
 
                             <Card className="p-4">
                                 <div className="mb-2 flex items-center space-x-2">
-                                    <CheckCircle className="h-4 w-4 text-green-600" />
+                                    <CheckCircle className="h-4 w-4 text-green-700 dark:text-green-400" />
                                     <h3 className="text-xs font-medium">{t('admin.reviews.kpi_approved')}</h3>
                                 </div>
                                 <div>
@@ -335,7 +338,7 @@ export default function ReviewsIndex({ reviews, kpis, filters }: Props) {
 
                             <Card className="p-4">
                                 <div className="mb-2 flex items-center space-x-2">
-                                    <Clock className="h-4 w-4 text-yellow-600" />
+                                    <Clock className="h-4 w-4 text-yellow-700 dark:text-yellow-400" />
                                     <h3 className="text-xs font-medium">{t('admin.reviews.kpi_pending')}</h3>
                                 </div>
                                 <div>
@@ -346,7 +349,7 @@ export default function ReviewsIndex({ reviews, kpis, filters }: Props) {
 
                             <Card className="p-4">
                                 <div className="mb-2 flex items-center space-x-2">
-                                    <Star className="h-4 w-4 text-purple-600" />
+                                    <Star className="h-4 w-4 text-purple-600 dark:text-purple-400" />
                                     <h3 className="text-xs font-medium">{t('admin.reviews.kpi_avg_rating')}</h3>
                                 </div>
                                 <div>
@@ -357,7 +360,7 @@ export default function ReviewsIndex({ reviews, kpis, filters }: Props) {
 
                             <Card className="p-4">
                                 <div className="mb-2 flex items-center space-x-2">
-                                    <TrendingUp className="h-4 w-4 text-indigo-600" />
+                                    <TrendingUp className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                                     <h3 className="text-xs font-medium">{t('admin.reviews.kpi_this_week')}</h3>
                                 </div>
                                 <div>
@@ -368,7 +371,7 @@ export default function ReviewsIndex({ reviews, kpis, filters }: Props) {
 
                             <Card className="p-4">
                                 <div className="mb-2 flex items-center space-x-2">
-                                    <ImageIcon className="h-4 w-4 text-orange-600" />
+                                    <ImageIcon className="h-4 w-4 text-orange-700 dark:text-orange-400" />
                                     <h3 className="text-xs font-medium">{t('reviews.admin.kpi_pending_photos')}</h3>
                                 </div>
                                 <div>
@@ -456,7 +459,7 @@ export default function ReviewsIndex({ reviews, kpis, filters }: Props) {
                                     size="sm"
                                     variant="default"
                                     onClick={() => handleBulkAction('approve')}
-                                    className="bg-green-600 hover:bg-green-700"
+                                    className="bg-green-700 text-white hover:bg-green-800"
                                 >
                                     <Check className="mr-1 h-4 w-4" />
                                     {t('admin.reviews.approve_all')}
@@ -542,7 +545,7 @@ export default function ReviewsIndex({ reviews, kpis, filters }: Props) {
                                                                 variant="ghost"
                                                                 onClick={() => handleReviewStatusUpdate(review.id, true)}
                                                                 disabled={isUpdating === review.id}
-                                                                className="h-6 w-6 p-0 text-green-600 hover:bg-green-50 hover:text-green-700"
+                                                                className="h-6 w-6 p-0 text-green-600 hover:bg-green-50 hover:text-green-700 dark:text-green-400 dark:hover:bg-green-950/40 dark:hover:text-green-300"
                                                             >
                                                                 <Check className="h-3 w-3" />
                                                             </Button>
@@ -551,7 +554,7 @@ export default function ReviewsIndex({ reviews, kpis, filters }: Props) {
                                                                 variant="ghost"
                                                                 onClick={() => handleReviewStatusUpdate(review.id, false)}
                                                                 disabled={isUpdating === review.id}
-                                                                className="h-6 w-6 p-0 text-red-600 hover:bg-red-50 hover:text-red-700"
+                                                                className="h-6 w-6 p-0 text-red-600 hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-950/40 dark:hover:text-red-300"
                                                             >
                                                                 <X className="h-3 w-3" />
                                                             </Button>
@@ -728,7 +731,7 @@ export default function ReviewsIndex({ reviews, kpis, filters }: Props) {
                                                     variant="default"
                                                     onClick={() => handleReviewStatusUpdate(review.id, true)}
                                                     disabled={isUpdating === review.id}
-                                                    className="flex-1 bg-green-600 hover:bg-green-700"
+                                                    className="flex-1 bg-green-700 text-white hover:bg-green-800"
                                                 >
                                                     <Check className="mr-1 h-4 w-4" />
                                                     {t('admin.reviews.action_approve')}

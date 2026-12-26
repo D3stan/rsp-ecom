@@ -10,12 +10,11 @@ import FlashToaster from './components/flash-toaster';
 import { ToastContainer } from './components/Toast';
 import { ToastProvider } from './contexts/ToastContext';
 import { TranslationProvider } from './contexts/TranslationContext';
-import { initializeTheme } from './hooks/use-appearance';
+import { initializeTheme, setThemePage } from './hooks/use-appearance';
 import { type CookieConsentProps, setPreferencesConsent } from './lib/cookie-consent';
+import { pageTitle } from './lib/page-title';
 import { initSentry, type SentryConfig } from './lib/sentry';
 import { guardAgainstBrowserTranslation } from './lib/translation-guard';
-
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
 guardAgainstBrowserTranslation();
 
@@ -36,12 +35,14 @@ function AppWrapper({ children, pageProps }: { children: React.ReactNode; pagePr
 }
 
 createInertiaApp({
-    title: (title) => (title ? `${title} - ${appName}` : appName),
+    title: pageTitle,
     resolve: (name) => resolvePageComponent(`./pages/${name}.tsx`, import.meta.glob<ResolvedComponent>('./pages/**/*.tsx')),
     setup({ el, App, props }) {
         // Before anything renders: the theme and language code reads it on first render
         setPreferencesConsent(props.initialPage.props.cookieConsent as CookieConsentProps | undefined);
         router.on('navigate', (event) => setPreferencesConsent(event.detail.page.props.cookieConsent as CookieConsentProps | undefined));
+        setThemePage(props.initialPage.component);
+        router.on('navigate', (event) => setThemePage(event.detail.page.component));
 
         initSentry(
             props.initialPage.props.sentry as SentryConfig | undefined,
@@ -53,9 +54,9 @@ createInertiaApp({
         // Renders the page (this app has no persistent layouts) next to the FlashToaster: inside Inertia's page
         // context, mounted once for every page (storefront, account and admin) and kept across visits.
         root.render(
-            // shortcut: these are the app props, not the page props, so translations/locale arrive undefined (as before
-            // Inertia 3); pass props.initialPage.props once the first-render language choice is reviewed
-            <AppWrapper pageProps={props as unknown as Record<string, unknown>}>
+            // the first page's props: without the shared dictionary every t() renders its key until /api/translations
+            // answers, and crawlers (robots.txt disallows /api/) never get past the keys
+            <AppWrapper pageProps={props.initialPage.props as Record<string, unknown>}>
                 <App {...props}>
                     {({
                         Component,

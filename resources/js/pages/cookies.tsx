@@ -21,7 +21,7 @@ export default function Cookies({ categories }: { categories: CookieCategory[] }
 
     return (
         <>
-            <Head title={`${t('cookies_page.title')} - Your Store`} />
+            <Head title={t('cookies_page.title')} />
 
             <div className="min-h-screen bg-white">
                 <Header />

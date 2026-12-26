@@ -55,8 +55,9 @@ class OversoldOrderAlert extends Mailable
             ->map(function (OrderItem $item) {
                 $name = (string) $item->product_name;
 
-                if ($item->productVariant && ($item->productVariant->name !== 'Standard' || ! $item->productVariant->is_default)) {
-                    $name .= ' ('.$item->productVariant->name.')';
+                // admin alert: always name the variant, Standard included
+                if ($item->variant_name) {
+                    $name .= ' ('.$item->variant_name.')';
                 }
 
                 return [

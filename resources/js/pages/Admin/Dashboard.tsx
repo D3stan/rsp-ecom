@@ -85,12 +85,15 @@ interface Props {
 
 const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6'];
 
+// recharts defaults the tooltip to a white box with inherited text, which goes white-on-white in dark mode.
+const chartTooltipStyle = { backgroundColor: 'var(--popover)', borderColor: 'var(--border)', color: 'var(--popover-foreground)' };
+
 const statusColors = {
-    pending: 'bg-yellow-100 text-yellow-800',
-    processing: 'bg-blue-100 text-blue-800',
-    shipped: 'bg-purple-100 text-purple-800',
-    delivered: 'bg-green-100 text-green-800',
-    cancelled: 'bg-red-100 text-red-800',
+    pending: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950/40 dark:text-yellow-300',
+    processing: 'bg-blue-100 text-blue-800 dark:bg-blue-950/40 dark:text-blue-300',
+    shipped: 'bg-purple-100 text-purple-800 dark:bg-purple-950/40 dark:text-purple-300',
+    delivered: 'bg-green-100 text-green-800 dark:bg-green-950/40 dark:text-green-300',
+    cancelled: 'bg-red-100 text-red-800 dark:bg-red-950/40 dark:text-red-300',
 };
 
 export default function AdminDashboard({
@@ -168,12 +171,14 @@ export default function AdminDashboard({
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                     <Card className="p-6">
                         <div className="flex items-center space-x-2">
-                            <ShoppingCart className="h-5 w-5 text-blue-600" />
+                            <ShoppingCart className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                             <h3 className="text-sm font-medium">{t('admin.dashboard.todays_orders')}</h3>
                         </div>
                         <div className="mt-2">
                             <p className="text-2xl font-bold">{safeStats.today.orders}</p>
-                            <div className={`flex items-center text-xs ${safeGrowth.orders >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                            <div
+                                className={`flex items-center text-xs ${safeGrowth.orders >= 0 ? 'text-green-700 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}
+                            >
                                 {safeGrowth.orders >= 0 ? <ArrowUpRight className="mr-1 h-3 w-3" /> : <ArrowDownRight className="mr-1 h-3 w-3" />}
                                 {t('admin.dashboard.from_yesterday', { percent: Math.abs(safeGrowth.orders) })}
                             </div>
@@ -182,12 +187,14 @@ export default function AdminDashboard({
 
                     <Card className="p-6">
                         <div className="flex items-center space-x-2">
-                            <DollarSign className="h-5 w-5 text-green-600" />
+                            <DollarSign className="h-5 w-5 text-green-700 dark:text-green-400" />
                             <h3 className="text-sm font-medium">{t('admin.dashboard.todays_revenue')}</h3>
                         </div>
                         <div className="mt-2">
                             <p className="text-2xl font-bold">{formatCurrency(safeStats.today.revenue)}</p>
-                            <div className={`flex items-center text-xs ${safeGrowth.revenue >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                            <div
+                                className={`flex items-center text-xs ${safeGrowth.revenue >= 0 ? 'text-green-700 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}
+                            >
                                 {safeGrowth.revenue >= 0 ? <ArrowUpRight className="mr-1 h-3 w-3" /> : <ArrowDownRight className="mr-1 h-3 w-3" />}
                                 {t('admin.dashboard.from_yesterday', { percent: Math.abs(safeGrowth.revenue) })}
                             </div>
@@ -196,12 +203,12 @@ export default function AdminDashboard({
 
                     <Card className="p-6">
                         <div className="flex items-center space-x-2">
-                            <Package className="h-5 w-5 text-purple-600" />
+                            <Package className="h-5 w-5 text-purple-600 dark:text-purple-400" />
                             <h3 className="text-sm font-medium">{t('admin.dashboard.monthly_orders')}</h3>
                         </div>
                         <div className="mt-2">
                             <p className="text-2xl font-bold">{safeStats.month.orders}</p>
-                            <div className="flex items-center text-xs text-blue-600">
+                            <div className="flex items-center text-xs text-blue-600 dark:text-blue-400">
                                 <BarChart3 className="mr-1 h-3 w-3" />
                                 {t('admin.dashboard.monthly_revenue', { amount: formatCurrency(safeStats.month.revenue) })}
                             </div>
@@ -210,12 +217,12 @@ export default function AdminDashboard({
 
                     <Card className="p-6">
                         <div className="flex items-center space-x-2">
-                            <Users className="h-5 w-5 text-orange-600" />
+                            <Users className="h-5 w-5 text-orange-700 dark:text-orange-400" />
                             <h3 className="text-sm font-medium">{t('admin.dashboard.new_customers')}</h3>
                         </div>
                         <div className="mt-2">
                             <p className="text-2xl font-bold">{safeStats.today.customers}</p>
-                            <div className="flex items-center text-xs text-green-600">
+                            <div className="flex items-center text-xs text-green-700 dark:text-green-400">
                                 <TrendingUp className="mr-1 h-3 w-3" />
                                 {t('admin.dashboard.this_month_count', { count: safeStats.month.customers })}
                             </div>
@@ -239,10 +246,11 @@ export default function AdminDashboard({
                         <div className="h-80">
                             <ResponsiveContainer width="100%" height="100%">
                                 <LineChart data={safeRevenueChartData}>
-                                    <CartesianGrid strokeDasharray="3 3" />
-                                    <XAxis dataKey="date" />
-                                    <YAxis />
+                                    <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+                                    <XAxis dataKey="date" stroke="var(--muted-foreground)" />
+                                    <YAxis stroke="var(--muted-foreground)" />
                                     <Tooltip
+                                        contentStyle={chartTooltipStyle}
                                         formatter={(value, name) => [
                                             name === 'revenue' ? formatCurrency(Number(value)) : value,
                                             name === 'revenue' ? t('admin.dashboard.chart_revenue') : t('admin.dashboard.chart_orders'),
@@ -281,7 +289,7 @@ export default function AdminDashboard({
                                             <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                                         ))}
                                     </Pie>
-                                    <Tooltip />
+                                    <Tooltip contentStyle={chartTooltipStyle} />
                                 </PieChart>
                             </ResponsiveContainer>
                         </div>
@@ -373,15 +381,21 @@ export default function AdminDashboard({
                         <div className="space-y-3">
                             {safeLowStockProducts.length > 0 ? (
                                 safeLowStockProducts.map((product) => (
-                                    <div key={product.id} className="flex items-center justify-between rounded-lg border bg-orange-50 p-3">
+                                    <div
+                                        key={product.id}
+                                        className="flex items-center justify-between rounded-lg border bg-orange-50 p-3 dark:border-orange-900 dark:bg-orange-950/40"
+                                    >
                                         <div className="flex-1">
                                             <p className="text-sm font-medium">{product.name}</p>
-                                            <p className="text-xs text-orange-600">
+                                            <p className="text-xs text-orange-700 dark:text-orange-400">
                                                 {t('admin.dashboard.only_left_in_stock', { count: product.stock_quantity ?? 0 })}
                                             </p>
                                         </div>
                                         <div className="text-right">
-                                            <Badge variant="outline" className="border-orange-600 text-orange-600">
+                                            <Badge
+                                                variant="outline"
+                                                className="border-orange-600 text-orange-700 dark:border-orange-400 dark:text-orange-400"
+                                            >
                                                 {product.stock_quantity}
                                             </Badge>
                                         </div>

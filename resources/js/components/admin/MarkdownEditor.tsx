@@ -151,7 +151,7 @@ export function MarkdownEditor({ value, onChange, placeholder, maxLength = 10000
                     rows={8}
                     maxLength={maxLength}
                 />
-                <div className="mt-1 flex justify-between gap-2 text-xs text-gray-500">
+                <div className="mt-1 flex justify-between gap-2 text-xs text-muted-foreground">
                     <span>{t('admin.products.markdown.hint')}</span>
                     <span className={cn('shrink-0', [...value].length > maxLength && 'text-red-500')}>
                         {t('admin.products.markdown.counter', { count: [...value].length, max: maxLength })}
@@ -167,7 +167,7 @@ export function MarkdownEditor({ value, onChange, placeholder, maxLength = 10000
                 ) : previewHtml ? (
                     <RichText html={previewHtml} />
                 ) : (
-                    <p className="text-sm text-gray-500">{t('admin.products.markdown.preview_empty')}</p>
+                    <p className="text-sm text-muted-foreground">{t('admin.products.markdown.preview_empty')}</p>
                 )}
             </TabsContent>
 

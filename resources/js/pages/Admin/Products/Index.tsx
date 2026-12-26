@@ -102,10 +102,10 @@ interface Props {
 }
 
 const statusColors = {
-    active: 'bg-green-100 text-green-800',
-    inactive: 'bg-gray-100 text-gray-800',
-    draft: 'bg-yellow-100 text-yellow-800',
-    unlisted: 'bg-blue-100 text-blue-800',
+    active: 'bg-green-100 text-green-800 dark:bg-green-950/40 dark:text-green-300',
+    inactive: 'bg-muted text-foreground',
+    draft: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950/40 dark:text-yellow-300',
+    unlisted: 'bg-blue-100 text-blue-800 dark:bg-blue-950/40 dark:text-blue-300',
 };
 
 export default function ProductsIndex({ products, categories, filters, stats }: Props) {
@@ -202,20 +202,20 @@ export default function ProductsIndex({ products, categories, filters, stats }: 
     const getStockBadge = (stock: number) => {
         if (stock === 0) {
             return (
-                <Badge className="bg-red-100 text-red-800" variant="secondary">
+                <Badge className="bg-red-100 text-red-800 dark:bg-red-950/40 dark:text-red-300" variant="secondary">
                     {t('admin.products.stock_out_of_stock')}
                 </Badge>
             );
         }
         if (stock <= lowStockThreshold) {
             return (
-                <Badge className="bg-orange-100 text-orange-800" variant="secondary">
+                <Badge className="bg-orange-100 text-orange-800 dark:bg-orange-950/40 dark:text-orange-300" variant="secondary">
                     {t('admin.products.stock_low_stock')}
                 </Badge>
             );
         }
         return (
-            <Badge className="bg-green-100 text-green-800" variant="secondary">
+            <Badge className="bg-green-100 text-green-800 dark:bg-green-950/40 dark:text-green-300" variant="secondary">
                 {t('admin.products.stock_in_stock')}
             </Badge>
         );
@@ -287,7 +287,7 @@ export default function ProductsIndex({ products, categories, filters, stats }: 
                         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                             <Card className="p-4">
                                 <div className="mb-2 flex items-center space-x-2">
-                                    <Package className="h-4 w-4 text-blue-600" />
+                                    <Package className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                                     <h3 className="text-xs font-medium">{t('admin.products.stats_total')}</h3>
                                 </div>
                                 <div>
@@ -300,7 +300,7 @@ export default function ProductsIndex({ products, categories, filters, stats }: 
 
                             <Card className="p-4">
                                 <div className="mb-2 flex items-center space-x-2">
-                                    <DollarSign className="h-4 w-4 text-green-600" />
+                                    <DollarSign className="h-4 w-4 text-green-700 dark:text-green-400" />
                                     <h3 className="text-xs font-medium">{t('admin.products.stats_value')}</h3>
                                 </div>
                                 <div>
@@ -311,18 +311,18 @@ export default function ProductsIndex({ products, categories, filters, stats }: 
 
                             <Card className="p-4">
                                 <div className="mb-2 flex items-center space-x-2">
-                                    <AlertTriangle className="h-4 w-4 text-orange-600" />
+                                    <AlertTriangle className="h-4 w-4 text-orange-700 dark:text-orange-400" />
                                     <h3 className="text-xs font-medium">{t('admin.products.stats_low_stock')}</h3>
                                 </div>
                                 <div>
-                                    <p className="text-lg font-bold text-orange-600">{stats.low_stock_count}</p>
+                                    <p className="text-lg font-bold text-orange-700 dark:text-orange-400">{stats.low_stock_count}</p>
                                     <p className="text-xs text-muted-foreground">{t('admin.products.stats_need_attention')}</p>
                                 </div>
                             </Card>
 
                             <Card className="p-4">
                                 <div className="mb-2 flex items-center space-x-2">
-                                    <Tag className="h-4 w-4 text-purple-600" />
+                                    <Tag className="h-4 w-4 text-purple-600 dark:text-purple-400" />
                                     <h3 className="text-xs font-medium">{t('admin.products.stats_categories')}</h3>
                                 </div>
                                 <div>
@@ -428,7 +428,7 @@ export default function ProductsIndex({ products, categories, filters, stats }: 
                                         <tr key={product.id} className="border-b hover:bg-muted/50">
                                             <td className="p-4">
                                                 <div className="flex items-center space-x-3">
-                                                    <div className="h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg bg-gray-100">
+                                                    <div className="h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg bg-muted">
                                                         <img
                                                             src={product.main_image_url}
                                                             alt={product.name}
@@ -473,7 +473,10 @@ export default function ProductsIndex({ products, categories, filters, stats }: 
                                                     {getStatusBadge(product.status)}
                                                     {product.featured && (
                                                         <div>
-                                                            <Badge className="bg-yellow-100 text-yellow-800" variant="secondary">
+                                                            <Badge
+                                                                className="bg-yellow-100 text-yellow-800 dark:bg-yellow-950/40 dark:text-yellow-300"
+                                                                variant="secondary"
+                                                            >
                                                                 {t('admin.products.featured')}
                                                             </Badge>
                                                         </div>
@@ -529,7 +532,7 @@ export default function ProductsIndex({ products, categories, filters, stats }: 
                                                             </DropdownMenuItem>
                                                             <DropdownMenuSeparator />
                                                             <DropdownMenuItem
-                                                                className="text-red-600"
+                                                                className="text-red-600 dark:text-red-400"
                                                                 onClick={() => handleDeleteProduct(product.id, product.name)}
                                                             >
                                                                 <Trash2 className="mr-2 h-4 w-4" />
@@ -559,7 +562,7 @@ export default function ProductsIndex({ products, categories, filters, stats }: 
                                 <Card key={product.id} className="p-4">
                                     <div className="mb-3 flex items-start justify-between">
                                         <div className="flex items-center space-x-3">
-                                            <div className="h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg bg-gray-100">
+                                            <div className="h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg bg-muted">
                                                 <img
                                                     src={product.main_image_url}
                                                     alt={product.name}
@@ -606,7 +609,7 @@ export default function ProductsIndex({ products, categories, filters, stats }: 
                                                     </DropdownMenuItem>
                                                     <DropdownMenuSeparator />
                                                     <DropdownMenuItem
-                                                        className="text-red-600"
+                                                        className="text-red-600 dark:text-red-400"
                                                         onClick={() => handleDeleteProduct(product.id, product.name)}
                                                     >
                                                         <Trash2 className="mr-2 h-4 w-4" />
@@ -666,7 +669,10 @@ export default function ProductsIndex({ products, categories, filters, stats }: 
                                         {product.featured && (
                                             <div className="flex items-center justify-between">
                                                 <span className="text-sm text-muted-foreground">{t('admin.products.label_featured')}</span>
-                                                <Badge className="bg-yellow-100 text-yellow-800" variant="secondary">
+                                                <Badge
+                                                    className="bg-yellow-100 text-yellow-800 dark:bg-yellow-950/40 dark:text-yellow-300"
+                                                    variant="secondary"
+                                                >
                                                     {t('admin.products.featured')}
                                                 </Badge>
                                             </div>

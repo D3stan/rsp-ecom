@@ -36,21 +36,21 @@ function Step({ icon, tone, title, children }: { icon: ReactNode; tone: string; 
 
 function iconFor(event: OrderTimelineEvent): { icon: ReactNode; tone: string } {
     if (event.type === 'refund' || event.type === 'refund_failed' || event.type === 'refund_unconfirmed') {
-        return { icon: <CreditCard className="h-4 w-4 text-amber-600" />, tone: 'bg-amber-100' };
+        return { icon: <CreditCard className="h-4 w-4 text-amber-700 dark:text-amber-400" />, tone: 'bg-amber-100 dark:bg-amber-950/40' };
     }
     if (event.type === 'note') {
-        return { icon: <StickyNote className="h-4 w-4 text-gray-600" />, tone: 'bg-gray-100' };
+        return { icon: <StickyNote className="h-4 w-4 text-muted-foreground" />, tone: 'bg-muted' };
     }
 
     switch (event.to_status) {
         case 'delivered':
-            return { icon: <CheckCircle className="h-4 w-4 text-green-600" />, tone: 'bg-green-100' };
+            return { icon: <CheckCircle className="h-4 w-4 text-green-700 dark:text-green-400" />, tone: 'bg-green-100 dark:bg-green-950/40' };
         case 'shipped':
-            return { icon: <Truck className="h-4 w-4 text-purple-600" />, tone: 'bg-purple-100' };
+            return { icon: <Truck className="h-4 w-4 text-purple-600 dark:text-purple-400" />, tone: 'bg-purple-100 dark:bg-purple-950/40' };
         case 'cancelled':
-            return { icon: <XCircle className="h-4 w-4 text-red-600" />, tone: 'bg-red-100' };
+            return { icon: <XCircle className="h-4 w-4 text-red-600 dark:text-red-400" />, tone: 'bg-red-100 dark:bg-red-950/40' };
         default:
-            return { icon: <Package className="h-4 w-4 text-blue-600" />, tone: 'bg-blue-100' };
+            return { icon: <Package className="h-4 w-4 text-blue-600 dark:text-blue-400" />, tone: 'bg-blue-100 dark:bg-blue-950/40' };
     }
 }
 
@@ -99,7 +99,11 @@ export default function OrderTimeline({ createdAt, status, events, formatDate }:
 
     return (
         <>
-            <Step icon={<CheckCircle className="h-4 w-4 text-green-600" />} tone="bg-green-100" title={t('admin.orders.timeline.placed')}>
+            <Step
+                icon={<CheckCircle className="h-4 w-4 text-green-700 dark:text-green-400" />}
+                tone="bg-green-100 dark:bg-green-950/40"
+                title={t('admin.orders.timeline.placed')}
+            >
                 <p className="text-sm text-muted-foreground">{formatDate(createdAt)}</p>
             </Step>
 

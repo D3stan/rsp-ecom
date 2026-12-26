@@ -1,3 +1,4 @@
+import { MarkdownEditor } from '@/components/admin/MarkdownEditor';
 import { SafetyInformationField } from '@/components/admin/SafetyInformationField';
 import { VariantManager } from '@/components/admin/VariantManager';
 import { Button } from '@/components/ui/button';
@@ -24,6 +25,7 @@ type ProductFormData = {
     base_sku: string;
     seo_title: string;
     seo_description: string;
+    description: string;
     safety_information: string;
     variants: Array<{
         name: string;
@@ -74,6 +76,7 @@ export default function CreateProduct({ categories, sizes, uploadLimits }: Props
         base_sku: '',
         seo_title: '',
         seo_description: '',
+        description: '',
         safety_information: '',
         variants: [
             {
@@ -136,6 +139,7 @@ export default function CreateProduct({ categories, sizes, uploadLimits }: Props
         formData.append('base_sku', data.base_sku);
         formData.append('seo_title', data.seo_title);
         formData.append('seo_description', data.seo_description);
+        formData.append('description', data.description);
         formData.append('safety_information', data.safety_information);
 
         // Add variants as JSON (without images)
@@ -172,7 +176,17 @@ export default function CreateProduct({ categories, sizes, uploadLimits }: Props
                     );
                 }
                 // Errors with no inline spot on this page (variants.N.*, variant_images_N.*) would be invisible: alert the first one
-                const shownInline = ['seo_title', 'seo_description', 'error', 'name', 'category_id', 'size_id', 'base_sku', 'safety_information'];
+                const shownInline = [
+                    'seo_title',
+                    'seo_description',
+                    'error',
+                    'name',
+                    'category_id',
+                    'size_id',
+                    'base_sku',
+                    'safety_information',
+                    'description',
+                ];
                 const firstHiddenMessage = Object.entries(serverErrors).find(([key]) => !shownInline.includes(key))?.[1];
                 if (firstHiddenMessage) {
                     alert(firstHiddenMessage);
@@ -195,16 +209,16 @@ export default function CreateProduct({ categories, sizes, uploadLimits }: Props
                 {/* Header */}
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold text-white">{t('admin.products.create_product')}</h1>
-                        <p className="text-gray-500">{t('admin.products.create_description')}</p>
+                        <h1 className="text-2xl font-bold text-foreground">{t('admin.products.create_product')}</h1>
+                        <p className="text-muted-foreground">{t('admin.products.create_description')}</p>
                     </div>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-6">
                     {/* General Error Display */}
                     {(errors.error || errors.name) && (
-                        <div className="rounded-md border border-red-200 bg-red-50 p-4">
-                            <p className="text-sm text-red-600">{errors.error || errors.name}</p>
+                        <div className="rounded-md border border-red-200 bg-red-50 p-4 dark:border-red-900 dark:bg-red-950/40">
+                            <p className="text-sm text-red-600 dark:text-red-400">{errors.error || errors.name}</p>
                         </div>
                     )}
 
@@ -212,7 +226,7 @@ export default function CreateProduct({ categories, sizes, uploadLimits }: Props
                     <Card>
                         <CardHeader className="pb-4">
                             <div className="flex items-center gap-2">
-                                <Package className="h-5 w-5 text-blue-600" />
+                                <Package className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                                 <CardTitle className="text-lg">{t('admin.products.basic_information')}</CardTitle>
                             </div>
                             <CardDescription>{t('admin.products.basic_information_description')}</CardDescription>
@@ -275,7 +289,7 @@ export default function CreateProduct({ categories, sizes, uploadLimits }: Props
                                         className={errors.base_sku ? 'border-red-500' : ''}
                                     />
                                     {errors.base_sku && <p className="mt-1 text-sm text-red-500">{errors.base_sku}</p>}
-                                    <p className="mt-1 text-xs text-gray-500">{t('admin.products.base_sku_help')}</p>
+                                    <p className="mt-1 text-xs text-muted-foreground">{t('admin.products.base_sku_help')}</p>
                                 </div>
 
                                 <div>
@@ -325,6 +339,16 @@ export default function CreateProduct({ categories, sizes, uploadLimits }: Props
                                     </Label>
                                 </div>
 
+                                <div>
+                                    <Label>{t('admin.products.description')}</Label>
+                                    <MarkdownEditor
+                                        value={data.description}
+                                        onChange={(value) => setData('description', value)}
+                                        placeholder={t('admin.products.description_placeholder')}
+                                    />
+                                    {errors.description && <p className="mt-1 text-sm text-red-500">{errors.description}</p>}
+                                </div>
+
                                 <SafetyInformationField
                                     value={data.safety_information}
                                     onChange={(value) => setData('safety_information', value)}
@@ -354,7 +378,7 @@ export default function CreateProduct({ categories, sizes, uploadLimits }: Props
                                 <CardHeader className="cursor-pointer transition-colors hover:bg-muted/50">
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-2">
-                                            <Settings className="h-5 w-5 text-green-600" />
+                                            <Settings className="h-5 w-5 text-green-700 dark:text-green-400" />
                                             <CardTitle className="text-lg">{t('admin.products.advanced_options')}</CardTitle>
                                         </div>
                                         <ChevronDown className={`h-4 w-4 transition-transform ${isAdvancedOpen ? 'rotate-180' : ''}`} />
@@ -389,7 +413,7 @@ export default function CreateProduct({ categories, sizes, uploadLimits }: Props
                                             />
                                             {errors.seo_description && <p className="mt-1 text-sm text-red-500">{errors.seo_description}</p>}
                                             <p
-                                                className={`mt-1 text-xs ${data.seo_description.length > 500 ? 'text-red-500' : data.seo_description.length > 160 ? 'text-amber-600' : 'text-gray-500'}`}
+                                                className={`mt-1 text-xs ${data.seo_description.length > 500 ? 'text-red-500' : data.seo_description.length > 160 ? 'text-amber-700 dark:text-amber-400' : 'text-muted-foreground'}`}
                                             >
                                                 {t('admin.products.seo_description_counter', { count: data.seo_description.length })}
                                             </p>

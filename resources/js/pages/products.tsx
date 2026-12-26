@@ -193,7 +193,8 @@ export default function Products() {
 
     return (
         <>
-            <Head title={t('products.title')} />
+            {/* no title: the server's SEO title names the category or search, see lib/page-title.ts */}
+            <Head />
 
             <div className="min-h-screen bg-gray-50">
                 {/* Header */}
@@ -549,7 +550,7 @@ function FilterSection({
                     <SelectContent className="border border-gray-200 bg-white shadow-lg">
                         <SelectItem
                             value="all"
-                            className="text-gray-900 hover:bg-gray-100 focus:bg-gray-100 data-[state=checked]:bg-blue-500 data-[state=checked]:text-white"
+                            className="text-gray-900 hover:bg-gray-100 focus:bg-gray-100 data-[state=checked]:bg-blue-600 data-[state=checked]:text-white"
                         >
                             {t('products.all_categories')}
                         </SelectItem>
@@ -557,7 +558,7 @@ function FilterSection({
                             <SelectItem
                                 key={category.id}
                                 value={category.slug}
-                                className="text-gray-900 hover:bg-gray-100 focus:bg-gray-100 data-[state=checked]:bg-blue-500 data-[state=checked]:text-white"
+                                className="text-gray-900 hover:bg-gray-100 focus:bg-gray-100 data-[state=checked]:bg-blue-600 data-[state=checked]:text-white"
                             >
                                 {category.name} ({category.count})
                             </SelectItem>

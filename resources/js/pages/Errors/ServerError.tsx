@@ -45,7 +45,7 @@ export default function ServerError({ requestId }: { requestId?: string | null }
                                     asChild
                                     variant="outline"
                                     size="lg"
-                                    className="w-full border-gray-300 text-white hover:bg-gray-50 hover:text-black sm:w-auto"
+                                    className="w-full border-gray-300 text-black hover:bg-gray-50 hover:text-black sm:w-auto"
                                 >
                                     <Link href="/">
                                         <Home className="mr-2 h-4 w-4" />

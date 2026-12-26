@@ -20,8 +20,18 @@ const setCookie = (name: string, value: string, days = 365) => {
     document.cookie = `${name}=${value};path=/;max-age=${maxAge};SameSite=Lax`;
 };
 
+// The storefront is designed light-only; only the account and admin areas follow the appearance setting.
+// Keep in sync with the same pattern in resources/views/app.blade.php.
+const THEMED_PAGES = /^(Admin|Dashboard|settings|Subscription|Reviews)\//;
+let currentPage = '';
+
 const applyTheme = (appearance: Appearance) => {
-    const isDark = appearance === 'dark' || (appearance === 'system' && prefersDark());
+    // Before the first page is known, keep the class the server rendered
+    if (!currentPage) {
+        return;
+    }
+
+    const isDark = THEMED_PAGES.test(currentPage) && (appearance === 'dark' || (appearance === 'system' && prefersDark()));
 
     document.documentElement.classList.toggle('dark', isDark);
 };
@@ -38,6 +48,14 @@ const handleSystemThemeChange = () => {
     const currentAppearance = localStorage.getItem('appearance') as Appearance;
     applyTheme(currentAppearance || 'system');
 };
+
+/** Call with the Inertia page component on boot and on every visit: it decides whether the theme applies. */
+export function setThemePage(component: string) {
+    currentPage = component;
+    if (typeof window !== 'undefined') {
+        applyTheme((localStorage.getItem('appearance') as Appearance) || 'system');
+    }
+}
 
 export function initializeTheme() {
     const savedAppearance = (localStorage.getItem('appearance') as Appearance) || 'system';

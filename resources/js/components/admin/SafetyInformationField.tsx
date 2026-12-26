@@ -25,7 +25,7 @@ export function SafetyInformationField({ value, onChange, error }: Props) {
                 className={error ? 'border-red-500' : ''}
             />
             {error && <p className="mt-1 text-sm text-red-500">{error}</p>}
-            <p className="mt-1 text-xs text-gray-500">{t('admin.products.safety.help_text')}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{t('admin.products.safety.help_text')}</p>
         </div>
     );
 }

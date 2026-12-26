@@ -361,14 +361,14 @@ export default function CheckoutSuccess({ order, session, isGuest, restricted = 
 
                                         {/* Support */}
                                         <div className="border-t pt-4">
-                                            <p className="text-center text-xs text-gray-300">
+                                            <p className="text-center text-xs text-gray-500">
                                                 {t('checkout.success.need_help')}{' '}
                                                 <Link href={route('contact')} className="underline">
                                                     {t('checkout.success.pending_contact')}
                                                 </Link>
                                             </p>
                                             {isGuest && (
-                                                <p className="mt-2 text-center text-xs text-gray-400">{t('checkout.success.save_order_number')}</p>
+                                                <p className="mt-2 text-center text-xs text-gray-500">{t('checkout.success.save_order_number')}</p>
                                             )}
                                         </div>
                                     </CardContent>

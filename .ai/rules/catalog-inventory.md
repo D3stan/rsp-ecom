@@ -29,7 +29,8 @@ Products, variants, images, stock bookkeeping, back-in-stock emails, GPSR fields
 - NEVER pass an already-encoded string as variant `images`; the column is cast `array`, so it double-encodes to the JSON string `"[]"`. Unenforced on write; `tests/Feature/Catalog/ProductVariantImagesTest.php` only checks the factory stores a real array and the read path survives a double-encoded value.
 - NEVER relax `html_input: strip`, `allow_unsafe_links: false` or the image/link allowlists in `MarkdownRenderer`. Enforced by `tests/Feature/Catalog/MarkdownRendererTest.php`.
 - NEVER render description markdown on the client; use `description_html` from the server. Unenforced.
-- MUST keep `safety_information` max 5000 and `description` max `MarkdownRenderer::MAX_LENGTH`. Enforced by validation; `tests/Feature/Catalog/ProductSafetyTest.php` covers the 5000 limit.
+- MUST keep `safety_information` max 5000 and product and variant `description` max `MarkdownRenderer::MAX_LENGTH`. Enforced by validation; `tests/Feature/Catalog/ProductSafetyTest.php` covers the 5000 limit, `tests/Feature/Admin/ProductDescriptionFormTest.php` the product description.
+- Product page description = optional `products.description` on top, then the selected variant's `description` (one block, both server-rendered). Enforced by `tests/Feature/Catalog/ProductDescriptionPropsTest.php`.
 - NEVER send back-in-stock mail to users who are opted out, inactive, unverified, or mailed for that variant within `RestockNotification::COOLDOWN_DAYS`. Enforced by `BackInStockTest.php`.
 
 ## How it works
@@ -45,6 +46,7 @@ Products, variants, images, stock bookkeeping, back-in-stock emails, GPSR fields
 - Default image `/images/product.png` is resolved twice: server (`ProductVariant::getImageUrlsAttribute`) and client `fallbackToDefaultImage` in `resources/js/lib/utils.ts` for broken URLs. Description images live in `products/descriptions` (`ImageUploadService`).
 - Oversold is by design; cancelling restores only units actually deducted. A cancelled order moved back out of cancelled does NOT deduct again.
 - Legacy columns are still read: `scopeInStock`/`scopeLowStock` (home, shop list, admin low-stock), the shop price filter/sort/range, `products.images` in `ProductsController` and `DescribesOrder`, JSON-LD price/availability, and `Cart::addItem` seeds the line price from `products.price` (`Cart::refreshPrices()` corrects it at checkout).
+- Many products still hold the pre-variant text in `products.description`, which the 2026-03 migration also copied into the default variant: the page shows it twice until the admin edits that product. Kept on purpose (no data deleted); do not add a cleanup migration.
 - Markdown headings are demoted by 2 levels (no second h1); soft breaks render as `<br>` for legacy plain text.
 - Compliance block falls back to `store.*` and `contact.support_email` when `compliance.*` is empty.
 - Discount = `products.compare_price` above `products.price` (the legacy mirror, not the variant price); the storefront strikes it through and badges "Sale" at 20%+. Only `quickDiscount` writes it: the full edit form neither sends nor validates it, and nothing expires it.

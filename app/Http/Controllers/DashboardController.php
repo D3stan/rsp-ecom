@@ -30,8 +30,8 @@ class DashboardController extends Controller
                         'order_id' => $item->order_id,
                         'product_id' => $item->product_id,
                         'product_name' => $item->product_name,
-                        // The chosen variant (null when it has since been deleted)
-                        'variant_name' => $item->productVariant?->name,
+                        // The variant as sold (kept when it is later renamed or deleted)
+                        'variant_name' => $item->variant_name,
                         'quantity' => $item->quantity,
                         'price' => (float) $item->price,
                         'total' => (float) $item->total,

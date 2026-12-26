@@ -242,7 +242,7 @@ export default function Edit({ campaign, recipientCounts, locales, newsletterEna
                 {campaign && (
                     <Card>
                         <CardContent className="space-y-4 pt-6">
-                            {isDirty && <p className="text-sm text-amber-700">{t('newsletter.admin.campaign.save_first')}</p>}
+                            {isDirty && <p className="text-sm text-amber-700 dark:text-amber-400">{t('newsletter.admin.campaign.save_first')}</p>}
 
                             <div className="flex flex-wrap items-end gap-3">
                                 <Button variant="outline" onClick={sendTest} disabled={isDirty}>

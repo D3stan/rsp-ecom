@@ -65,6 +65,7 @@ Cancelling a paid order offers: refund now (refunds all refundable, then cancels
 Net revenue = Σ total of captured, non-cancelled orders − Σ succeeded refunds on them, attributed to the order's creation date.
 
 ## Traps
+- Order lines show `product_name` / `variant_name` as sold; NEVER read the live `productVariant` for the name (variants are renamed and hard-deleted, the FK then nulls). Emails built on `DescribesOrder` (customer mails, new-order alert) hide the name `Standard`; pages and the oversold alert show it. `tests/Feature/Cart/VariantLabelTest.php`.
 - "Refund due" is computed, never stored: `cancelled` AND `payment_status` in `succeeded`/`partially_refunded`. Filter `?refund_due=1` on the order list.
 - Tracking starts in the ship form: the edit form refuses a new tracking number or carrier on an order that is not `shipped`/`delivered` (resent unchanged values and clearing pass), and never ships the order. `ShipFormTest`, `AdminShippedEmailTest`, `OrderEditGuardsTest`.
 - Address edits from the edit form or the ship page add a `note` order event listing `field: old → new`. `OrderEventsTest`.

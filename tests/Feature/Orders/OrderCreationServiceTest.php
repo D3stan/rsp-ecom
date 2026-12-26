@@ -66,6 +66,7 @@ class OrderCreationServiceTest extends TestCase
         $orderItem = $order->orderItems->first();
         $this->assertSame($item->product_id, $orderItem->product_id);
         $this->assertSame($item->product_variant_id, $orderItem->product_variant_id);
+        $this->assertSame($item->productVariant->name, $orderItem->variant_name);
         $this->assertSame($this->size->id, $orderItem->size_id);
         $this->assertSame('Test Product', $orderItem->product_name);
         $this->assertSame(2, $orderItem->quantity);

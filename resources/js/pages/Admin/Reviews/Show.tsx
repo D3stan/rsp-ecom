@@ -43,8 +43,8 @@ interface Props {
 }
 
 const statusColors = {
-    approved: 'bg-green-100 text-green-800',
-    pending: 'bg-yellow-100 text-yellow-800',
+    approved: 'bg-green-100 text-green-800 dark:bg-green-950/40 dark:text-green-300',
+    pending: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950/40 dark:text-yellow-300',
 };
 
 export default function ReviewShow({ review, navigation }: Props) {
@@ -67,7 +67,10 @@ export default function ReviewShow({ review, navigation }: Props) {
         return (
             <div className="flex items-center gap-1">
                 {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} className={`h-5 w-5 ${star <= rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`} />
+                    <Star
+                        key={star}
+                        className={`h-5 w-5 ${star <= rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300 dark:text-gray-600'}`}
+                    />
                 ))}
                 <span className="ml-2 text-lg font-medium">({rating}/5)</span>
             </div>
@@ -225,7 +228,7 @@ export default function ReviewShow({ review, navigation }: Props) {
                                         size="sm"
                                         onClick={() => handleStatusUpdate(true)}
                                         disabled={isUpdating}
-                                        className="w-full bg-green-600 hover:bg-green-700"
+                                        className="w-full bg-green-700 text-white hover:bg-green-800"
                                     >
                                         <Check className="mr-2 h-4 w-4" />
                                         {t('admin.reviews.approve_review')}
@@ -259,7 +262,7 @@ export default function ReviewShow({ review, navigation }: Props) {
                                     variant="outline"
                                     size="sm"
                                     onClick={() => setDeleteDialogOpen(true)}
-                                    className="w-full text-red-600 hover:bg-red-50 hover:text-red-700"
+                                    className="w-full text-red-600 hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-950/40 dark:hover:text-red-300"
                                 >
                                     <Trash2 className="mr-2 h-4 w-4" />
                                     {t('admin.reviews.action_delete_review')}
@@ -277,7 +280,9 @@ export default function ReviewShow({ review, navigation }: Props) {
                                 </div>
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground">{t('admin.reviews.status_label')}</span>
-                                    <span className={`font-medium ${review.is_approved ? 'text-green-600' : 'text-yellow-600'}`}>
+                                    <span
+                                        className={`font-medium ${review.is_approved ? 'text-green-700 dark:text-green-400' : 'text-yellow-700 dark:text-yellow-400'}`}
+                                    >
                                         {review.is_approved ? t('admin.reviews.status_approved') : t('admin.reviews.status_pending')}
                                     </span>
                                 </div>
@@ -332,7 +337,7 @@ export default function ReviewShow({ review, navigation }: Props) {
                                         size="sm"
                                         onClick={() => handleStatusUpdate(true)}
                                         disabled={isUpdating}
-                                        className="flex-1 bg-green-600 hover:bg-green-700"
+                                        className="flex-1 bg-green-700 text-white hover:bg-green-800"
                                     >
                                         <Check className="mr-1 h-4 w-4" />
                                         {t('admin.reviews.action_approve')}

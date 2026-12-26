@@ -61,7 +61,7 @@ class EmailFixtures
 
         $order->orderItems()->create([
             'product_id' => $product->id, 'product_variant_id' => $variant->id, 'size_id' => $size->id,
-            'product_name' => self::LONG_NAME, 'quantity' => 2, 'price' => 25.00, 'total' => 50.00,
+            'product_name' => self::LONG_NAME, 'variant_name' => $variant->name, 'quantity' => 2, 'price' => 25.00, 'total' => 50.00,
         ]);
         // the product was deleted after the purchase: only the stored name is left
         $order->orderItems()->create([

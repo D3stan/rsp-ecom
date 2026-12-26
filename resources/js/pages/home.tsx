@@ -178,7 +178,8 @@ export default function Home() {
 
     return (
         <>
-            <Head title={t('home.head_title')} />
+            {/* no title: the server's SEO title (keywords, locale-aware) is the document title, see lib/page-title.ts */}
+            <Head />
 
             <LoadingOverlay isLoading={isLoading} className="min-h-screen bg-white">
                 {/* SEO H1 - Hidden from view but visible to search engines */}
@@ -495,7 +496,7 @@ export default function Home() {
                                 </ul>
                             </div>
 
-                            <FooterSocialLinks hoverClassName="hover:text-black" />
+                            <FooterSocialLinks />
                         </div>
 
                         <NewsletterSignup className="mt-8" />

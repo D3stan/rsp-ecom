@@ -36,7 +36,7 @@ export default function StateField({ id, country, provinces, value, onChange, cl
             <SelectTrigger id={id} className={className} {...invalidProps}>
                 <SelectValue placeholder={t('checkout.province_select')} />
             </SelectTrigger>
-            <SelectContent className="max-h-72 bg-white text-black">
+            <SelectContent className="max-h-72">
                 {Object.entries(provinces).map(([code, name]) => (
                     <SelectItem key={code} value={code}>
                         {name} ({code})

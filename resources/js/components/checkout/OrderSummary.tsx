@@ -74,7 +74,7 @@ export default function OrderSummary({
                     <span className="font-medium text-black">{formatCurrency(subtotal)}</span>
                 </div>
                 {discountAmount > 0 && (
-                    <div className="flex justify-between gap-2 text-green-600">
+                    <div className="flex justify-between gap-2 text-green-700">
                         <span>
                             {t('cart.discount')} {discountDescription && `(${discountDescription})`}
                         </span>

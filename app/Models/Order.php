@@ -531,41 +531,6 @@ class Order extends Model
         return $this->save();
     }
 
-    // Create order from cart
-    public static function createFromCart(Cart $cart, Address $billingAddress, Address $shippingAddress, array $additionalData = []): self
-    {
-        $subtotal = $cart->subtotal;
-        $shippingCost = $cart->shipping_cost;
-        $taxAmount = $additionalData['tax_amount'] ?? 0;
-        $total = $subtotal + $shippingCost + $taxAmount;
-
-        $order = static::create([
-            'user_id' => $cart->user_id,
-            'billing_address_id' => $billingAddress->id,
-            'shipping_address_id' => $shippingAddress->id,
-            'status' => 'pending',
-            'subtotal' => $subtotal,
-            'tax_amount' => $taxAmount,
-            'shipping_amount' => $shippingCost,
-            'total_amount' => $total,
-            'currency' => $additionalData['currency'] ?? 'EUR',
-            'notes' => $additionalData['notes'] ?? null,
-        ]);
-
-        // Create order items from cart items
-        foreach ($cart->cartItems as $cartItem) {
-            $order->orderItems()->create([
-                'product_id' => $cartItem->product_id,
-                'product_name' => $cartItem->product->name,
-                'quantity' => $cartItem->quantity,
-                'price' => $cartItem->price,
-                'total' => $cartItem->total,
-            ]);
-        }
-
-        return $order;
-    }
-
     // Guest order methods
     public function isGuestOrder(): bool
     {
@@ -844,6 +809,8 @@ class Order extends Model
             $data['orderItems'] = $this->orderItems->map(function ($item) {
                 // Get product information, handling cases where product_id might be null
                 $product = $item->product_id ? $item->product : null;
+                // the ordered variant's own picture, else the product's (its default variant)
+                $variantImages = $item->product_variant_id ? $item->productVariant?->images : null;
 
                 return [
                     'id' => $item->id,
@@ -851,10 +818,11 @@ class Order extends Model
                         'id' => $item->product_id ?? 'unknown',
                         'name' => $item->product_name ?? ($product ? $product->name : 'Unknown Product'),
                         'price' => (float) $item->price,
-                        'image_url' => $product ? $product->image_url : null,
+                        'image_url' => is_array($variantImages) && $variantImages !== [] ? $item->productVariant->main_image_url : $product?->image_url,
                     ],
                     'size' => $item->size ? ['id' => $item->size->id, 'name' => $item->size->name] : null,
-                    'variant' => $item->productVariant ? ['id' => $item->productVariant->id, 'name' => $item->productVariant->name] : null,
+                    // the name as sold, kept when the variant is renamed or deleted
+                    'variant' => $item->variant_name !== null ? ['id' => $item->product_variant_id, 'name' => $item->variant_name] : null,
                     'quantity' => $item->quantity,
                     'price' => (float) $item->price,
                     'total' => (float) $item->total,

@@ -357,6 +357,27 @@ class CheckoutSnapshotTest extends TestCase
             ['amount_subtotal' => 4500, 'amount_total' => 4500]
         ));
         $this->assertEquals(40.00, $order->orderItems->sole()->price);
+        $this->assertSame('Large', $order->orderItems->sole()->variant_name);
+    }
+
+    public function test_a_variant_deleted_while_the_customer_pays_still_gives_a_paid_order_naming_it(): void
+    {
+        $sid = Str::random(40);
+        [, , $large] = $this->cartWithSecondVariant($sid);
+        $this->sessionCookie($sid)->post('/guest/checkout/cart', $this->form())->assertRedirect();
+        [$params] = $this->stripeSessionRequest();
+
+        $large->delete();
+
+        $order = app(OrderCreationService::class)->createFromStripeSession($this->paidSession(
+            $params['metadata'],
+            ['amount_subtotal' => 4500, 'amount_total' => 4500]
+        ));
+
+        $line = $order->orderItems->sole();
+        $this->assertNull($line->product_variant_id);
+        $this->assertSame('Large', $line->variant_name);
+        $this->assertSame('Two Variants', $line->product_name);
     }
 
     public function test_a_catalogue_price_change_is_charged_for_the_right_variant_and_flagged(): void

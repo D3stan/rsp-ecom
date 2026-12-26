@@ -19,7 +19,7 @@ export default function ShippingLine({ shippingCost, freeShippingRemaining, clas
         <div className="space-y-1">
             <div className={className ?? 'flex justify-between'}>
                 <span>{t('cart.shipping')}</span>
-                <span className={isFree ? 'font-medium text-green-600' : amountClassName}>
+                <span className={isFree ? 'font-medium text-green-700' : amountClassName}>
                     {isFree ? t('shipping.free') : formatCurrency(shippingCost)}
                 </span>
             </div>

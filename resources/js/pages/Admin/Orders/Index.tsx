@@ -84,20 +84,20 @@ interface Props {
 }
 
 const statusColors = {
-    pending: 'bg-yellow-100 text-yellow-800',
-    processing: 'bg-blue-100 text-blue-800',
-    shipped: 'bg-purple-100 text-purple-800',
-    delivered: 'bg-green-100 text-green-800',
-    cancelled: 'bg-red-100 text-red-800',
+    pending: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950/40 dark:text-yellow-300',
+    processing: 'bg-blue-100 text-blue-800 dark:bg-blue-950/40 dark:text-blue-300',
+    shipped: 'bg-purple-100 text-purple-800 dark:bg-purple-950/40 dark:text-purple-300',
+    delivered: 'bg-green-100 text-green-800 dark:bg-green-950/40 dark:text-green-300',
+    cancelled: 'bg-red-100 text-red-800 dark:bg-red-950/40 dark:text-red-300',
 };
 
 const paymentStatusColors = {
-    pending: 'bg-yellow-100 text-yellow-800',
-    processing: 'bg-blue-100 text-blue-800',
-    succeeded: 'bg-green-100 text-green-800',
-    failed: 'bg-red-100 text-red-800',
-    partially_refunded: 'bg-orange-100 text-orange-800',
-    refunded: 'bg-gray-100 text-gray-800',
+    pending: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950/40 dark:text-yellow-300',
+    processing: 'bg-blue-100 text-blue-800 dark:bg-blue-950/40 dark:text-blue-300',
+    succeeded: 'bg-green-100 text-green-800 dark:bg-green-950/40 dark:text-green-300',
+    failed: 'bg-red-100 text-red-800 dark:bg-red-950/40 dark:text-red-300',
+    partially_refunded: 'bg-orange-100 text-orange-800 dark:bg-orange-950/40 dark:text-orange-300',
+    refunded: 'bg-muted text-foreground',
 };
 
 export default function OrdersIndex({ orders, kpis, filters }: Props) {
@@ -217,7 +217,7 @@ export default function OrdersIndex({ orders, kpis, filters }: Props) {
                         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                             <Card className="p-4">
                                 <div className="mb-2 flex items-center space-x-2">
-                                    <Package className="h-4 w-4 text-blue-600" />
+                                    <Package className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                                     <h3 className="text-xs font-medium">{t('admin.orders.kpi.today')}</h3>
                                 </div>
                                 <div>
@@ -228,7 +228,7 @@ export default function OrdersIndex({ orders, kpis, filters }: Props) {
 
                             <Card className="p-4">
                                 <div className="mb-2 flex items-center space-x-2">
-                                    <TrendingUp className="h-4 w-4 text-green-600" />
+                                    <TrendingUp className="h-4 w-4 text-green-700 dark:text-green-400" />
                                     <h3 className="text-xs font-medium">{t('admin.orders.kpi.month')}</h3>
                                 </div>
                                 <div>
@@ -239,7 +239,7 @@ export default function OrdersIndex({ orders, kpis, filters }: Props) {
 
                             <Card className="p-4">
                                 <div className="mb-2 flex items-center space-x-2">
-                                    <DollarSign className="h-4 w-4 text-yellow-600" />
+                                    <DollarSign className="h-4 w-4 text-yellow-700 dark:text-yellow-400" />
                                     <h3 className="text-xs font-medium">{t('admin.orders.kpi.year')}</h3>
                                 </div>
                                 <div>
@@ -250,7 +250,7 @@ export default function OrdersIndex({ orders, kpis, filters }: Props) {
 
                             <Card className="p-4">
                                 <div className="mb-2 flex items-center space-x-2">
-                                    <Users className="h-4 w-4 text-purple-600" />
+                                    <Users className="h-4 w-4 text-purple-600 dark:text-purple-400" />
                                     <h3 className="text-xs font-medium">{t('admin.orders.kpi.total')}</h3>
                                 </div>
                                 <div>
@@ -415,7 +415,7 @@ export default function OrdersIndex({ orders, kpis, filters }: Props) {
                                                                     </Link>
                                                                 </DropdownMenuItem>
                                                                 <DropdownMenuSeparator />
-                                                                <DropdownMenuItem className="text-red-600">
+                                                                <DropdownMenuItem className="text-red-600 dark:text-red-400">
                                                                     {t('admin.orders.cancel_order')}
                                                                 </DropdownMenuItem>
                                                             </DropdownMenuContent>
@@ -484,7 +484,9 @@ export default function OrdersIndex({ orders, kpis, filters }: Props) {
                                                             </Link>
                                                         </DropdownMenuItem>
                                                         <DropdownMenuSeparator />
-                                                        <DropdownMenuItem className="text-red-600">{t('admin.orders.cancel_order')}</DropdownMenuItem>
+                                                        <DropdownMenuItem className="text-red-600 dark:text-red-400">
+                                                            {t('admin.orders.cancel_order')}
+                                                        </DropdownMenuItem>
                                                     </DropdownMenuContent>
                                                 </DropdownMenu>
                                             </div>

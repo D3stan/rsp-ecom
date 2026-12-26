@@ -84,7 +84,7 @@ return [
     'definitions' => [
 
         // ------------------------------------------------------------------ store
-        ['key' => 'store.name', 'type' => 'string', 'default' => config('app.name'), 'required' => true, 'max' => 120, 'public' => true, 'seed' => false],
+        ['key' => 'store.name', 'type' => 'string', 'default' => config('app.name'), 'required' => true, 'max' => 120, 'public' => true, 'config_bridge' => 'seotools.opengraph.defaults.site_name', 'seed' => false],
         ['key' => 'store.legal_name', 'type' => 'string', 'default' => '', 'max' => 160, 'public' => true],
         ['key' => 'store.vat_number', 'type' => 'string', 'default' => '', 'max' => 40, 'public' => true],
         ['key' => 'store.address', 'type' => 'text', 'default' => '', 'max' => 500, 'public' => true],
@@ -200,7 +200,7 @@ return [
 
         // -------------------------------------------------------------------- seo
         // Overlaid on seotools.* at boot (the package builds its singletons lazily, after our provider has booted).
-        ['key' => 'seo.default_description', 'type' => 'text', 'default' => (string) config('seotools.meta.defaults.description', ''), 'max' => 320, 'public' => false, 'config_bridge' => ['seotools.meta.defaults.description', 'seotools.opengraph.defaults.description'], 'seed' => false],
+        ['key' => 'seo.default_description', 'type' => 'text', 'default' => (string) config('seotools.meta.defaults.description', ''), 'max' => 320, 'public' => false, 'config_bridge' => ['seotools.meta.defaults.description', 'seotools.opengraph.defaults.description', 'seotools.json-ld.defaults.description'], 'seed' => false],
         ['key' => 'seo.keywords', 'type' => 'list', 'default' => array_values((array) config('seotools.meta.defaults.keywords', [])), 'max' => 30, 'item_max' => 60, 'config_bridge' => 'seotools.meta.defaults.keywords', 'seed' => false],
 
         // ------------------------------------------------------------- newsletter

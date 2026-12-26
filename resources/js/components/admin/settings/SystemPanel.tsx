@@ -8,7 +8,7 @@ import { UnitLabel } from './UnitLabel';
 
 const STATUS_STYLES: Record<string, string> = {
     ok: 'border-transparent bg-emerald-600 text-white',
-    problem: 'border-transparent bg-destructive text-white',
+    problem: 'border-transparent bg-destructive text-white dark:bg-destructive/60',
     unknown: 'border-transparent bg-secondary text-secondary-foreground',
 };
 

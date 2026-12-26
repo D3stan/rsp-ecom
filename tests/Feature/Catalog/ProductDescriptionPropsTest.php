@@ -7,9 +7,10 @@ use Tests\Support\CatalogFixtures;
 
 beforeEach(fn () => Queue::fake());
 
+/** A product whose only description is its variant's (no product-level description). */
 function describedProduct(string $description, array $attributes = []): Product
 {
-    $product = CatalogFixtures::product($attributes);
+    $product = CatalogFixtures::product($attributes + ['description' => null]);
     $product->defaultVariant->update(['images' => [], 'description' => $description]);
 
     return $product->fresh();
@@ -50,4 +51,30 @@ it('cannot break out of the JSON-LD script tag through the description', functio
     expect($html)->not->toContain('<script>alert(1)')
         ->and($html)->toContain('</script>')
         ->and($html)->toContain('{"@context":"https://schema.org","@type":"Product"');
+});
+
+it('sends the product description to show above the variant description', function () {
+    $product = describedProduct('Smoke lens', ['description' => '**Fits** every bike']);
+
+    $this->get(route('products.show', $product->slug))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('product.description_html', fn ($html) => str_contains($html, '<strong>Fits</strong>'))
+            ->where('product.description_text', 'Fits every bike')
+            ->where('product.variants.0.description', 'Smoke lens'));
+});
+
+it('sends an empty product description when the product has none', function () {
+    $product = describedProduct('Smoke lens');
+
+    $this->get(route('products.show', $product->slug))
+        ->assertInertia(fn (Assert $page) => $page->where('product.description_html', ''));
+});
+
+it('uses the product description, not the variant one, as meta description when no SEO description is set', function () {
+    $product = describedProduct('Smoke lens', ['description' => '**Fits** every bike', 'seo_description' => null]);
+
+    $html = $this->get(route('products.show', $product->slug))->getContent();
+
+    preg_match('/<meta name="description" content="([^"]*)"/', $html, $meta);
+    expect($meta[1] ?? null)->toBe('Fits every bike');
 });

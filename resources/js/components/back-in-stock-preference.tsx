@@ -42,7 +42,7 @@ export default function BackInStockPreference() {
             </div>
 
             <Transition show={saved} enter="transition ease-in-out" enterFrom="opacity-0" leave="transition ease-in-out" leaveTo="opacity-0">
-                <p className="text-sm text-neutral-600">{t('restock.saved')}</p>
+                <p className="text-sm text-muted-foreground">{t('restock.saved')}</p>
             </Transition>
         </div>
     );

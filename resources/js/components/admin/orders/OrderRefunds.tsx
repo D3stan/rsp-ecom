@@ -58,9 +58,9 @@ interface Props {
 }
 
 const statusTone: Record<string, string> = {
-    succeeded: 'bg-green-100 text-green-800',
-    pending: 'bg-yellow-100 text-yellow-800',
-    failed: 'bg-red-100 text-red-800',
+    succeeded: 'bg-green-100 text-green-800 dark:bg-green-950/40 dark:text-green-300',
+    pending: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950/40 dark:text-yellow-300',
+    failed: 'bg-red-100 text-red-800 dark:bg-red-950/40 dark:text-red-300',
 };
 
 /** Euro text of the form -> cents (null when not a positive amount with at most 2 decimals). */
@@ -181,7 +181,7 @@ export default function OrderRefunds({ orderId, currency, shippingAmount, lines,
                                 {refund.source === 'stripe_dashboard' ? t('admin.orders.refunds.source_dashboard') : (refund.created_by?.name ?? '—')}
                             </p>
                             {refund.reason && <p className="break-words text-muted-foreground italic">“{refund.reason}”</p>}
-                            {refund.failure_message && <p className="break-words text-red-600">{refund.failure_message}</p>}
+                            {refund.failure_message && <p className="break-words text-red-600 dark:text-red-400">{refund.failure_message}</p>}
                             {refund.status === 'pending' && (
                                 <div className="flex items-center justify-between gap-2 pt-1">
                                     <p className="text-muted-foreground">{t('admin.orders.refunds.pending_hint')}</p>
@@ -213,7 +213,7 @@ export default function OrderRefunds({ orderId, currency, shippingAmount, lines,
                                 aria-invalid={!amountValid}
                             />
                             {!amountValid && (
-                                <p className="text-sm text-red-600">
+                                <p className="text-sm text-red-600 dark:text-red-400">
                                     {t('admin.orders.refunds.amount_invalid', { max: money(info.refundable_cents) })}
                                 </p>
                             )}

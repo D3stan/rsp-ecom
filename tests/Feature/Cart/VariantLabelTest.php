@@ -26,6 +26,7 @@ function orderWithVariantLine($test, ?User $user): Order
         'product_id' => $test->product->id,
         'product_variant_id' => $test->variant->id,
         'product_name' => $test->product->name,
+        'variant_name' => $test->variant->name,
         'size_id' => $test->product->size_id,
         'quantity' => 1,
         'price' => 30,
@@ -76,11 +77,24 @@ it('gives the guest order page the variant name of each line', function () {
         ->assertInertia(fn (Assert $page) => $page->where('order.items.0.variant_name', 'Smoke / XL'));
 });
 
-it('sends no variant name once the variant has been deleted', function () {
+it('keeps the variant name as sold once the variant has been renamed or deleted', function () {
     $order = orderWithVariantLine($this, null);
+    $this->variant->update(['name' => 'Renamed']);
     $this->variant->delete();
 
     $this->get($order->publicUrl())
         ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->where('order.items.0.variant_name', null));
+        ->assertInertia(fn (Assert $page) => $page->where('order.items.0.variant_name', 'Smoke / XL'));
+});
+
+it('gives the admin order page the variant name of each line, also after the variant is deleted', function () {
+    $order = orderWithVariantLine($this, $this->user);
+    $this->variant->delete();
+    $admin = User::factory()->create(['role' => 'admin']);
+
+    $this->actingAs($admin)->get(route('admin.orders.show', $order))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('order.orderItems.0.product.name', $this->product->name)
+            ->where('order.orderItems.0.variant.name', 'Smoke / XL'));
 });

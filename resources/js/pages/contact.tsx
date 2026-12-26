@@ -72,7 +72,7 @@ export default function Contact() {
                                                 className={`border-gray-300 focus:border-black focus:ring-black ${errors.firstName ? 'border-red-500' : ''}`}
                                                 required
                                             />
-                                            {errors.firstName && <p className="mt-1 text-sm text-red-500">{errors.firstName}</p>}
+                                            {errors.firstName && <p className="mt-1 text-sm text-red-600">{errors.firstName}</p>}
                                         </div>
                                         <div>
                                             <Label htmlFor="lastName" className="text-gray-900">
@@ -86,7 +86,7 @@ export default function Contact() {
                                                 className={`border-gray-300 focus:border-black focus:ring-black ${errors.lastName ? 'border-red-500' : ''}`}
                                                 required
                                             />
-                                            {errors.lastName && <p className="mt-1 text-sm text-red-500">{errors.lastName}</p>}
+                                            {errors.lastName && <p className="mt-1 text-sm text-red-600">{errors.lastName}</p>}
                                         </div>
                                     </div>
                                     <div>
@@ -102,7 +102,7 @@ export default function Contact() {
                                             className={`border-gray-300 focus:border-black focus:ring-black ${errors.email ? 'border-red-500' : ''}`}
                                             required
                                         />
-                                        {errors.email && <p className="mt-1 text-sm text-red-500">{errors.email}</p>}
+                                        {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
                                     </div>
                                     <div>
                                         <Label htmlFor="subject" className="text-gray-900">
@@ -116,7 +116,7 @@ export default function Contact() {
                                             className={`border-gray-300 focus:border-black focus:ring-black ${errors.subject ? 'border-red-500' : ''}`}
                                             required
                                         />
-                                        {errors.subject && <p className="mt-1 text-sm text-red-500">{errors.subject}</p>}
+                                        {errors.subject && <p className="mt-1 text-sm text-red-600">{errors.subject}</p>}
                                     </div>
                                     <div>
                                         <Label htmlFor="message" className="text-gray-900">
@@ -130,7 +130,7 @@ export default function Contact() {
                                             placeholder={t('contact.form.message_placeholder')}
                                             required
                                         />
-                                        {errors.message && <p className="mt-1 text-sm text-red-500">{errors.message}</p>}
+                                        {errors.message && <p className="mt-1 text-sm text-red-600">{errors.message}</p>}
                                     </div>
                                     <Button
                                         type="submit"

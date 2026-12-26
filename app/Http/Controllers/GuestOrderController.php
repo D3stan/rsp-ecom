@@ -55,8 +55,8 @@ class GuestOrderController extends Controller
                 'items' => $model->orderItems->map(fn ($item) => [
                     'id' => $item->id,
                     'name' => $item->product_name ?: $item->product?->name,
-                    // The chosen variant (null when it has since been deleted)
-                    'variant_name' => $item->productVariant?->name,
+                    // The variant as sold (kept when it is later renamed or deleted)
+                    'variant_name' => $item->variant_name,
                     'size' => $item->size?->name,
                     'quantity' => $item->quantity,
                     'price' => (float) $item->price,

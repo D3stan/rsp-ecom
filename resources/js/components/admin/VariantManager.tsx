@@ -131,7 +131,7 @@ export function VariantManager({ variants, baseSku, onVariantsChange, validation
                     <Card key={index} className={variant.is_default ? 'border-blue-500' : ''}>
                         <CardContent className="space-y-4 pt-4">
                             <div className="flex items-start gap-2">
-                                <GripVertical className="mt-2 h-5 w-5 cursor-move text-gray-400" />
+                                <GripVertical className="mt-2 h-5 w-5 cursor-move text-muted-foreground" />
 
                                 <div className="grid flex-1 grid-cols-1 gap-4 md:grid-cols-2">
                                     {/* Name */}
@@ -152,7 +152,9 @@ export function VariantManager({ variants, baseSku, onVariantsChange, validation
                                     <div>
                                         <Label>{t('admin.products.variants.sku')}</Label>
                                         <div className="flex items-center gap-2">
-                                            <span className="text-sm text-gray-500">{baseSku || t('admin.products.variants.base_sku_fallback')}</span>
+                                            <span className="text-sm text-muted-foreground">
+                                                {baseSku || t('admin.products.variants.base_sku_fallback')}
+                                            </span>
                                             <Input
                                                 value={variant.sku_suffix}
                                                 onChange={(e) => updateVariant(index, { sku_suffix: e.target.value })}

@@ -41,7 +41,7 @@ export default function OrderTracking({ order }: { order: TrackedOrder }) {
     if (status === 'cancelled') {
         const refunded = payment === 'refunded' || payment === 'partially_refunded';
         return (
-            <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+            <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
                 <XCircle className="h-4 w-4 shrink-0" />
                 <span>{refunded ? t('orders.refunded_state') : t('orders.cancelled_state')}</span>
             </div>
@@ -82,7 +82,7 @@ export default function OrderTracking({ order }: { order: TrackedOrder }) {
                                 title={copied ? t('orders.copied') : t('orders.copy_tracking_number')}
                                 aria-label={copied ? t('orders.copied') : t('orders.copy_tracking_number')}
                             >
-                                {copied ? <Check className="h-3.5 w-3.5 text-green-600" /> : <Copy className="h-3.5 w-3.5" />}
+                                {copied ? <Check className="h-3.5 w-3.5 text-green-700 dark:text-green-400" /> : <Copy className="h-3.5 w-3.5" />}
                             </button>
                         </div>
                     )}

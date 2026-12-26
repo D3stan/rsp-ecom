@@ -320,7 +320,7 @@ export default function CategoriesAndSizesIndex({ categories, sizes, boxTypes, c
                         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                             <Card className="p-4">
                                 <div className="mb-2 flex items-center space-x-2">
-                                    <Tag className="h-4 w-4 text-blue-600" />
+                                    <Tag className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                                     <h3 className="text-xs font-medium">{t('admin.categories_sizes.categories')}</h3>
                                 </div>
                                 <div>
@@ -333,7 +333,7 @@ export default function CategoriesAndSizesIndex({ categories, sizes, boxTypes, c
 
                             <Card className="p-4">
                                 <div className="mb-2 flex items-center space-x-2">
-                                    <Package className="h-4 w-4 text-green-600" />
+                                    <Package className="h-4 w-4 text-green-700 dark:text-green-400" />
                                     <h3 className="text-xs font-medium">{t('admin.categories_sizes.categorized')}</h3>
                                 </div>
                                 <div>
@@ -344,7 +344,7 @@ export default function CategoriesAndSizesIndex({ categories, sizes, boxTypes, c
 
                             <Card className="p-4">
                                 <div className="mb-2 flex items-center space-x-2">
-                                    <Ruler className="h-4 w-4 text-purple-600" />
+                                    <Ruler className="h-4 w-4 text-purple-600 dark:text-purple-400" />
                                     <h3 className="text-xs font-medium">{t('admin.categories_sizes.sizes')}</h3>
                                 </div>
                                 <div>
@@ -357,7 +357,7 @@ export default function CategoriesAndSizesIndex({ categories, sizes, boxTypes, c
 
                             <Card className="p-4">
                                 <div className="mb-2 flex items-center space-x-2">
-                                    <Box className="h-4 w-4 text-orange-600" />
+                                    <Box className="h-4 w-4 text-orange-700 dark:text-orange-400" />
                                     <h3 className="text-xs font-medium">{t('admin.categories_sizes.avg_shipping')}</h3>
                                 </div>
                                 <div>
@@ -392,7 +392,7 @@ export default function CategoriesAndSizesIndex({ categories, sizes, boxTypes, c
                                                     <div className="flex items-center gap-2">
                                                         <span className="font-medium">{category.name}</span>
                                                         {!category.is_active && (
-                                                            <Badge variant="secondary" className="bg-gray-100 text-gray-800">
+                                                            <Badge variant="secondary" className="bg-muted text-foreground">
                                                                 {t('admin.categories_sizes.inactive')}
                                                             </Badge>
                                                         )}
@@ -410,7 +410,7 @@ export default function CategoriesAndSizesIndex({ categories, sizes, boxTypes, c
                                                     variant="ghost"
                                                     size="sm"
                                                     onClick={() => deleteCategory(category)}
-                                                    className="text-red-600 hover:text-red-700"
+                                                    className="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
                                                 >
                                                     <Trash2 className="h-4 w-4" />
                                                 </Button>
@@ -435,7 +435,9 @@ export default function CategoriesAndSizesIndex({ categories, sizes, boxTypes, c
                                         onChange={(e) => categoryForm.setData('name', e.target.value)}
                                         required
                                     />
-                                    {categoryForm.errors.name && <p className="mt-1 text-sm text-red-600">{categoryForm.errors.name}</p>}
+                                    {categoryForm.errors.name && (
+                                        <p className="mt-1 text-sm text-red-600 dark:text-red-400">{categoryForm.errors.name}</p>
+                                    )}
                                 </div>
 
                                 <div>
@@ -509,7 +511,7 @@ export default function CategoriesAndSizesIndex({ categories, sizes, boxTypes, c
                                                 variant="ghost"
                                                 size="sm"
                                                 onClick={() => deleteSize(size)}
-                                                className="text-red-600 hover:text-red-700"
+                                                className="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
                                             >
                                                 <Trash2 className="h-4 w-4" />
                                             </Button>
@@ -533,7 +535,7 @@ export default function CategoriesAndSizesIndex({ categories, sizes, boxTypes, c
                                         onChange={(e) => sizeForm.setData('name', e.target.value)}
                                         required
                                     />
-                                    {sizeForm.errors.name && <p className="mt-1 text-sm text-red-600">{sizeForm.errors.name}</p>}
+                                    {sizeForm.errors.name && <p className="mt-1 text-sm text-red-600 dark:text-red-400">{sizeForm.errors.name}</p>}
                                 </div>
 
                                 <div className="grid grid-cols-3 gap-2">
@@ -651,7 +653,7 @@ export default function CategoriesAndSizesIndex({ categories, sizes, boxTypes, c
                                                 <div className="flex items-center gap-2">
                                                     <span className="font-medium">{category.name}</span>
                                                     {!category.is_active && (
-                                                        <Badge variant="secondary" className="bg-gray-100 text-gray-800">
+                                                        <Badge variant="secondary" className="bg-muted text-foreground">
                                                             {t('admin.categories_sizes.inactive')}
                                                         </Badge>
                                                     )}
@@ -669,7 +671,7 @@ export default function CategoriesAndSizesIndex({ categories, sizes, boxTypes, c
                                                     variant="ghost"
                                                     size="sm"
                                                     onClick={() => deleteCategory(category)}
-                                                    className="text-red-600 hover:text-red-700"
+                                                    className="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
                                                 >
                                                     <Trash2 className="h-4 w-4" />
                                                 </Button>
@@ -693,7 +695,9 @@ export default function CategoriesAndSizesIndex({ categories, sizes, boxTypes, c
                                             onChange={(e) => categoryForm.setData('name', e.target.value)}
                                             required
                                         />
-                                        {categoryForm.errors.name && <p className="mt-1 text-sm text-red-600">{categoryForm.errors.name}</p>}
+                                        {categoryForm.errors.name && (
+                                            <p className="mt-1 text-sm text-red-600 dark:text-red-400">{categoryForm.errors.name}</p>
+                                        )}
                                     </div>
 
                                     <div>
@@ -771,7 +775,7 @@ export default function CategoriesAndSizesIndex({ categories, sizes, boxTypes, c
                                                     variant="ghost"
                                                     size="sm"
                                                     onClick={() => deleteSize(size)}
-                                                    className="text-red-600 hover:text-red-700"
+                                                    className="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
                                                 >
                                                     <Trash2 className="h-4 w-4" />
                                                 </Button>
@@ -795,7 +799,9 @@ export default function CategoriesAndSizesIndex({ categories, sizes, boxTypes, c
                                             onChange={(e) => sizeForm.setData('name', e.target.value)}
                                             required
                                         />
-                                        {sizeForm.errors.name && <p className="mt-1 text-sm text-red-600">{sizeForm.errors.name}</p>}
+                                        {sizeForm.errors.name && (
+                                            <p className="mt-1 text-sm text-red-600 dark:text-red-400">{sizeForm.errors.name}</p>
+                                        )}
                                     </div>
 
                                     <div className="grid grid-cols-3 gap-2">

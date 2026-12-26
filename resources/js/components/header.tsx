@@ -227,9 +227,9 @@ export default function Header({ transparent = false }: HeaderProps) {
         const baseClasses = `relative transition-all duration-300 ${isDarkTheme ? 'text-white hover:bg-white/10 hover:text-white' : 'text-black hover:bg-gray-100 hover:text-black border-gray-200'}`;
 
         if (cartAnimation === 'success') {
-            return `${baseClasses} bg-green-600 text-white scale-110 shadow-lg`;
+            return `${baseClasses} bg-green-600 text-white hover:bg-green-600 hover:text-white scale-110 shadow-lg`;
         } else if (cartAnimation === 'error') {
-            return `${baseClasses} bg-red-600 text-white scale-110 shadow-lg`;
+            return `${baseClasses} bg-red-600 text-white hover:bg-red-600 hover:text-white scale-110 shadow-lg`;
         }
 
         return baseClasses;

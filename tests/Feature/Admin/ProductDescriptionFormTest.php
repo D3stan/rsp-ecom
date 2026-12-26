@@ -78,3 +78,33 @@ it('accepts a 500 character SEO description', function () {
         ->put(route('admin.products.update', $product), descriptionFormPayload($product, $variant, 'ok', str_repeat('a', 500)))
         ->assertSessionHasNoErrors();
 });
+
+it('saves the optional product description', function () {
+    [$admin, $product, $variant] = descriptionFormFixture();
+
+    $this->actingAs($admin)
+        ->put(route('admin.products.update', $product), descriptionFormPayload($product, $variant, 'Smoke lens') + ['description' => '**Fits** every bike'])
+        ->assertSessionHasNoErrors();
+
+    expect($product->fresh()->description)->toBe('**Fits** every bike')
+        ->and($variant->fresh()->description)->toBe('Smoke lens');
+});
+
+it('clears the product description when the field is emptied and keeps it when the field is absent', function () {
+    [$admin, $product, $variant] = descriptionFormFixture();
+    $product->update(['description' => 'Legacy text']);
+
+    $this->actingAs($admin)->put(route('admin.products.update', $product), descriptionFormPayload($product, $variant, 'ok'));
+    expect($product->fresh()->description)->toBe('Legacy text');
+
+    $this->actingAs($admin)->put(route('admin.products.update', $product), descriptionFormPayload($product, $variant, 'ok') + ['description' => '']);
+    expect($product->fresh()->description)->toBeNull();
+});
+
+it('rejects a product description over the limit with a field error', function () {
+    [$admin, $product, $variant] = descriptionFormFixture();
+
+    $this->actingAs($admin)
+        ->put(route('admin.products.update', $product), descriptionFormPayload($product, $variant, 'ok') + ['description' => str_repeat('a', 10001)])
+        ->assertSessionHasErrors('description');
+});
